@@ -1,7 +1,7 @@
 # Granular-ball fuzzy entropy-based anomaly detection (GBFES) algorithm
 # Please refer to the following papers:
 # Granular-Ball Fuzzy Entropy Based Multi-Granularity Fusion Model For Anomaly Detection.
-# Uploaded by Sihan Wang on April. 12, 2025. E-mail:wangsihan0713@foxmail.com.
+# Uploaded by Sihan Wang on June. 9, 2026. E-mail:wangsihan0713@foxmail.com.
 import numpy as np
 from scipy import io
 from pyod.models.lof import LOF
@@ -159,7 +159,7 @@ def GBFES(data, sigma, lammda):
 
     # 2.2 GB-based fuzzy similarity matrix
     R = gaussian_kernel(Dis, sigma)
-
+    np.fill_diagonal(R, 1.0)
     # 3.1 GB-based fuzzy entropy
     H = -np.mean(np.log2(np.sum(R, axis=1) / gb_len))
 
