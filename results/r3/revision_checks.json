@@ -1,0 +1,16 @@
+{
+  "GBFES_R3": {
+    "tex_sha256": "53bd9a8d2be539867161b5f5a3cac48ab676cc09f6d64668e8e37be13bb51b4f",
+    "pdf_sha256": "072db2eb9b050819a2ff1a751766c58239a698ae92cb06f710f1d44c9cb752ee",
+    "layout_and_reference_warnings": []
+  },
+  "name": {
+    "tex_sha256": "a3393257cbf02806b7ff400ca54d056f3c79974c111fd367fa473f8d5178fcac",
+    "pdf_sha256": "372f597ac613d566a09393e3c972be15fd19bfa0ef494b2f9cda230422f510b0",
+    "layout_and_reference_warnings": []
+  },
+  "original_backups_verified": true,
+  "no_experiments_executed": true,
+  "response_class": "author-supplied ar2rc.cls",
+  "manuscript_tables_inlined": true
+}

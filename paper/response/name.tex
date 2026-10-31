@@ -1,0 +1,303 @@
+\documentclass{ar2rc}
+\usepackage{multicol}
+\usepackage{tcolorbox}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{geometry}
+\usepackage{subfigure}
+\usepackage{enumerate}
+\newtheorem{theorem}{Theorem}
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proof}{Proof}
+\newtheorem{example}{Example}
+\newtheorem{property}{Property}
+
+\rfoot{Page \thepage}
+\lettertitle{The Responses to Editors and Reviewers for Revision}
+\title{Granular-Ball Fuzzy Entropy Based Multi-Granularity Fusion Model For Anomaly Detection}
+% \author{Xxx Xxx, Member, IEEE, Xxxxx Xxx, Xxx Xxxx, Xxxx xxx, Xxxx xxxxx, Senior Member, IEEE, Xxxxx Xxxx}
+\author{Sihan~Wang, Binbin~Sang, Hongmei Chen, Wei~Huang, Yeshalem~Gezahegn, Zhong Yuan}
+\journal{Information Fusion}
+\doi{INFFUS-D-26-00310R2}
+\corresponding{Zhong Yuan}
+\email{yuanzhong@scu.edu.cn}
+
+\begin{document}
+
+\begin{center}
+    \maketitle
+\end{center}
+
+% \BT{To Editors and Reviewers}
+
+\BL{All authors thank you very much for your constructive and valuable comments. We have checked the paper carefully and made all necessary modifications according to the suggestions of the reviews. The details of the responses for every comment of editors and reviewers are listed as follows.}
+
+\section{Responses to Reviewers}
+\subsection{Reviewer \#1}
+% comment 1 
+\begin{tcolorbox}[title = {The Reviewer \#1's Comment 1}]
+ Authors have addressed all my conserns. I have no question.
+\end{tcolorbox}
+
+\response{We sincerely thank the reviewer for the positive feedback and support for our manuscript.}
+
+\subsection{Reviewer \#2}
+\begin{tcolorbox}[title = {The Reviewer \#2's Comment 1}]
+Section 6.1.3 and Table 2 search `$\alpha \in [0.1,0.9]$` and `$\sigma \in [0.05,1]$` for GBFES, and the response letter explicitly states that ground-truth labels are used to select parameters by optimal AUC, yet the same section still describes the evaluation as "truly unsupervised." The mean AUC of 0.9024 in Table 3 is therefore an oracle, label-assisted model-selection result rather than performance under label-free deployment. Figure 6 shows a mean AUC of only about 0.80 when the other parameter is fixed, and this marked gap leaves it unresolved whether GBFES remains competitive under genuinely unsupervised parameter selection.
+\end{tcolorbox}
+
+\response{
+Thank you for pointing out this issue. We agree that using ground-truth labels for parameter selection should not be described as truly unsupervised evaluation. We have removed this description and replaced the previous full-data evaluation with a training/test protocol. For each dataset, we use three stratified, approximately equal training/test splits with seeds 42, 43, and 44. All methods share the same split indices.
+
+For the shallow methods, hyperparameters are selected using training AUC and fixed before scoring the corresponding unlabeled test batch. For GBFES, both the training-derived distance scale and the selected bandwidth multiplier are retained for test scoring. The deep methods are fitted using only normal training samples and then applied to the test set. These procedures are now specified in Section 6.1.3.
+
+The revised comparison therefore separates parameter selection from test scoring, while retaining label-assisted selection on the training data. The revised parameter-sensitivity experiments examine fixed-parameter settings, whereas Table 3 reports results obtained with training-selected parameters. We have clarified this distinction and updated the associated results and descriptions.}
+
+
+\manuscript{
+Each dataset is randomly divided into approximately equal training and test halves using stratified sampling with seeds 42, 43, and 44. All methods share the same splits, and preprocessing parameters are fitted on training data only. For each method-dataset pair, we report the mean test AUC and sample standard deviation over the three repetitions, reflecting variability from data splitting, parameter selection, and stochastic computation.
+
+For shallow methods, hyperparameters are selected by maximizing training AUC over the predefined ranges and then fixed for independent scoring of the unlabeled test batch. GBFES constructs GBs on this batch while retaining its training-derived bandwidth. For MCM, NeuTraL-AD, Disent, and DRL, preprocessing and model fitting use only normal training samples, and the fitted models score the test samples directly. Test labels are used only for AUC evaluation.
+}
+
+\begin{tcolorbox}[title = {The Reviewer \#2's Comment 2}]
+Table 4 states that parameters are fixed across datasets to eliminate tuning effects, but its last column still reports a different `$\alpha$` that maximizes AUC for each dataset. Even with this per-dataset oracle selection, the fused result is below at least one individual component on Cardio, Mushroom\_365, Mushroom\_467, Mushroom\_573, TicTac\_54, Wpbc, and Zoo. Because the fusion weight is label-selected and no common deployment rule is used, the gains on 21 of 28 datasets cannot yet be attributed specifically to the fusion mechanism or to the exploitation of intra-GB information.
+\end{tcolorbox}
+
+\response{
+Thank you for pointing out the inconsistency in the parameter settings and the interpretation of the ablation results. We have clarified the parameter settings used in the ablation study. In the revised manuscript, the bandwidth parameters and fusion weight $\alpha$ are selected using training AUC for each split and fixed before test evaluation. The last column of Table 4 now reports the training-selected values of $\alpha$ for seeds 42, 43, and 44.
+
+To examine the contribution of score fusion, we have retained the full model's training-selected parameters, GB structure, and the MGBs and their nearest neighboring MGBs used for LOF computation. We have evaluated GRFE, GBLOF, and their fusion on the same test data. The two component controls are not separately retuned. Thus, Table 4 compares the components used by the full model with their fusion under common settings.
+
+On the selected 24-dataset exploratory subset, the average AUCs of GRFE, GBLOF, and GBFES are 80.90\%, 80.20\%, and 88.57\%, respectively. The fused mean AUC exceeds both components on 14 datasets, lies between them on nine, and is below both on one. We have replaced the previous 21-out-of-28 statement with these results and limited the interpretation to the observed complementarity of the two components.
+
+\manuscript{For each split, we retain the full model's training-selected parameters and evaluate its GRFE and GBLOF components separately and in combination on the same test data, without changing the GB structure or the groups used for local scoring. The last column of Table \ref{ablation1} lists the values of $\alpha$ selected on the training set for seeds 42, 43, and 44, respectively. These values are fixed before test evaluation.
+
+\begin{table*}[!ht]
+\centering
+\caption{Ablation results regarding the score fusion mechanism (\%; mean $\pm$ sample standard deviation).}
+\label{ablation1}
+{\color{blue}
+\renewcommand{\arraystretch}{1}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccc|lcccc}
+\toprule
+\textbf{Dataset} & \textbf{GRFE} & \textbf{GBLOF} & \textbf{GBFES} & $\alpha$ & \textbf{Dataset} & \textbf{GRFE} & \textbf{GBLOF} & \textbf{GBFES} & $\alpha$ \\
+\midrule
+Adult\_343 & $89.82\pm1.10$ & $58.44\pm1.87$ & $\mathbf{90.38\pm1.17}$ & $0.9/0.9/0.9$ & Satellite & $73.66\pm1.15$ & $53.12\pm0.17$ & $\mathbf{74.60\pm0.79}$ & $0.8/0.9/0.8$ \\
+Adult\_694 & $84.32\pm0.59$ & $50.45\pm4.14$ & $\mathbf{84.40\pm0.46}$ & $0.9/0.9/0.9$ & Satimage2 & $99.63\pm0.11$ & $81.19\pm22.77$ & $\mathbf{99.64\pm0.05}$ & $0.7/0.7/0.9$ \\
+Bands\_6 & $66.81\pm13.90$ & $95.26\pm2.60$ & $\mathbf{95.37\pm1.93}$ & $0.1/0.7/0.2$ & Sick\_35 & $87.30\pm1.66$ & $72.31\pm12.62$ & $\mathbf{87.66\pm0.77}$ & $0.9/0.7/0.9$ \\
+Chess\_16 & $88.21\pm4.51$ & $\mathbf{98.89\pm0.48}$ & $98.87\pm0.51$ & $0.8/0.2/0.1$ & Speech & $51.32\pm5.36$ & $\mathbf{51.63\pm10.32}$ & $49.75\pm6.74$ & $0.2/0.5/0.1$ \\
+Chess\_34 & $78.43\pm0.19$ & $96.49\pm0.92$ & $\mathbf{96.98\pm0.97}$ & $0.1/0.8/0.9$ & TicTac\_12 & $72.18\pm7.62$ & $\mathbf{89.14\pm3.07}$ & $87.49\pm3.97$ & $0.8/0.1/0.2$ \\
+Chess\_87 & $83.19\pm6.27$ & $94.79\pm1.10$ & $\mathbf{96.21\pm1.10}$ & $0.5/0.2/0.3$ & TicTac\_26 & $72.84\pm11.23$ & $92.17\pm2.72$ & $\mathbf{92.77\pm3.62}$ & $0.1/0.1/0.2$ \\
+Chess\_185 & $78.95\pm0.59$ & $87.86\pm1.41$ & $\mathbf{90.29\pm0.39}$ & $0.5/0.4/0.3$ & TicTac\_32 & $65.86\pm2.71$ & $\mathbf{93.52\pm3.20}$ & $93.14\pm3.53$ & $0.1/0.1/0.2$ \\
+Diabetes\_26 & $\mathbf{95.12\pm2.27}$ & $83.05\pm3.90$ & $94.58\pm0.60$ & $0.6/0.9/0.8$ & Wbc & $91.63\pm3.93$ & $92.26\pm2.52$ & $\mathbf{92.50\pm2.57}$ & $0.7/0.7/0.9$ \\
+Ecoli & $\mathbf{85.04\pm4.11}$ & $78.99\pm1.66$ & $81.61\pm4.52$ & $0.2/0.2/0.2$ & Wbc\_39 & $\mathbf{99.30\pm0.15}$ & $46.88\pm19.43$ & $98.75\pm0.76$ & $0.9/0.9/0.9$ \\
+Ionosphere\_24 & $96.96\pm1.30$ & $92.94\pm1.95$ & $\mathbf{99.61\pm0.68}$ & $0.9/0.8/0.7$ & Wpbc & $\mathbf{54.11\pm4.26}$ & $49.92\pm5.03$ & $51.89\pm4.14$ & $0.9/0.4/0.1$ \\
+Letter & $63.91\pm1.67$ & $\mathbf{86.42\pm0.99}$ & $86.40\pm1.50$ & $0.5/0.5/0.2$ & Yeast\_5 & $99.47\pm0.09$ & $97.68\pm0.28$ & $\mathbf{99.73\pm0.12}$ & $0.9/0.9/0.9$ \\
+Lymphography & $81.30\pm13.17$ & $\mathbf{97.57\pm2.26}$ & $96.87\pm3.30$ & $0.5/0.7/0.1$ & Zoo & $82.23\pm20.02$ & $83.91\pm3.75$ & $\mathbf{86.24\pm15.36}$ & $0.7/0.9/0.9$ \\
+\midrule
+Average & 80.90 & 80.20 & 88.57 & -- & & & & & \\
+\bottomrule
+\end{tabular}}
+}
+\end{table*}
+
+With parameters selected on the training data and fixed for test evaluation, GBFES achieves a higher mean AUC than both individual components on 14 out of 24 datasets. This result suggests that GRFE and GBLOF provide complementary information on these datasets. The fused mean AUC lies between the two components on nine datasets and below both on one dataset. The different values of $\alpha$ selected on the training data also indicate that the relative contributions of global uncertainty and local density information vary across datasets and training splits. GRFE focuses on global uncertainty and GB-level distribution characteristics, while GBLOF emphasizes local density contrast using each MGB together with its nearest other MGB. Therefore, their fusion combines global structural information and local density information.
+}
+}
+
+
+\begin{tcolorbox}[title = {The Reviewer \#2's Comment 3}]
+Section 5.2 first defines `$N_k(x_i)$` as excluding `$x_i$` and then sets `$k_j=\min\{L,|MGB_j|\}$`. When `$|MGB_j| \le L$`, only `$|MGB_j|-1$` eligible neighbors exist, so the defined `$k_j$`-th neighbor does not exist; this is precisely the many-small-GB regime invoked in Section 6.3.2 to explain the `w/o MGB` result. It therefore remains impossible to distinguish whether the near-random AUC of 0.5259 in Table 5 reflects the absence of MGB merging or an undefined or implicitly clipped LOF neighborhood in the implementation.
+\end{tcolorbox}
+
+\response{
+Thank you for pointing out the inconsistency in the neighborhood definition. 
+We agree that the query sample must be excluded when determining the number of available neighbors. We have corrected the definition in Section 5.2 accordingly.
+
+In the revised method, LOF is computed using the samples in the current MGB together with its nearest other MGB, denoted by $\mathcal{U}_j$. The effective neighborhood size is $k=\min\{L,|\mathcal{U}_j|-1\}$ when $|\mathcal{U}_j|\geq2$. Thus, the neighborhood size does not exceed the number of available samples after excluding the query itself. If the entire set $\mathcal{U}_j$ contains only one sample, its local score is set to zero. A current MGB containing one sample can still receive a valid LOF score when its neighboring MGB supplies additional samples.
+
+We have also updated the ablation experiment and removed the explanation based on the previous AUC of 0.5259. In the configuration without MGB merging, the original GBs remain unmerged, while nearest-group extension and the same effective-neighborhood rule are retained. This configuration inherits the full model's training-selected parameters without further tuning. Its average test AUC is 76.89\%, compared with 88.57\% for the full model on the selected 24-dataset exploratory subset. The revised comparison therefore evaluates removing MGB merging with explicitly defined, valid neighborhoods. It does not rely on an undefined neighbor count to explain the performance difference.
+
+
+\manuscript{
+We retain $L=8$ and use the same value as the maximum LOF neighborhood size. Since the query sample is excluded from its own neighborhood, the effective size is $k=\min\{L,|\mathcal{U}_j|-1\}, \qquad |\mathcal{U}_j|\geq 2.$
+If $|\mathcal{U}_j|=1$, the local score is set to zero.
+If the current MGB contains only one sample but $|\mathcal{U}_j|\geq 2$, its LOF score is computed using the samples in $\mathcal{U}_j$.
+
+LOF is fitted on all samples in $\mathcal{U}_j$.
+Its raw scores are divided by the maximum raw LOF score over $\mathcal{U}_j$, after which only the scores for samples in $\mathcal{MGB}_j$ are retained.
+The retained scores from all MGBs are subsequently min-max normalized before fusion.
+}
+}
+
+
+\begin{tcolorbox}[title = {The Reviewer \#2's Comment 4}]
+Equation (11) calls `$||c_i-c_j||+r_i+r_j$` the distance between GBs, yet it gives `$dist(GB_i,GB_i)=2r_i$` and assigns two geometrically identical but separately indexed GBs a mutual similarity below 1 while forcing each diagonal entry to 1 by a separate branch. This patch provides formal reflexivity but makes the relation depend on object identity rather than geometry alone. It thus remains unsupported whether the resulting GFE/GRFE measures the claimed GB uncertainty rather than an artifact of this distance definition.
+\end{tcolorbox}
+%式（11）将`$||c_i-c_j||+r_i+r_j$`定义为晶界（GB）之间的距离，但该定义会得到`$dist(GB_i,GB_i)=2r_i$`；同时对于两个几何上完全相同、只是索引不同的晶界，其互相似度小于1，却又通过单独分支强制令对角元为1。该修正方案在形式上满足自反性，但使得该关系依赖对象标识，而非仅由几何特征决定。因此，仍无法证实由此得到的GFE/GRFE度量的是文中所说的晶界不确定性，而非该距离定义带来的人为偏差。
+\response{
+Thank you for pointing out this issue. We agree that the center-separation-plus-radii expression is not a mathematical metric and that defining the diagonal entries as one does not make the relation depend on geometry alone. We have clarified its intended role and this limitation in the paragraph following the fuzzy relation definition.
+
+Related GB-based methods also construct task-specific inter-ball relations using both centers and radii. For example, MGNR [1] uses center distance minus the sum of the radii and sets the distance to zero for overlapping balls. GBCT [2] uses a boundary-distance construction, shifts it to handle negative values, and separately sets the diagonal of its clustering similarity matrix to zero. These examples illustrate task-specific relation construction and special-case handling.
+
+\begin{enumerate}
+    \item Xie J, Xiang X, Xia S, et al. Mgnr: A multi-granularity neighbor relationship and its application in knn classification and clustering methods[J]. IEEE transactions on pattern analysis and machine intelligence, 2024, 46(12): 7956-7972.
+    \item Xia S, Shi B, Wang Y, et al. GBCT: efficient and adaptive clustering via granular-ball computing for complex data[J]. IEEE Transactions on Neural Networks and Learning Systems, 2025, 36(7): 12159-12172.
+\end{enumerate}
+
+Specifically, $dist_{\mathcal{B}}$ is used as a GB dissimilarity to construct the off-diagonal fuzzy relation. It combines center separation and GB radii, rather than measuring geometric overlap. In our construction, the radius terms incorporate within-GB dispersion: at a fixed center separation and bandwidth, larger radii produce a lower off-diagonal similarity. This is the modeling motivation for adding the radii, rather than subtracting them to describe boundary separation. The diagonal entries are defined separately as one. Separately indexed GBs with identical centers and equal positive radii can therefore have an off-diagonal similarity below one. We now state this explicitly in the manuscript.
+}
+
+\manuscript{
+where $dist_{\mathcal{B}}(\mathcal{GB}_i,\mathcal{GB}_j)
+=\|\boldsymbol{c}_i-\boldsymbol{c}_j\|+r_i+r_j$
+combines center separation and GB radii on the attribute subset $\mathcal{B}$, and $\sigma$ is the Gaussian kernel parameter. 
+The radius terms incorporate within-GB dispersion, so that, for a fixed center separation and bandwidth, larger radii lead to lower off-diagonal similarity.
+Although denoted by $dist_{\mathcal{B}}$, this quantity is used as a GB dissimilarity for constructing the off-diagonal fuzzy relation, rather than as a mathematical metric or a measure of geometric overlap. The diagonal entries are separately defined as $\widetilde{R}^{gb}_{\mathcal{B}}(\mathcal{GB}_i,\mathcal{GB}_i)=1$.
+Consequently, two separately indexed GBs with identical centers and equal positive radii can have an off-diagonal similarity below 1. The relation therefore depends on the GB objects in the generated representation, rather than on geometry alone.
+}
+
+\begin{tcolorbox}[title = {The Reviewer \#2's Comment 5}]
+Recomputing the per-dataset ranks from the 28×12 AUC values in Table 3 gives a standard Friedman/Iman-Davenport statistic of approximately 11.05 rather than the 12.1970 reported in Section 6.6; with `N=28`, `M=12`, and the commonly used Nemenyi critical-value coefficient of 3.268, the CD is approximately 3.15 rather than 3.6049 in Figure 5. The numerical mean ranks, CD formula, and critical value used are not reported, leaving these discrepancies unexplained. The significance groupings in Figure 5 therefore cannot currently be reproduced independently from Table 3.
+\end{tcolorbox}
+
+\response{
+Thank you for pointing out the discrepancies in the statistical analysis. We acknowledge that the previously reported test statistic and critical difference were incorrect and have replaced them with the corrected calculations for the revised evaluation. 
+
+The revised analysis uses a $24\times12$ matrix of unrounded mean test AUCs over three repetitions. Algorithms are ranked within each dataset in ascending AUC order, with rank 12 indicating the best performance and tied values assigned their average rank. Using these average ranks, we obtain the test statistic $\tau_F=3.6056$. At the significance level of 0.05, the critical value of the $F$-distribution with degrees of freedom $(11,253)$ is 1.8266.
+$q_{0.05}=3.268$, $M=12$, and $N=24$. The resulting critical difference is $CD=3.4014$. 
+These values replace the previous statistics because both the evaluation protocol and the dataset matrix have changed. They are not a recalculation of the original $28 \times 12$ table. 
+}
+
+\manuscript{
+At the significance level of 0.05, the calculation yields $\tau_F=3.6056$, whereas the critical value of the corresponding $F$-distribution is 1.8266. The computed statistic exceeds this threshold. 
+The null hypothesis of equal algorithm performance is rejected.
+
+The Nemenyi critical difference is calculated as
+\begin{equation}
+CD=q_{0.05}\sqrt{\frac{M(M+1)}{6N}}.
+\end{equation}
+
+With $q_{0.05}=3.268$, $M=12$, and $N=24$, the resulting critical difference is $CD=3.4014$.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.85\textwidth]{outlier_results_R3.pdf}
+  \caption{Nemenyi \textcolor{blue}{critical-difference comparison of mean AUC ranks on the selected 24 datasets}.}
+  \label{Nemenyi_figure}
+\end{figure}
+
+In the Nemenyi's test, algorithms are sorted in ascending order of AUC, which means a higher AUC value corresponds to a larger rank value. Fig. \ref{Nemenyi_figure} presents the mean rank of each algorithm on the horizontal axis, where a larger mean rank indicates better overall performance. Algorithms connected by the same red line have a mean rank difference below the reference CD. GBFES achieves the highest mean rank of 9.1042, followed by GBMOD at 7.5000 and FGAS at 7.2917. Its rank differences from WFRDA, GBDO, NeuTraL, and DRL exceed the reference CD, while the differences from the remaining seven methods do not. These threshold comparisons do not establish superiority on independent data.}
+
+
+
+
+\begin{tcolorbox}[title = {The Reviewer \#2's Comment 6}]
+ Table 1 treats all 28 datasets as independent blocks in the Friedman/Nemenyi analysis, but Bands contributes three variants, Mushroom four, and TicTac five, so 12 blocks arise from only three shared base data sources and mainly differ in anomaly proportion. Treating these highly correlated variants as independent datasets repeatedly weights the same underlying distributions and affects both mean ranks and the critical difference. It remains unclear whether the claimed cross-dataset stability and generalization persist without this dependence.
+\end{tcolorbox}
+
+\response{
+Thank you for pointing out the dependence among some of the benchmark variants. We agree that variants derived from the same underlying data source should not be treated as fully independent data sources.
+
+To examine the influence of repeated weighting on the average ranking, we performed an additional analysis using the unrounded mean AUCs underlying Table 3. Specifically, we aggregated the two Adult variants, four Chess variants, three TicTac variants, and the Satellite and Satimage2 datasets into four blocks according to their underlying data sources. For each algorithm, we averaged its AUC values across the datasets within each source family. Together with the remaining 13 datasets, this reduced the number of benchmark blocks from 24 to 17.
+
+After this aggregation, GBFES still achieved the highest mean rank, with a mean rank of 8.7059. Thus, its leading descriptive average rank was retained after reducing the repeated weighting of related datasets.}
+
+\manuscript{To examine the influence of related dataset variants on the average ranking, we additionally aggregated the two Adult variants, four Chess variants, three TicTac variants, and the Satellite and Satimage2 datasets into four source-family blocks. For each algorithm, we averaged its AUC values across the datasets within each source family. Together with the remaining 13 datasets, this yielded 17 blocks. The algorithms were then ranked within each block in ascending order of AUC, with rank 12 indicating the best performance and ties assigned their average rank. Averaging across these blocks, GBFES achieved the highest mean rank of 8.7059. Thus, GBFES retained the highest descriptive mean rank after aggregation.}
+
+\begin{tcolorbox}[title = {The Reviewer \#2's Comment 7}]
+ Table 3 reports one AUC for each method-dataset pair without random seeds, repeat counts, standard deviations, or confidence intervals, although the comparison includes deep models and the GB generation in GBFES relies on 2-Means. A Nemenyi test across datasets measures rank differences between datasets and does not estimate run-to-run variability for any method. The current evidence therefore cannot establish whether the best/second-best counts and several small AUC gaps exceed variation from initialization and training.
+\end{tcolorbox}
+%
+\response{
+Thank you for pointing out the lack of repeated-run results. \textcolor{blue}{We agree that cross-dataset ranking tests and run-to-run variability address different aspects of evaluation, and that the Nemenyi test does not replace repeated experiments.}
+
+We have completed the revised evaluation for all 12 methods using three stratified training/test splits with random seeds 42, 43, and 44. All methods use the same split indices for each dataset and repetition. Parameters are selected on the training data and fixed before test scoring for the shallow methods, while the deep methods are fitted using normal training samples. Table 3 now reports the mean test AUC and sample standard deviation over the three repetitions for every method--dataset pair. The repeat count, seeds, and evaluation procedure are specified in Section 6.1.3.
+
+The reported standard deviations reflect the combined variability associated with data splitting, parameter selection, and stochastic computation, including GB generation and model training. They do not isolate initialization variability under a fixed data split. 
+Reporting the mean AUC and sample standard deviation over three repetitions provides a more informative assessment than a single run by summarizing both average performance and observed run-to-run variability. The best/second-best
+counts are calculated from the mean AUCs. We have revised the corresponding interpretation accordingly.}
+
+
+\manuscript{
+Each dataset is randomly divided into approximately equal training and test halves using stratified sampling with seeds 42, 43, and 44. All methods share the same splits, and preprocessing parameters are fitted on training data only. For each method-dataset pair, we report the mean test AUC and sample standard deviation over the three repetitions, reflecting variability from data splitting, parameter selection, and stochastic computation.}
+
+
+
+\section{Decision Letter}
+
+Manuscript Number: INFFUS-D-26-00310R2 
+
+Granular-Ball Fuzzy Entropy Based Multi-Granularity Fusion Model For Anomaly Detection 
+
+Dear Dr. Yuan, 
+
+Thank you for submitting your manuscript to Information Fusion. 
+
+I have completed my evaluation of your manuscript. The reviewers recommend reconsideration of your manuscript following minor/major revision and modification. I invite you to resubmit your manuscript after addressing the comments below. Please resubmit your revised manuscript by Oct 03, 2026. 
+
+When revising your manuscript, please consider all issues mentioned in the reviewers' comments carefully: please outline every change made in response to their comments and provide suitable rebuttals for any comments not addressed. Please note that your revised submission may need to be re-reviewed. 
+
+To submit your revised manuscript, please log in as an author at https://www.editorialmanage\\-r.com/inffus/, and navigate to the "Submissions Needing Revision" folder under the Author Main Menu. 
+
+Research Elements (optional)
+This journal encourages you to share research objects - including your raw data, methods, protocols, software, hardware and more – which support your original research article in a Research Elements journal. Research Elements are open access, multidisciplinary, peer-reviewed journals which make the objects associated with your research more discoverable, trustworthy and promote replicability and reproducibility. As open access journals, there may be an Article Publishing Charge if your paper is accepted for publication. Find out more about the Research Elements journals at https://www.elsevier.com/authors/tools-and-resources/research-elements-journals?dgcid=ec\_em\_research\_elements\_email.
+
+Information Fusion values your contribution and I look forward to receiving your revised manuscript.  
+
+Kind regards,
+
+Salvador García-Lopez 
+
+Editor-in-Chief 
+
+Information Fusion 
+
+Editor and Reviewer comments: 
+
+
+
+Reviewer \#1: Authors have addressed all my conserns. I have no question.
+
+
+Reviewer \#2: 1.Section 6.1.3 and Table 2 search `$\alpha \in [0.1,0.9]$` and `$\delta \in [0.05,1]$` for GBFES, and the response letter explicitly states that ground-truth labels are used to select parameters by optimal AUC, yet the same section still describes the evaluation as "truly unsupervised." The mean AUC of 0.9024 in Table 3 is therefore an oracle, label-assisted model-selection result rather than performance under label-free deployment. Figure 6 shows a mean AUC of only about 0.80 when the other parameter is fixed, and this marked gap leaves it unresolved whether GBFES remains competitive under genuinely unsupervised parameter selection.
+
+2.Table 4 states that parameters are fixed across datasets to eliminate tuning effects, but its last column still reports a different `$\alpha$` that maximizes AUC for each dataset. Even with this per-dataset oracle selection, the fused result is below at least one individual component on Cardio, Mushroom\_365, Mushroom\_467, Mushroom\_573, TicTac\_54, Wpbc, and Zoo. Because the fusion weight is label-selected and no common deployment rule is used, the gains on 21 of 28 datasets cannot yet be attributed specifically to the fusion mechanism or to the exploitation of intra-GB information.
+
+3.Section 5.2 first defines `$N_k(x_i)$` as excluding `$x_i$` and then sets `$k_j=\min\{L,|MGB_j|\}$`. When `$|MGB_j| \le L$`, only `$|MGB_j|-1$` eligible neighbors exist, so the defined `$k_j$`-th neighbor does not exist; this is precisely the many-small-GB regime invoked in Section 6.3.2 to explain the `w/o MGB` result. It therefore remains impossible to distinguish whether the near-random AUC of 0.5259 in Table 5 reflects the absence of MGB merging or an undefined or implicitly clipped LOF neighborhood in the implementation.
+
+4.Equation (11) calls `$||c_i-c_j||+r_i+r_j$` the distance between GBs, yet it gives `$dist(GB_i,GB_i)=2r_i$` and assigns two geometrically identical but separately indexed GBs a mutual similarity below 1 while forcing each diagonal entry to 1 by a separate branch. This patch provides formal reflexivity but makes the relation depend on object identity rather than geometry alone. It thus remains unsupported whether the resulting GFE/GRFE measures the claimed GB uncertainty rather than an artifact of this distance definition.
+
+5. Recomputing the per-dataset ranks from the 28×12 AUC values in Table 3 gives a standard Friedman/Iman-Davenport statistic of approximately 11.05 rather than the 12.1970 reported in Section 6.6; with `N=28`, `M=12`, and the commonly used Nemenyi critical-value coefficient of 3.268, the CD is approximately 3.15 rather than 3.6049 in Figure 5. The numerical mean ranks, CD formula, and critical value used are not reported, leaving these discrepancies unexplained. The significance groupings in Figure 5 therefore cannot currently be reproduced independently from Table 3.
+
+6. Table 1 treats all 28 datasets as independent blocks in the Friedman/Nemenyi analysis, but Bands contributes three variants, Mushroom four, and TicTac five, so 12 blocks arise from only three shared base data sources and mainly differ in anomaly proportion. Treating these highly correlated variants as independent datasets repeatedly weights the same underlying distributions and affects both mean ranks and the critical difference. It remains unclear whether the claimed cross-dataset stability and generalization persist without this dependence.
+
+7. Table 3 reports one AUC for each method-dataset pair without random seeds, repeat counts, standard deviations, or confidence intervals, although the comparison includes deep models and the GB generation in GBFES relies on 2-Means. A Nemenyi test across datasets measures rank differences between datasets and does not estimate run-to-run variability for any method. The current evidence therefore cannot establish whether the best/second-best counts and several small AUC gaps exceed variation from initialization and training.
+
+
+
+More information and support
+
+FAQ: How do I revise my submission in Editorial Manager?
+
+https://service.elsevier.com/app/answers/detail/a\_id/28463/supporthub/publishing/
+
+FAQ: How can I reset a forgotten password?
+https://service.elsevier.com/app/answers/detail/\\a\_id/28452/supporthub/publishing/
+For further assistance, please visit our customer service site: https://service.elsevier.com/app/home/supporthub/publishing/
+Here you can search for solutions on a range of topics, find answers to frequently asked questions, and learn more about Editorial Manager via interactive tutorials. You can also talk 24/7 to our customer support team by phone and 24/7 by live chat and email
+
+At Elsevier, we want to help all our authors to stay safe when publishing. Please be aware of fraudulent messages requesting money in return for the publication of your paper. If you are publishing open access with Elsevier, bear in mind that we will never request payment before the paper has been accepted. We have prepared some guidelines (https://www.elsevier.com/connect/authors-update/seven-top-tips-on-stopping-apc-scams ) that you may find helpful, including a short video on Identifying fake acceptance letters (https://www.youtube.com/watch?v=o5l8thD9XtE ). Please remember that you can contact Elsevier s Researcher Support team (https://service.elsevier.com/app/home/supporthub/publi\\-shing/) at any time if you have questions about your manuscript, and you can log into Editorial Manager to check the status of your manuscript (https://service.elsevier.com/app/answers\\/detail/a\_id/29155/c/10530/supporthub/publishing/kw/status/).
+
+\#AU\_INFFUS\#
+
+To ensure this email reaches the intended recipient, please do not delete the above code
+
+
+\end{document}

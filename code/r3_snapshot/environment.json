@@ -1,0 +1,15 @@
+{
+  "python": "3.11.15 | packaged by conda-forge | (main, Jun 11 2026, 03:34:02) [GCC 14.3.0]",
+  "executable": "/opt/conda/bin/python",
+  "packages": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1",
+    "pyod": "2.0.6",
+    "pandas": "3.0.5",
+    "python-flint": "0.9.0"
+  },
+  "native_threads": 1,
+  "dependencies_readonly": "/GBFES/Comparison_Methods/GBFES_rank_acceptance_20261025/dependencies",
+  "no_environment_install": true
+}

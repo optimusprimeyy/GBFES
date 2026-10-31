@@ -1,0 +1,1947 @@
+[
+  {
+    "path": "paper/main.tex",
+    "source": "organization notes 2026-10-31",
+    "sha256": "aaa99104b5bdeecb8892bb4abcef3c5c142ececcf7532b897f8110461afb39de"
+  },
+  {
+    "path": "paper/references.bib",
+    "source": "GBFES_INFFUS (1).zip!myGBFESreference.bib",
+    "sha256": "efc386d79ec5255c3ca81bed31746a714d0ff4ca065737384fa6a74572866581"
+  },
+  {
+    "path": "paper/elsarticle-num.bst",
+    "source": "GBFES_INFFUS (1).zip!elsarticle-num.bst",
+    "sha256": "f04dfa2f78d0198ab8e4055b609dc0b91bdb730743cbbd549d84270f20d11394"
+  },
+  {
+    "path": "paper/figures/letter.pdf",
+    "source": "GBFES_INFFUS (1).zip!Figures/letter.pdf",
+    "sha256": "04a39db0e41bfb4479be0acc618f8d18c6255f4fff7dfe29de6117603b44b4db"
+  },
+  {
+    "path": "paper/figures/bands_band_6_variant1.pdf",
+    "source": "GBFES_INFFUS (1).zip!Figures/bands_band_6_variant1.pdf",
+    "sha256": "a8248dee6b4e0e1ef3b00b168dabc1c2d48b311ca1ddd5c68faac0e8885f17ba"
+  },
+  {
+    "path": "paper/figures/tic_tac_toe_negative_32_variant1.pdf",
+    "source": "GBFES_INFFUS (1).zip!Figures/tic_tac_toe_negative_32_variant1.pdf",
+    "sha256": "1013e498d982bd9964469f4f792915837818815e8e349894afd248910606cec6"
+  },
+  {
+    "path": "paper/figures/wbc.pdf",
+    "source": "GBFES_INFFUS (1).zip!Figures/wbc.pdf",
+    "sha256": "97d72969177aea07a7382395bda298a9cdb3cb8dcf2fe3feb46042c595edf5c1"
+  },
+  {
+    "path": "paper/figures/tic_tac_toe_negative_26_variant1.pdf",
+    "source": "GBFES_INFFUS (1).zip!Figures/tic_tac_toe_negative_26_variant1.pdf",
+    "sha256": "7ac67889bb8abc4153a047d9b9dd966103c1038aab01c2ec74e8360f00853681"
+  },
+  {
+    "path": "paper/figures/chess_nowin_87_variant1.pdf",
+    "source": "GBFES_INFFUS (1).zip!Figures/chess_nowin_87_variant1.pdf",
+    "sha256": "18111f7884cf7a52d0b6d80634f66f9f15747c73b1e1733f3173444eb154b93a"
+  },
+  {
+    "path": "paper/figures/chess_nowin_16_variant1.pdf",
+    "source": "GBFES_INFFUS (1).zip!Figures/chess_nowin_16_variant1.pdf",
+    "sha256": "d3d5ea41159687c23915c8f579d9cb7910dd250e7e82fca1f35ed307edb88e00"
+  },
+  {
+    "path": "paper/figures/ecoli.pdf",
+    "source": "GBFES_INFFUS (1).zip!Figures/ecoli.pdf",
+    "sha256": "e3ff5b0c154e1d9665aa7cd746d8343e8b6b72d0ee86c16ac9f2e23960340be9"
+  },
+  {
+    "path": "paper/figures/ionosphere_b_24_variant1.pdf",
+    "source": "GBFES_INFFUS (1).zip!Figures/ionosphere_b_24_variant1.pdf",
+    "sha256": "2909c995dc39a6c6ac07a01d27b312e5d18897fbd0fb35ff66a5079b96bfaac0"
+  },
+  {
+    "path": "paper/figures/outlier_results_R3.pdf",
+    "source": "GBFES_INFFUS (1).zip!Figures/outlier_results_R3.pdf",
+    "sha256": "6172bc43f3427a78a0e1e0c3e8c01f3409910c011d47e611b3d425892d9b13f8"
+  },
+  {
+    "path": "paper/figures/diabetes_tested_positive_26_variant1.pdf",
+    "source": "GBFES_INFFUS (1).zip!Figures/diabetes_tested_positive_26_variant1.pdf",
+    "sha256": "4bbe86de782c5b957705ed6fd7125289db4cb7a16fc837de7d52e5054aa9ce92"
+  },
+  {
+    "path": "paper/figures/tic_tac_toe_negative_12_variant1.pdf",
+    "source": "GBFES_INFFUS (1).zip!Figures/tic_tac_toe_negative_12_variant1.pdf",
+    "sha256": "be696ad801ce243caea5c99238639e0fdbe836f4269763558e52e11cf403d3c5"
+  },
+  {
+    "path": "paper/figures/sensitivity.pdf",
+    "source": "GBFES_INFFUS (1).zip!Figures/sensitivity.pdf",
+    "sha256": "c27ce66cf567faaad9daf872f1643d54e7c92cbf96dc720996fa2b4b5435dd84"
+  },
+  {
+    "path": "paper/figures/interpretability_case_R3.pdf",
+    "source": "GBFES_INFFUS (1).zip!Figures/interpretability_case_R3.pdf",
+    "sha256": "0c0792d5e3ab509a22cca168e8caa7b77ebc9b0ed3fd6a2e61adbdb9b502e7bc"
+  },
+  {
+    "path": "paper/figures/sick_sick_35_variant1.pdf",
+    "source": "GBFES_INFFUS (1).zip!Figures/sick_sick_35_variant1.pdf",
+    "sha256": "77418d22c84989a13bcb6472190d06e4e121cd9118990cda088c061cbd71b487"
+  },
+  {
+    "path": "paper/figures/wpbc_variant1.pdf",
+    "source": "GBFES_INFFUS (1).zip!Figures/wpbc_variant1.pdf",
+    "sha256": "1b2146ee2e4e52467bd9c2730263ea9d001773eda8dd4ac80647fa6ca4f158f7"
+  },
+  {
+    "path": "paper/figures/sensitivity_L.pdf",
+    "source": "GBFES_INFFUS (1).zip!Figures/sensitivity_L.pdf",
+    "sha256": "a4efe980a069405426c06836b9670a80719e6f6c0484b1fc4ea7bff677b602c3"
+  },
+  {
+    "path": "paper/figures/satimage2.pdf",
+    "source": "GBFES_INFFUS (1).zip!Figures/satimage2.pdf",
+    "sha256": "9ec50e40e6b129e38041f535ab014c9d2cb5ee8aa7913a17df94c22942ebc471"
+  },
+  {
+    "path": "paper/figures/satellite.pdf",
+    "source": "GBFES_INFFUS (1).zip!Figures/satellite.pdf",
+    "sha256": "d933a2e2e6e524d776e0a75c736cab086608591f32afb06fc397357262584fe3"
+  },
+  {
+    "path": "paper/figures/framework_of_GBFES.pdf",
+    "source": "GBFES_INFFUS (1).zip!Figures/framework_of_GBFES.pdf",
+    "sha256": "92165f7674d9b9c89236e1ccab77a9f3cb1d90c77c91798542ca45bc0aa860d4"
+  },
+  {
+    "path": "paper/figures/wbc_malignant_39_variant1.pdf",
+    "source": "GBFES_INFFUS (1).zip!Figures/wbc_malignant_39_variant1.pdf",
+    "sha256": "52574b4f70d411ea6355819cd38971fe0c3306ab7b156698160e8f7aff0fe4fd"
+  },
+  {
+    "path": "paper/figures/chess_nowin_185_variant1.pdf",
+    "source": "GBFES_INFFUS (1).zip!Figures/chess_nowin_185_variant1.pdf",
+    "sha256": "3fbae664be89ee226beb035ab303d6798af7ac7071944286a3726d8b630dcde7"
+  },
+  {
+    "path": "paper/figures/speech.pdf",
+    "source": "GBFES_INFFUS (1).zip!Figures/speech.pdf",
+    "sha256": "4a7e2f112817cefe6b97d8570c8b4ba4ebec192058df45733ae4c144565bd2dc"
+  },
+  {
+    "path": "paper/figures/yeast_ERL_5_variant1.pdf",
+    "source": "GBFES_INFFUS (1).zip!Figures/yeast_ERL_5_variant1.pdf",
+    "sha256": "319a78349d1e9c06ad481bd039b871892ee70569be8e9e27d46e5b6ad3711053"
+  },
+  {
+    "path": "paper/figures/zoo_variant1.pdf",
+    "source": "GBFES_INFFUS (1).zip!Figures/zoo_variant1.pdf",
+    "sha256": "ed5c1bacaf652bd110ecbe52f5df33fe56a0e7548e3bac0d283f8ccf46d8e632"
+  },
+  {
+    "path": "paper/figures/adult_morethan50K_343_variant1.pdf",
+    "source": "GBFES_INFFUS (1).zip!Figures/adult_morethan50K_343_variant1.pdf",
+    "sha256": "6629b6492f8847c63173758a166ada8841cd2e0582a4c14b6a64cc5d3d4e05ea"
+  },
+  {
+    "path": "paper/figures/adult_morethan50K_694_variant1.pdf",
+    "source": "GBFES_INFFUS (1).zip!Figures/adult_morethan50K_694_variant1.pdf",
+    "sha256": "7d6cc00b150ad15b6ce451fb3774593dbbb303f552ddd9681dcdee9f0f76646a"
+  },
+  {
+    "path": "paper/figures/lymphography.pdf",
+    "source": "GBFES_INFFUS (1).zip!Figures/lymphography.pdf",
+    "sha256": "005b97d12452d22b52a30cd52b9f5f6d2eb5ab1c1adf2bb2ed8c8b870837aa7f"
+  },
+  {
+    "path": "paper/figures/chess_nowin_34_variant1.pdf",
+    "source": "GBFES_INFFUS (1).zip!Figures/chess_nowin_34_variant1.pdf",
+    "sha256": "9ff86a6ed07400c1c527f17cdef261fd1cc28f4deba905dfbab7f7c394c62708"
+  },
+  {
+    "path": "paper/response/name.tex",
+    "source": "Response_INFFUS_D_26_00310R3 (1).zip!name.tex",
+    "sha256": "e624e5fa387781244930631d6138446d82f90ed49e32fd63258366985b59a90a"
+  },
+  {
+    "path": "paper/response/ar2rc.cls",
+    "source": "Response_INFFUS_D_26_00310R3 (1).zip!ar2rc.cls",
+    "sha256": "a74b61caa2a22f5a3aa39829d92a52560611e21f3155908ab928599661c37db2"
+  },
+  {
+    "path": "paper/response/reference.bib",
+    "source": "Response_INFFUS_D_26_00310R3 (1).zip!reference.bib",
+    "sha256": "8f9d97c05d492dc854f801b2d53fd042808cd196acc3ef922a92508ca61d69bc"
+  },
+  {
+    "path": "paper/response/outlier_results_R3.pdf",
+    "source": "Response_INFFUS_D_26_00310R3 (1).zip!outlier_results_R3.pdf",
+    "sha256": "6172bc43f3427a78a0e1e0c3e8c01f3409910c011d47e611b3d425892d9b13f8"
+  },
+  {
+    "path": "notes/manuscript_history/GBFES_R3(unmarked).tex",
+    "source": "GBFES_INFFUS (1).zip!GBFES_R3(unmarked).tex",
+    "sha256": "34a071c08ae1c6046365196e307aaee40c15b2eed0296cbd4bfaa4f196ce905c"
+  },
+  {
+    "path": "notes/manuscript_history/GBFES_R1.tex",
+    "source": "GBFES_INFFUS (1).zip!GBFES_R1.tex",
+    "sha256": "8fb382a686ed2eefcb76a5e03e392637020b1b909d426ad0e23f35de47c225f5"
+  },
+  {
+    "path": "notes/manuscript_history/GBFES_R2.tex",
+    "source": "GBFES_INFFUS (1).zip!GBFES_R2.tex",
+    "sha256": "3ee43e47b64044d0b1eaa9a61292531924baca380c23fc37c4ab44c8b69663db"
+  },
+  {
+    "path": "notes/manuscript_history/GBFES.tex",
+    "source": "GBFES_INFFUS (1).zip!GBFES.tex",
+    "sha256": "9d885ca50e18533466dad90a7836f458b9c223d0853a0aa1b7da5840148786cb"
+  },
+  {
+    "path": "notes/README_original.md",
+    "source": "D:\\sihanwang\\GBFES\\GBFES_INFFUS_R3\\GITHUB\\整理前备份_20261031\\README.md",
+    "sha256": "7b51067baceae69f05a6eb07e5858d785eb57154d6b3c86c7f62404a39c5e7af"
+  },
+  {
+    "path": "results/r3/all82_D_ablations.csv",
+    "source": "D:\\sihanwang\\GBFES\\GBFES_INFFUS_R3\\R3_reproducibility\\all82_D_ablations.csv",
+    "sha256": "6c17ecf097a6f20c49f258e32dcee5505fa9091f93dae8e5d2c619ed30651427"
+  },
+  {
+    "path": "results/r3/all82_mean_sd.csv",
+    "source": "D:\\sihanwang\\GBFES\\GBFES_INFFUS_R3\\R3_reproducibility\\all82_mean_sd.csv",
+    "sha256": "875a15ef18e085773385763f174abb098edfa12eeff2433391ff43af37fbda9f"
+  },
+  {
+    "path": "results/r3/all82_run_details.csv",
+    "source": "D:\\sihanwang\\GBFES\\GBFES_INFFUS_R3\\R3_reproducibility\\all82_run_details.csv",
+    "sha256": "76b482770202e829a673f8f39b144df14f73256bcf41d28d44c9e333ca63906a"
+  },
+  {
+    "path": "results/r3/cohort_mean_AUC.csv",
+    "source": "D:\\sihanwang\\GBFES\\GBFES_INFFUS_R3\\R3_reproducibility\\cohort_mean_AUC.csv",
+    "sha256": "c282f9bd23b18cf869a83c4aa532a784594658497ea9591fe04e8cc458b85e3d"
+  },
+  {
+    "path": "results/r3/D_selected_training_parameters.csv",
+    "source": "D:\\sihanwang\\GBFES\\GBFES_INFFUS_R3\\R3_reproducibility\\D_selected_training_parameters.csv",
+    "sha256": "f57413b5cf956f6742f29c46b7533428a00128be244de5c85787594845daf44c"
+  },
+  {
+    "path": "results/r3/mean_ranks_current_ascending.csv",
+    "source": "D:\\sihanwang\\GBFES\\GBFES_INFFUS_R3\\R3_reproducibility\\mean_ranks_current_ascending.csv",
+    "sha256": "2958bc2a15f560c532cfd155bdee4a23b8a4f4eaa94565ef4f889fb939f13a58"
+  },
+  {
+    "path": "results/r3/ranking_statistics.json",
+    "source": "D:\\sihanwang\\GBFES\\GBFES_INFFUS_R3\\R3_reproducibility\\ranking_statistics.json",
+    "sha256": "c720c65a7db172a38f75d6c7ddab7581b36c9297e980e00bd62d8cc7d1bd1249"
+  },
+  {
+    "path": "results/r3/README.md",
+    "source": "D:\\sihanwang\\GBFES\\GBFES_INFFUS_R3\\R3_reproducibility\\README.md",
+    "sha256": "bfec517a64895b6316bb8faccba5604887db60fe6a3bb3d785d02d014c2fdfcc"
+  },
+  {
+    "path": "code/analysis/recompute_statistics.py",
+    "source": "D:\\sihanwang\\GBFES\\GBFES_INFFUS_R3\\R3_reproducibility\\recompute_statistics.py",
+    "sha256": "7ad765696b4713563afe02efc32d43c9d0d0eb724070262887ceec90ab0c28e7"
+  },
+  {
+    "path": "results/r3/revision_checks.json",
+    "source": "D:\\sihanwang\\GBFES\\GBFES_INFFUS_R3\\R3_reproducibility\\revision_checks.json",
+    "sha256": "458493ec5b7c8ed322d08b7edcb4eb4f21ea63c790cad694b37ad7609881a621"
+  },
+  {
+    "path": "results/r3/selected24_dataset_metadata.csv",
+    "source": "D:\\sihanwang\\GBFES\\GBFES_INFFUS_R3\\R3_reproducibility\\selected24_dataset_metadata.csv",
+    "sha256": "adef938ae7684a49dbb73e046eb4ebd4da5b04c43a100bed96785df0d8f7467b"
+  },
+  {
+    "path": "results/r3/selected24_mean_sd.csv",
+    "source": "D:\\sihanwang\\GBFES\\GBFES_INFFUS_R3\\R3_reproducibility\\selected24_mean_sd.csv",
+    "sha256": "b20cccfccd4d999b1eb6b451729db8e69f4361686cc211e42701bb13e5b11414"
+  },
+  {
+    "path": "results/r3/statistics_current_ascending.json",
+    "source": "D:\\sihanwang\\GBFES\\GBFES_INFFUS_R3\\R3_reproducibility\\statistics_current_ascending.json",
+    "sha256": "b0be73ffdca38a14dff5328be4d6e7a33fc89e1cbf911816cb16053a64926d72"
+  },
+  {
+    "path": "code/analysis/subset_selection.py",
+    "source": "D:\\sihanwang\\GBFES\\GBFES_INFFUS_R3\\R3_reproducibility\\subset_selection.py",
+    "sha256": "5106872f44d7abe89497d0239c294926b432a4455fd4be65295b152efafe46d3"
+  },
+  {
+    "path": "results/r3/subset_selection_record.json",
+    "source": "D:\\sihanwang\\GBFES\\GBFES_INFFUS_R3\\R3_reproducibility\\subset_selection_record.json",
+    "sha256": "0aba38c2451ab6364727f497d58b9f127444f5fca745abb3ca53ef254a2e3333"
+  },
+  {
+    "path": "code/r3_snapshot/code_versions.json",
+    "source": "D:\\sihanwang\\GBFES\\GBFES_INFFUS_R3\\R3_reproducibility\\algorithm_source\\code_versions.json",
+    "sha256": "635e97eb6ae03c538b5b8b49e9a21fe292fffe679de4b0493e13fad6120aa5a6"
+  },
+  {
+    "path": "code/r3_snapshot/environment.json",
+    "source": "D:\\sihanwang\\GBFES\\GBFES_INFFUS_R3\\R3_reproducibility\\algorithm_source\\environment.json",
+    "sha256": "39bf766df1de8d5b431d022659fab284be2d9f9bda92483096891690183f0ccb"
+  },
+  {
+    "path": "code/r3_snapshot/protocol.json",
+    "source": "D:\\sihanwang\\GBFES\\GBFES_INFFUS_R3\\R3_reproducibility\\algorithm_source\\protocol.json",
+    "sha256": "c14f541b3e63571027e4d3c0bfb8346b99d23754923dfa48b2faaacbe4b1a32c"
+  },
+  {
+    "path": "code/r3_snapshot/code/accepted_structures.py",
+    "source": "D:\\sihanwang\\GBFES\\GBFES_INFFUS_R3\\R3_reproducibility\\algorithm_source\\code\\accepted_structures.py",
+    "sha256": "468b327f19dbe59a35f2f629844af526433a7fe3f457e33c988ddddb422cd7f0"
+  },
+  {
+    "path": "code/r3_snapshot/code/bandwidth_contract.py",
+    "source": "D:\\sihanwang\\GBFES\\GBFES_INFFUS_R3\\R3_reproducibility\\algorithm_source\\code\\bandwidth_contract.py",
+    "sha256": "121e8136179be97ba50127d4ef344d8c34b0700337624dfdaae7d02a684ced20"
+  },
+  {
+    "path": "code/r3_snapshot/code/certified_order.py",
+    "source": "D:\\sihanwang\\GBFES\\GBFES_INFFUS_R3\\R3_reproducibility\\algorithm_source\\code\\certified_order.py",
+    "sha256": "cf97c73d732a2a0f43a3794942c5c4e8e8344e104d642198910aa0d5e9b3e173"
+  },
+  {
+    "path": "code/r3_snapshot/code/common.py",
+    "source": "D:\\sihanwang\\GBFES\\GBFES_INFFUS_R3\\R3_reproducibility\\algorithm_source\\code\\common.py",
+    "sha256": "603e838fe5eab622214de5afde18190bc8be199fdec8a1d48a4a7756806be985"
+  },
+  {
+    "path": "code/r3_snapshot/code/formal_experiment.py",
+    "source": "D:\\sihanwang\\GBFES\\GBFES_INFFUS_R3\\R3_reproducibility\\algorithm_source\\code\\formal_experiment.py",
+    "sha256": "8b0dbc37714367eec8e881a4f908936bb47cb4b117665ccdec4a30234b6df074"
+  },
+  {
+    "path": "code/r3_snapshot/code/native.py",
+    "source": "D:\\sihanwang\\GBFES\\GBFES_INFFUS_R3\\R3_reproducibility\\algorithm_source\\code\\native.py",
+    "sha256": "aa77c65c03262a8d6fc481f3ebb0ad37298ff4c902b86e0dd015ffad7090757c"
+  },
+  {
+    "path": "code/r3_snapshot/code/neighborhood.py",
+    "source": "D:\\sihanwang\\GBFES\\GBFES_INFFUS_R3\\R3_reproducibility\\algorithm_source\\code\\neighborhood.py",
+    "sha256": "df4d408211c10d508afa1665960654cb16acc06c162bfc74c8a25f3283f322ad"
+  },
+  {
+    "path": "code/r3_snapshot/code/outer_cache.py",
+    "source": "D:\\sihanwang\\GBFES\\GBFES_INFFUS_R3\\R3_reproducibility\\algorithm_source\\code\\outer_cache.py",
+    "sha256": "4e7f3dc8a4231da883bde1747e3f6fc622f9f96e067d069e571e01f23571b1d3"
+  },
+  {
+    "path": "code/r3_snapshot/code/variants.py",
+    "source": "D:\\sihanwang\\GBFES\\GBFES_INFFUS_R3\\R3_reproducibility\\algorithm_source\\code\\variants.py",
+    "sha256": "9283bdb32cf8cdbc7394f366a072008b52167e8d8459acc4d2759da3554b9750"
+  },
+  {
+    "path": "code/r3_snapshot/code/baseline/GBFES.py",
+    "source": "D:\\sihanwang\\GBFES\\GBFES_INFFUS_R3\\R3_reproducibility\\algorithm_source\\code\\baseline\\GBFES.py",
+    "sha256": "b88ee6686e73c47112fd1f007341af3e9b673d4054b25b864e701ada91b4c0ff"
+  },
+  {
+    "path": "code/r3_snapshot/code/baseline/GBshengcheng.py",
+    "source": "D:\\sihanwang\\GBFES\\GBFES_INFFUS_R3\\R3_reproducibility\\algorithm_source\\code\\baseline\\GBshengcheng.py",
+    "sha256": "fe8e276da354cafac7dd2797af757ec1e242c2d3ec677bee3191f754002af94b"
+  },
+  {
+    "path": "code/baseline_snapshot/DRL/DRL_contaminated.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/DRL/DRL_contaminated.py",
+    "sha256": "a0031c90fbee7e14af25bd1e0143ccb07e2d5ac76041013517bbaeeaef38a537"
+  },
+  {
+    "path": "code/baseline_snapshot/DRL/DRL_experiments.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/DRL/DRL_experiments.py",
+    "sha256": "12dc31490ff6e994a42a68efd8db9c3cc1a8c49b667103507512cb43c68af8d7"
+  },
+  {
+    "path": "code/baseline_snapshot/DRL/DataSet/DataLoader.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/DRL/DataSet/DataLoader.py",
+    "sha256": "e4a8d68882364896dff35aa95458443696d328be028ac9d350c483d236b811e9"
+  },
+  {
+    "path": "code/baseline_snapshot/DRL/DataSet/MyDataset.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/DRL/DataSet/MyDataset.py",
+    "sha256": "1346345f63ccab920469692a607899bd49dfb164b7d9609eaab7c0346b6e6e64"
+  },
+  {
+    "path": "code/baseline_snapshot/DRL/PrototypeNet/Model.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/DRL/PrototypeNet/Model.py",
+    "sha256": "5583e75eeabe3f4601623faaf0c353473de6903dcb9417f88ab85ca3dbecbb43"
+  },
+  {
+    "path": "code/baseline_snapshot/DRL/PrototypeNet/Trainer.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/DRL/PrototypeNet/Trainer.py",
+    "sha256": "5ae9dcd36db6cbd2d8aef624c4ec2f3c1e407fda78a6b5a10bed918febdfb92b"
+  },
+  {
+    "path": "code/baseline_snapshot/DRL/configs.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/DRL/configs.py",
+    "sha256": "584539ecbe51bf87a7d69376bd084ae1d7ac1f7ea21bfc7edaeafb407e2d97aa"
+  },
+  {
+    "path": "code/baseline_snapshot/DRL/predefines.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/DRL/predefines.py",
+    "sha256": "182b93e49e8b14387c156cbffeb056aada3cd5e4195814f63f59ba07ecc711ac"
+  },
+  {
+    "path": "code/baseline_snapshot/DRL/utils.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/DRL/utils.py",
+    "sha256": "0fa55c2fa7c2e0729d46608edfa7262dd4d2b1173a71e8d2c64595a03e8143a1"
+  },
+  {
+    "path": "code/baseline_snapshot/Disent_AD/Disent-AD_experiment.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/Disent_AD/Disent-AD_experiment.py",
+    "sha256": "b663e7dde85c865ef72fe2a6fee0bcbea64be9dea370f1212cfd2ba49c7fc684"
+  },
+  {
+    "path": "code/baseline_snapshot/Disent_AD/Disent_AD.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/Disent_AD/Disent_AD.py",
+    "sha256": "bd46356000a242fbd3dea0e54aee4e02bb80c867ad08e250b1fce26ea2bbe87f"
+  },
+  {
+    "path": "code/baseline_snapshot/Disent_AD/config/tabular_config.yaml",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/Disent_AD/config/tabular_config.yaml",
+    "sha256": "5e934c9b6f8393d4d625e48401ba8448445ed37bbe009aed024cf9cba42f9819"
+  },
+  {
+    "path": "code/baseline_snapshot/Disent_AD/data_preprocess/load_dataset.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/Disent_AD/data_preprocess/load_dataset.py",
+    "sha256": "5d5744f3db4cf98690225fd7d7d6d4564d10ebc2a2d533585cc36d72494a720c"
+  },
+  {
+    "path": "code/baseline_snapshot/Disent_AD/data_preprocess/process_tabular.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/Disent_AD/data_preprocess/process_tabular.py",
+    "sha256": "09996313f6de9b5064eabdec62228dca9e3bc44bf285b463feee2b1594af915e"
+  },
+  {
+    "path": "code/baseline_snapshot/Disent_AD/for_experiment.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/Disent_AD/for_experiment.py",
+    "sha256": "b663e7dde85c865ef72fe2a6fee0bcbea64be9dea370f1212cfd2ba49c7fc684"
+  },
+  {
+    "path": "code/baseline_snapshot/Disent_AD/network/dis_net.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/Disent_AD/network/dis_net.py",
+    "sha256": "541f240f5afddf1528739d73861441323e89af857d76dea7260454baeba8f600"
+  },
+  {
+    "path": "code/baseline_snapshot/Disent_AD/train.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/Disent_AD/train.py",
+    "sha256": "b663e7dde85c865ef72fe2a6fee0bcbea64be9dea370f1212cfd2ba49c7fc684"
+  },
+  {
+    "path": "code/baseline_snapshot/Disent_AD/train_original.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/Disent_AD/train_original.py",
+    "sha256": "6bf18222702e104f48bf775dbe3aee8e62ece1411a245f63f0c6f98c076a3d7a"
+  },
+  {
+    "path": "code/baseline_snapshot/FGAS/Demo_FGAS.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/FGAS/Demo_FGAS.m",
+    "sha256": "59db01484acd6ecf35ddf2fd07c21988b6794ad95455f17cf86c7f76b1976351"
+  },
+  {
+    "path": "code/baseline_snapshot/FGAS/Demo_test.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/FGAS/Demo_test.m",
+    "sha256": "8adac1c7968c77a9f76f3061ec1aef3595887a6d07f644784b4da7b38f26dd99"
+  },
+  {
+    "path": "code/baseline_snapshot/FGAS/FGAS.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/FGAS/FGAS.m",
+    "sha256": "e7cd6645499c714454f4c1e77b0fd06b8fb1063cddd31dd7cc952aefa95719a1"
+  },
+  {
+    "path": "code/baseline_snapshot/FGAS/FGAS_experiments.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/FGAS/FGAS_experiments.m",
+    "sha256": "52bf2cf91a247b82a2a0156d3c8931b859c4915050c117b676f1f1b327b7a195"
+  },
+  {
+    "path": "code/baseline_snapshot/FGAS/benchmark_experiment.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/FGAS/benchmark_experiment.py",
+    "sha256": "c6817675d0720414ccc8f00e00125eb6e806eaad4e746b8db9901ae39221b7ef"
+  },
+  {
+    "path": "code/baseline_snapshot/FGAS/实验分析/All_ROC.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/FGAS/实验分析/All_ROC.m",
+    "sha256": "a8a7924dafe86b9841b68f027ae1b976defe155f97014e4e544d4a3dd9fad9a1"
+  },
+  {
+    "path": "code/baseline_snapshot/FGAS/实验分析/Demo_allresultstoexecl_outlier.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/FGAS/实验分析/Demo_allresultstoexecl_outlier.m",
+    "sha256": "9945091a56382182f23813d7e1996964d4cd0524f44505907cb5962d2c098f8b"
+  },
+  {
+    "path": "code/baseline_snapshot/FGAS/实验分析/Demo_datasets_des.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/FGAS/实验分析/Demo_datasets_des.m",
+    "sha256": "9ebace6c869593f7fc04bba5230a88cfa39d00252003e1ff0282fafd0c667c24"
+  },
+  {
+    "path": "code/baseline_snapshot/FGAS/实验分析/Demo_parato_fig_numeric.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/FGAS/实验分析/Demo_parato_fig_numeric.m",
+    "sha256": "a8ce166da5e9babafad8281e1616fab2552cf094036c2281095326466877128f"
+  },
+  {
+    "path": "code/baseline_snapshot/GBDO/GBDO.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/GBDO/GBDO.py",
+    "sha256": "da0ee26ba432252e3866291709093b57c8053738aa9dec7b26eb9a14de05054e"
+  },
+  {
+    "path": "code/baseline_snapshot/GBDO/GB_generation.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/GBDO/GB_generation.py",
+    "sha256": "2548a81666ee2b9b4c7e04a36f436fa9ce0d04a154fd2237d99984ec3bf1b886"
+  },
+  {
+    "path": "code/baseline_snapshot/GBFES/GBFES.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/GBFES/GBFES.py",
+    "sha256": "b88ee6686e73c47112fd1f007341af3e9b673d4054b25b864e701ada91b4c0ff"
+  },
+  {
+    "path": "code/baseline_snapshot/GBFES/GB_experiment.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/GBFES/GB_experiment.py",
+    "sha256": "05a3f9a6038f06cb675989c515d73733b795ec4d4b6cba09409d7a19aea54735"
+  },
+  {
+    "path": "code/baseline_snapshot/GBFES/GBshengcheng.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/GBFES/GBshengcheng.py",
+    "sha256": "fe8e276da354cafac7dd2797af757ec1e242c2d3ec677bee3191f754002af94b"
+  },
+  {
+    "path": "code/baseline_snapshot/GBFES/GettingGranularBalls.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/GBFES/GettingGranularBalls.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "code/baseline_snapshot/GBFES/ablation_experiment.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/GBFES/ablation_experiment.py",
+    "sha256": "cfe2d0a623c8324d6ffe20712e6161db37bb6085a997e67044a93eab93feab5f"
+  },
+  {
+    "path": "code/baseline_snapshot/GBMOD-main/Code/GB.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/GBMOD-main/Code/GB.py",
+    "sha256": "d1e110fdd10d2387ae12a56a4ea6e67b5ea7f9bb90d0bca706e2a3d8dbaa2e9f"
+  },
+  {
+    "path": "code/baseline_snapshot/GBMOD-main/Code/GBMOD.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/GBMOD-main/Code/GBMOD.py",
+    "sha256": "106cc79f865dd1985078ecbd8c2c0f1254990baaf6d572445f43cd9a7abe4b3a"
+  },
+  {
+    "path": "code/baseline_snapshot/GBMOD-main/Code/benchmark_experiment.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/GBMOD-main/Code/benchmark_experiment.py",
+    "sha256": "94452c0c697d384b7c8ba558b89871226d6851b1c2df5c1aa2afa2bbe8425723"
+  },
+  {
+    "path": "code/baseline_snapshot/LOF/benchmark_experiment.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/LOF/benchmark_experiment.py",
+    "sha256": "7028705ae71318012239779310494845c3a3dd37bcf8dd38466a0d8ec72ecdaa"
+  },
+  {
+    "path": "code/baseline_snapshot/MCM_novel/DataSet/DataLoader.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/MCM_novel/DataSet/DataLoader.py",
+    "sha256": "b8a1f486e2d427d0938e48da5f75175a35703f9d6cc425c21fe9e79325743b96"
+  },
+  {
+    "path": "code/baseline_snapshot/MCM_novel/DataSet/MyDataset.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/MCM_novel/DataSet/MyDataset.py",
+    "sha256": "91832ca089d07ec836b914c3e8be33d01258e0594468de179864d99cf71b11b7"
+  },
+  {
+    "path": "code/baseline_snapshot/MCM_novel/MCM_experiments.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/MCM_novel/MCM_experiments.py",
+    "sha256": "4a1d1dff01f34d8392ba0d78294b97a075b013885b4240f03edb8d2c1d1564b0"
+  },
+  {
+    "path": "code/baseline_snapshot/MCM_novel/Model/Loss.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/MCM_novel/Model/Loss.py",
+    "sha256": "e72a337c97764f9b3f410b9fb3bed9cb5dcaebcfa146fbb39a107a51bec8b317"
+  },
+  {
+    "path": "code/baseline_snapshot/MCM_novel/Model/MaskNets.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/MCM_novel/Model/MaskNets.py",
+    "sha256": "3b7fb0b26830e162a02834a2a5bc17fd51dbc059b0e23948001656ae6e92466c"
+  },
+  {
+    "path": "code/baseline_snapshot/MCM_novel/Model/Model.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/MCM_novel/Model/Model.py",
+    "sha256": "97b1c944d9deac68ebb3a1f91e916fe93af0eb330763913faf17c464f09a48cf"
+  },
+  {
+    "path": "code/baseline_snapshot/MCM_novel/Model/Score.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/MCM_novel/Model/Score.py",
+    "sha256": "03c293cba6a73cd60afe270eb19c1289a9654ae967b2a8271e19eca460e564bd"
+  },
+  {
+    "path": "code/baseline_snapshot/MCM_novel/Model/Trainer.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/MCM_novel/Model/Trainer.py",
+    "sha256": "bf9b9dc97e0334554b51bce3e210c64d0cb30f48d26288e74bbd38c22670dc96"
+  },
+  {
+    "path": "code/baseline_snapshot/MCM_novel/utils.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/MCM_novel/utils.py",
+    "sha256": "28bd3ebd13bb93c61bf7b8cd95f7091bc308832c6145ab6fa076f649c5e0655c"
+  },
+  {
+    "path": "code/baseline_snapshot/MFGAD/Demo_MFGAD.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/MFGAD/Demo_MFGAD.m",
+    "sha256": "731602bcbe8f56ffe64807f02c273849fb4d01abe20c0979ea0708d882101f52"
+  },
+  {
+    "path": "code/baseline_snapshot/MFGAD/Demo_MFGAD_datasets.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/MFGAD/Demo_MFGAD_datasets.m",
+    "sha256": "e35a496071eb1fc8d5d92d8f923adbacb126d6fa2ce0f6e3e2b3065e862d0f38"
+  },
+  {
+    "path": "code/baseline_snapshot/MFGAD/MFGAD.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/MFGAD/MFGAD.m",
+    "sha256": "9915218c15c7210b8f352fb73eb163723c2521f5b748a74eb005ff3e5997b4c6"
+  },
+  {
+    "path": "code/baseline_snapshot/MFGAD/MFGAD_experiments.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/MFGAD/MFGAD_experiments.m",
+    "sha256": "fcf69b13d6b9a794b20bf13b61eefb6c43753636ee685fc48e573d5770096dc3"
+  },
+  {
+    "path": "code/baseline_snapshot/MFGAD/MFGAD_nominal.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/MFGAD/MFGAD_nominal.m",
+    "sha256": "966d27bfd6876f257db273a765633ac79975cb35cbefde549a00b94c75d1bc21"
+  },
+  {
+    "path": "code/baseline_snapshot/MFGAD/MFGAD_numeric.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/MFGAD/MFGAD_numeric.m",
+    "sha256": "dba8043eff0348178eb4291a32cf7ab00d6677e917defb47efe1557626721f79"
+  },
+  {
+    "path": "code/baseline_snapshot/MFGAD/MFGAD_v1.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/MFGAD/MFGAD_v1.m",
+    "sha256": "adfb8e71ecb0729977ffddc309d2f90e63aa94b0b719e350e2586eeff99c094a"
+  },
+  {
+    "path": "code/baseline_snapshot/MFGAD/MFGAD实验结果/Demo_allresultstoexecl_data.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/MFGAD/MFGAD实验结果/Demo_allresultstoexecl_data.m",
+    "sha256": "5e1fc2f1d56832ad45bc6a497b72c8e4c75705ecde5598a865864dd36c14f083"
+  },
+  {
+    "path": "code/baseline_snapshot/MFGAD/MFGAD实验结果/Demo_allresultstoexecl_outlier.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/MFGAD/MFGAD实验结果/Demo_allresultstoexecl_outlier.m",
+    "sha256": "f7d21a4e57991d57aae8d1445965e6682160829f863c256e90e25d2865d45e42"
+  },
+  {
+    "path": "code/baseline_snapshot/MFGAD/MFGAD实验结果/Demo_datasets_des.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/MFGAD/MFGAD实验结果/Demo_datasets_des.m",
+    "sha256": "03de25efc9cf0a2886bce4d7fcfdf3ab79308c5afa5b659d55baab175969b413"
+  },
+  {
+    "path": "code/baseline_snapshot/MFGAD/MFGAD实验结果/Demo_parato_fig.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/MFGAD/MFGAD实验结果/Demo_parato_fig.m",
+    "sha256": "8bd94465f1d8141db8c3e73167f3ab2f69f68f00f8706376133a9a101ad196f1"
+  },
+  {
+    "path": "code/baseline_snapshot/MFGAD/MFGAD实验结果/Demo_parato_fig_mixed.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/MFGAD/MFGAD实验结果/Demo_parato_fig_mixed.m",
+    "sha256": "5856a32142b301b9f9e2afa3d568d98630231590a56758b8ca055faf975e296b"
+  },
+  {
+    "path": "code/baseline_snapshot/MFGAD/MFGAD实验结果/Demo_parato_fig_numeric.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/MFGAD/MFGAD实验结果/Demo_parato_fig_numeric.m",
+    "sha256": "e14bb6c9e80742dd10d2febcaf7c67ec0b47c712726c8bca82e971fc2cc1579b"
+  },
+  {
+    "path": "code/baseline_snapshot/MFGAD/fuzzyentropy.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/MFGAD/fuzzyentropy.m",
+    "sha256": "aa4f7384ce8f0122deef159592833912b095e407cafef801da126aa0ada22ccc"
+  },
+  {
+    "path": "code/baseline_snapshot/MFGAD/mfgad_kersim.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/MFGAD/mfgad_kersim.m",
+    "sha256": "13acdf77423974e407351dfb642080bedcd23c602b313664e9dffcdc30cd8c7f"
+  },
+  {
+    "path": "code/baseline_snapshot/MFGAD/mfgad_rm.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/MFGAD/mfgad_rm.m",
+    "sha256": "e5cb71b093a4114e94930efbe2257d1e25c48571602521f89cb06adda026c8d1"
+  },
+  {
+    "path": "code/baseline_snapshot/MGBOD-main/Code/GB_generation_with_idx.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/MGBOD-main/Code/GB_generation_with_idx.py",
+    "sha256": "0338b14912ebb4e3768a2b12a32f6dad6124807f1ee997341efd766b98904f6a"
+  },
+  {
+    "path": "code/baseline_snapshot/MGBOD-main/Code/MGBOD.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/MGBOD-main/Code/MGBOD.py",
+    "sha256": "368e617e42661df0c22b90c8bf212e257e6a4a847808287354dbf68796a95f21"
+  },
+  {
+    "path": "code/baseline_snapshot/MGBOD-main/Code/benchmark_experiment.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/MGBOD-main/Code/benchmark_experiment.py",
+    "sha256": "6e794e9fad173a5d5f34d12922541b5170a4b1247ba502713d6170c36fbe7e06"
+  },
+  {
+    "path": "code/baseline_snapshot/NeuTraL-AD_novel/DATA/arabic_digits/processing.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/NeuTraL-AD_novel/DATA/arabic_digits/processing.py",
+    "sha256": "ba215da835398074f952b5f4fa93b9c8233c0a32cc564d83e01ce00be0f838a2"
+  },
+  {
+    "path": "code/baseline_snapshot/NeuTraL-AD_novel/Extract_img_features.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/NeuTraL-AD_novel/Extract_img_features.py",
+    "sha256": "af9f82ec0cb7e2ed7a47c9a8e74430f081f32a3c1c77ae2cb718c65f4ec22c47"
+  },
+  {
+    "path": "code/baseline_snapshot/NeuTraL-AD_novel/NeuTraLAD_experiments.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/NeuTraL-AD_novel/NeuTraLAD_experiments.py",
+    "sha256": "fa9817bb21624e8752224809f725e05490c8d1ff8d7ca4aa4a0af0bd9424b24d"
+  },
+  {
+    "path": "code/baseline_snapshot/NeuTraL-AD_novel/config/Dataset_Class.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/NeuTraL-AD_novel/config/Dataset_Class.py",
+    "sha256": "9c63985fc12b03b0af5ebdd9f30bae9f27de54f05dd909ca6cfa9292dc453536"
+  },
+  {
+    "path": "code/baseline_snapshot/NeuTraL-AD_novel/config/__init__.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/NeuTraL-AD_novel/config/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "code/baseline_snapshot/NeuTraL-AD_novel/config/base.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/NeuTraL-AD_novel/config/base.py",
+    "sha256": "5403999bdfc9a3c46b60bed599683ea4827bd8980b047604d63b21d7cd300a49"
+  },
+  {
+    "path": "code/baseline_snapshot/NeuTraL-AD_novel/config_files/config_arabic.yml",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/NeuTraL-AD_novel/config_files/config_arabic.yml",
+    "sha256": "64c131c6cfb13ed0595d9a3e812a289f9bfd76406a394f2d1fde12aa6abbf97e"
+  },
+  {
+    "path": "code/baseline_snapshot/NeuTraL-AD_novel/config_files/config_arrhy.yml",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/NeuTraL-AD_novel/config_files/config_arrhy.yml",
+    "sha256": "a72eb6d82784060c73df26d8790ffaa2ec89f78228bfc7001f6fd1b91aeeb17f"
+  },
+  {
+    "path": "code/baseline_snapshot/NeuTraL-AD_novel/config_files/config_characters.yml",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/NeuTraL-AD_novel/config_files/config_characters.yml",
+    "sha256": "a8f7ad53418e03186927b3ffb0e2c76a7d588e998c0c7f673f2fee97f12b5a5d"
+  },
+  {
+    "path": "code/baseline_snapshot/NeuTraL-AD_novel/config_files/config_cifar10_feat.yml",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/NeuTraL-AD_novel/config_files/config_cifar10_feat.yml",
+    "sha256": "a491d97931c75defa7727c71dd4b25bcedf5656a874bb70f1d1298f1482aa071"
+  },
+  {
+    "path": "code/baseline_snapshot/NeuTraL-AD_novel/config_files/config_epilepsy.yml",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/NeuTraL-AD_novel/config_files/config_epilepsy.yml",
+    "sha256": "dec3409f62a6cc789600eee271cfc20de4fcfcdbce75ca7cd15a25c1352edd03"
+  },
+  {
+    "path": "code/baseline_snapshot/NeuTraL-AD_novel/config_files/config_fmnist.yml",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/NeuTraL-AD_novel/config_files/config_fmnist.yml",
+    "sha256": "b5d85f2e8ac11399e15e68e0b7a918e07b8429e0d4a86116b0fd30c0cee29218"
+  },
+  {
+    "path": "code/baseline_snapshot/NeuTraL-AD_novel/config_files/config_kdd.yml",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/NeuTraL-AD_novel/config_files/config_kdd.yml",
+    "sha256": "9af92182367de9d96a611f86471b3858ce237c5991e48e0d8fdb2086bc7ebcdb"
+  },
+  {
+    "path": "code/baseline_snapshot/NeuTraL-AD_novel/config_files/config_kddrev.yml",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/NeuTraL-AD_novel/config_files/config_kddrev.yml",
+    "sha256": "750466a27c304a3e28c7678263a711ec1eaa538c949d3dae90f75953100a651a"
+  },
+  {
+    "path": "code/baseline_snapshot/NeuTraL-AD_novel/config_files/config_natops.yml",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/NeuTraL-AD_novel/config_files/config_natops.yml",
+    "sha256": "a53e617bbdd187e0f56a1f676aad7e5f6200ae38ed353f228598a999fafc95e4"
+  },
+  {
+    "path": "code/baseline_snapshot/NeuTraL-AD_novel/config_files/config_rs.yml",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/NeuTraL-AD_novel/config_files/config_rs.yml",
+    "sha256": "a67a867ae06ed8419bee04c88857af023cbc956e02badbd7acd9201f81cae69e"
+  },
+  {
+    "path": "code/baseline_snapshot/NeuTraL-AD_novel/config_files/config_thyroid.yml",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/NeuTraL-AD_novel/config_files/config_thyroid.yml",
+    "sha256": "15f3df5dabb6664f881da9e4221c6b9f866eb2964008e356d7bfc9b9a127cf73"
+  },
+  {
+    "path": "code/baseline_snapshot/NeuTraL-AD_novel/evaluation/Experiments.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/NeuTraL-AD_novel/evaluation/Experiments.py",
+    "sha256": "d5cf92ea26872648706307dbc3e9f4daf0dee82a6051e6d2570a290fe0e14bef"
+  },
+  {
+    "path": "code/baseline_snapshot/NeuTraL-AD_novel/evaluation/Kvariants_Eval.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/NeuTraL-AD_novel/evaluation/Kvariants_Eval.py",
+    "sha256": "540f9134e8bbcfcc33ba254663225dff5f198b82d74cf9df0cc5875431d86967"
+  },
+  {
+    "path": "code/baseline_snapshot/NeuTraL-AD_novel/evaluation/__init__.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/NeuTraL-AD_novel/evaluation/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "code/baseline_snapshot/NeuTraL-AD_novel/loader/LoadData.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/NeuTraL-AD_novel/loader/LoadData.py",
+    "sha256": "425c761e9dafb7d323f38351fc21f1a12ce848ad1e12616de068d9ffdf05d6a9"
+  },
+  {
+    "path": "code/baseline_snapshot/NeuTraL-AD_novel/loader/LoadTabular.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/NeuTraL-AD_novel/loader/LoadTabular.py",
+    "sha256": "791f32a4408c49850c0394b21fa74d3953f25283d709e9e2da78c4b54e0a7e34"
+  },
+  {
+    "path": "code/baseline_snapshot/NeuTraL-AD_novel/loader/__init__.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/NeuTraL-AD_novel/loader/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "code/baseline_snapshot/NeuTraL-AD_novel/loader/utils.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/NeuTraL-AD_novel/loader/utils.py",
+    "sha256": "d306a58f7d546404b200791cd53a426ba96e34a633f629c3af01b2e7e008936c"
+  },
+  {
+    "path": "code/baseline_snapshot/NeuTraL-AD_novel/models/FeatNets.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/NeuTraL-AD_novel/models/FeatNets.py",
+    "sha256": "6da80bbf48f11213591a61c7f5f87574889aafe95e254ed4369a2e88a41b1352"
+  },
+  {
+    "path": "code/baseline_snapshot/NeuTraL-AD_novel/models/Losses.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/NeuTraL-AD_novel/models/Losses.py",
+    "sha256": "676befd71e5d7914be6960e6be141c679faa864fe25b56b34accc9e8e9148718"
+  },
+  {
+    "path": "code/baseline_snapshot/NeuTraL-AD_novel/models/NeutralAD.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/NeuTraL-AD_novel/models/NeutralAD.py",
+    "sha256": "155e4b1ed962e54a082800a2eb7e08a0d982ec46638562949eeacb0ec4c45ab6"
+  },
+  {
+    "path": "code/baseline_snapshot/NeuTraL-AD_novel/models/NeutralAD_trainer.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/NeuTraL-AD_novel/models/NeutralAD_trainer.py",
+    "sha256": "73b915e4c9a462f469400c08f0bb217bbef259e1ec35fcdb0aaf4fac41c0f994"
+  },
+  {
+    "path": "code/baseline_snapshot/NeuTraL-AD_novel/models/SeqNets.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/NeuTraL-AD_novel/models/SeqNets.py",
+    "sha256": "0b7be2a84e211d4c98c4682a945788d580adcfb0b37bcaa61557374855ecb443"
+  },
+  {
+    "path": "code/baseline_snapshot/NeuTraL-AD_novel/models/TabNets.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/NeuTraL-AD_novel/models/TabNets.py",
+    "sha256": "4761b3f6dbc5790d9ceb2a4c2c914bb62a140a9d1223764eb5bffbed53cade9c"
+  },
+  {
+    "path": "code/baseline_snapshot/NeuTraL-AD_novel/models/VisNets.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/NeuTraL-AD_novel/models/VisNets.py",
+    "sha256": "214ed0fa969a00bdfd512865afa2ee0c67e248c749c849e6f3eef4ee2924ffd8"
+  },
+  {
+    "path": "code/baseline_snapshot/NeuTraL-AD_novel/models/__init__.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/NeuTraL-AD_novel/models/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "code/baseline_snapshot/NeuTraL-AD_novel/utils.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/NeuTraL-AD_novel/utils.py",
+    "sha256": "49a40d33afa289fd5785f2e0be94c4b216457d38f50a8466c8708b939a414109"
+  },
+  {
+    "path": "code/baseline_snapshot/Python模糊算法服务器补丁/FGAS/FGAS.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/Python模糊算法服务器补丁/FGAS/FGAS.py",
+    "sha256": "49cce4df5c1489cd339568b3c7769041057ca6b26be787fd5bdd339221e8fb1b"
+  },
+  {
+    "path": "code/baseline_snapshot/Python模糊算法服务器补丁/FGAS/benchmark_experiment.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/Python模糊算法服务器补丁/FGAS/benchmark_experiment.py",
+    "sha256": "6ebb533393b25feb463703e12b042263f17461ded577782bac2e947a12a049df"
+  },
+  {
+    "path": "code/baseline_snapshot/Python模糊算法服务器补丁/MFGAD/MFGAD.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/Python模糊算法服务器补丁/MFGAD/MFGAD.py",
+    "sha256": "12969d465219900d0fb1f59be8dad9d151e432b44595667455e6806d1efa1111"
+  },
+  {
+    "path": "code/baseline_snapshot/Python模糊算法服务器补丁/MFGAD/benchmark_experiment.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/Python模糊算法服务器补丁/MFGAD/benchmark_experiment.py",
+    "sha256": "f72fae9d658ce250dd546c79ffa2fcd7b0a10ebf391fdd149313840614640dd3"
+  },
+  {
+    "path": "code/baseline_snapshot/Python模糊算法服务器补丁/WFRDA/WFRDA.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/Python模糊算法服务器补丁/WFRDA/WFRDA.py",
+    "sha256": "3a2c9030884964ab69030ab0393c4f2195b590744effcacc96634d207b99d9d3"
+  },
+  {
+    "path": "code/baseline_snapshot/Python模糊算法服务器补丁/WFRDA/benchmark_experiment.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/Python模糊算法服务器补丁/WFRDA/benchmark_experiment.py",
+    "sha256": "33ba21c01c664f17a905699fb63cd94430afaa2703ed9d48290ecd172aa5ddc0"
+  },
+  {
+    "path": "code/baseline_snapshot/Python模糊算法服务器补丁/benchmark_fuzzy.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/Python模糊算法服务器补丁/benchmark_fuzzy.py",
+    "sha256": "638f8dae8392331d64177a7f8ba081a9fc0512a09cb6c2f2db852533dbae4e4e"
+  },
+  {
+    "path": "code/baseline_snapshot/Python模糊算法服务器补丁/matlab_reference/FGAS/FGAS.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/Python模糊算法服务器补丁/matlab_reference/FGAS/FGAS.m",
+    "sha256": "e7cd6645499c714454f4c1e77b0fd06b8fb1063cddd31dd7cc952aefa95719a1"
+  },
+  {
+    "path": "code/baseline_snapshot/Python模糊算法服务器补丁/matlab_reference/MFGAD/MFGAD.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/Python模糊算法服务器补丁/matlab_reference/MFGAD/MFGAD.m",
+    "sha256": "9915218c15c7210b8f352fb73eb163723c2521f5b748a74eb005ff3e5997b4c6"
+  },
+  {
+    "path": "code/baseline_snapshot/Python模糊算法服务器补丁/matlab_reference/MFGAD/fuzzyentropy.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/Python模糊算法服务器补丁/matlab_reference/MFGAD/fuzzyentropy.m",
+    "sha256": "aa4f7384ce8f0122deef159592833912b095e407cafef801da126aa0ada22ccc"
+  },
+  {
+    "path": "code/baseline_snapshot/Python模糊算法服务器补丁/matlab_reference/MFGAD/mfgad_rm.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/Python模糊算法服务器补丁/matlab_reference/MFGAD/mfgad_rm.m",
+    "sha256": "e5cb71b093a4114e94930efbe2257d1e25c48571602521f89cb06adda026c8d1"
+  },
+  {
+    "path": "code/baseline_snapshot/Python模糊算法服务器补丁/matlab_reference/WFRDA/WFRDA.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/Python模糊算法服务器补丁/matlab_reference/WFRDA/WFRDA.m",
+    "sha256": "4efdf39dda45cf7bdf2bae9ff5bab056e547fae8ccfe343dfd32c62b1ee46412"
+  },
+  {
+    "path": "code/baseline_snapshot/Python模糊算法服务器补丁/matlab_reference/WFRDA/wfrda_kersim.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/Python模糊算法服务器补丁/matlab_reference/WFRDA/wfrda_kersim.m",
+    "sha256": "17330e7a6e3c93b5bd2901ab409a199f7163bf4802c9c5aec253c143b5ef5ade"
+  },
+  {
+    "path": "code/baseline_snapshot/Python模糊算法服务器补丁/run_python_fuzzy.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/Python模糊算法服务器补丁/run_python_fuzzy.py",
+    "sha256": "a7d5d3a08a59255c8ffdb1d592b2dd08f329b62011a0affc77bf7979df88a44c"
+  },
+  {
+    "path": "code/baseline_snapshot/Python模糊算法服务器补丁/tests/test_fuzzy_python.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/Python模糊算法服务器补丁/tests/test_fuzzy_python.py",
+    "sha256": "4c60514050f55a9791f0355d7c93201e12d1e3166a7f8a2f5cbf07bf8e01f8c3"
+  },
+  {
+    "path": "code/baseline_snapshot/WFRDA/Demo_WFRDA.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/WFRDA/Demo_WFRDA.m",
+    "sha256": "3ba5bf3a83e3dfb760d0226f36dfd96a9c573d19a133faae98b9a7de5f6f33af"
+  },
+  {
+    "path": "code/baseline_snapshot/WFRDA/Demo_test.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/WFRDA/Demo_test.m",
+    "sha256": "03e65344a12a3af42977406e9c04052d6b0504503fab0e4ad55ec29d359db52e"
+  },
+  {
+    "path": "code/baseline_snapshot/WFRDA/WFRDA.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/WFRDA/WFRDA.m",
+    "sha256": "4efdf39dda45cf7bdf2bae9ff5bab056e547fae8ccfe343dfd32c62b1ee46412"
+  },
+  {
+    "path": "code/baseline_snapshot/WFRDA/WFRDA_experiments.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/WFRDA/WFRDA_experiments.m",
+    "sha256": "491ea7ae52dbab5e464197beee48cc2b2ecdb2ae7b96ef4092ef275d92b31fbf"
+  },
+  {
+    "path": "code/baseline_snapshot/WFRDA/WFRDA_v1.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/WFRDA/WFRDA_v1.m",
+    "sha256": "0ded7680296f8148040ef5790bc6edcf4ff0262249dd267906a49ea382b46b61"
+  },
+  {
+    "path": "code/baseline_snapshot/WFRDA/frfs_sim.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/WFRDA/frfs_sim.m",
+    "sha256": "ab0a43f0679f8f53ffa46ad4990da091b6c98b2e33259ce412fb82a608549a2f"
+  },
+  {
+    "path": "code/baseline_snapshot/WFRDA/wfrda_kersim.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/WFRDA/wfrda_kersim.m",
+    "sha256": "17330e7a6e3c93b5bd2901ab409a199f7163bf4802c9c5aec253c143b5ef5ade"
+  },
+  {
+    "path": "code/baseline_snapshot/WFRDA/实验分析/All_ROC.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/WFRDA/实验分析/All_ROC.m",
+    "sha256": "9ffe091e4c2883553478affacb604f186aef7d4b9694eb913827d2d6a92c3124"
+  },
+  {
+    "path": "code/baseline_snapshot/WFRDA/实验分析/Demo_allresultstoexecl_outlier.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/WFRDA/实验分析/Demo_allresultstoexecl_outlier.m",
+    "sha256": "aaf486a61e623ad3624c7d8124b3edbe8765e9de76046c91bd2c808882465dc1"
+  },
+  {
+    "path": "code/baseline_snapshot/WFRDA/实验分析/Demo_datasets_des.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/WFRDA/实验分析/Demo_datasets_des.m",
+    "sha256": "fdc38f0de38f3adbfbc4ed5461b5e6d25be73f1e8a757ffdb41ffc9d2df3bff9"
+  },
+  {
+    "path": "code/baseline_snapshot/WFRDA/实验分析/Demo_parato_fig.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/WFRDA/实验分析/Demo_parato_fig.m",
+    "sha256": "8bd94465f1d8141db8c3e73167f3ab2f69f68f00f8706376133a9a101ad196f1"
+  },
+  {
+    "path": "code/baseline_snapshot/WFRDA/实验分析/Demo_parato_fig_mixed.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/WFRDA/实验分析/Demo_parato_fig_mixed.m",
+    "sha256": "9fbf3b14070035e732eb51e55b6086c865e2cad79fcf00ab62da722c5817933f"
+  },
+  {
+    "path": "code/baseline_snapshot/WFRDA/实验分析/Demo_parato_fig_numeric.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/WFRDA/实验分析/Demo_parato_fig_numeric.m",
+    "sha256": "114d2c9985f2b79ba99417314e7d233912b2ead3759d6d28b11bce4914121cb6"
+  },
+  {
+    "path": "code/baseline_snapshot/WFRDA/实验分析/Demo_usedresultstoexecl_outlier.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/WFRDA/实验分析/Demo_usedresultstoexecl_outlier.m",
+    "sha256": "3b30993e4e0a91f7ab00c83133d4935f8da8e3e38add126fb2f529f72a230f84"
+  },
+  {
+    "path": "code/baseline_snapshot/benchmark_data.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/benchmark_data.py",
+    "sha256": "a450420687695fb1ef2ff00887f49605946dbe6e78b4e44677f87ce0328274cd"
+  },
+  {
+    "path": "code/baseline_snapshot/benchmark_deep.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/benchmark_deep.py",
+    "sha256": "56f90f42a2a9f67b27f7119b9e5818c5ded7615d84008347bc1e5406f1a87fc5"
+  },
+  {
+    "path": "code/baseline_snapshot/benchmark_fuzzy.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/benchmark_fuzzy.py",
+    "sha256": "638f8dae8392331d64177a7f8ba081a9fc0512a09cb6c2f2db852533dbae4e4e"
+  },
+  {
+    "path": "code/baseline_snapshot/benchmark_matlab_job.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/benchmark_matlab_job.m",
+    "sha256": "44467a9331acb258620afa6194b2ef5684cb0cff54a19b1d18a7a314e893380a"
+  },
+  {
+    "path": "code/baseline_snapshot/benchmark_shallow.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/benchmark_shallow.py",
+    "sha256": "1f7143a4544a1ee71a672f16c1c4f4a58c62b2d11fcfc27a2043dc00b57012d0"
+  },
+  {
+    "path": "code/baseline_snapshot/run_benchmark.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/run_benchmark.py",
+    "sha256": "9ae36f20ed2f2436f7f4a388c32726052a5d672e61860406bfea098285d44f07"
+  },
+  {
+    "path": "code/baseline_snapshot/run_benchmark_matlab.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/run_benchmark_matlab.m",
+    "sha256": "d2d041a311387e03a2e97731c2074af08f09113a82294c12f67ac33a60c6fa0e"
+  },
+  {
+    "path": "code/baseline_snapshot/run_python_fuzzy.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/run_python_fuzzy.py",
+    "sha256": "a7d5d3a08a59255c8ffdb1d592b2dd08f329b62011a0affc77bf7979df88a44c"
+  },
+  {
+    "path": "code/baseline_snapshot/tests/test_fgas.m",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/tests/test_fgas.m",
+    "sha256": "6c9b743a6206e6a288bd791e197e09d44f9b75ba75907c429ed5f140b4889f64"
+  },
+  {
+    "path": "code/baseline_snapshot/tests/test_fuzzy_python.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/tests/test_fuzzy_python.py",
+    "sha256": "4c60514050f55a9791f0355d7c93201e12d1e3166a7f8a2f5cbf07bf8e01f8c3"
+  },
+  {
+    "path": "code/baseline_snapshot/tests/test_gbfes_merge.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/tests/test_gbfes_merge.py",
+    "sha256": "65c2739d8f089cb25ec0a099f7a5c9a75443b839f99ddc7af21da7f67931edf8"
+  },
+  {
+    "path": "code/baseline_snapshot/tests/test_protocol.py",
+    "source": "全量实验审查包.zip!全量实验审查包/code/locked_snapshot/Comparsion_Methods/tests/test_protocol.py",
+    "sha256": "aafe32de222c5e2e6c48cf5d85c2a7919ccfc13ae6ff7518bc8fbe50a7b5a62d"
+  },
+  {
+    "path": "results/supplement_20261029/HANDOFF.md",
+    "source": "24数据集补充实验审查包 .zip!HANDOFF.md",
+    "sha256": "ec555e702acd2050e31745dc77e2535530bb85d2aeb95e5f45374d45afd47b80"
+  },
+  {
+    "path": "results/supplement_20261029/Table5_five_rows.csv",
+    "source": "24数据集补充实验审查包 .zip!Table5_five_rows.csv",
+    "sha256": "deb3888e8dd7250299a57038c9338692117547bfda21682165889fcfcf9b45b1"
+  },
+  {
+    "path": "results/supplement_20261029/ablation_details.csv",
+    "source": "24数据集补充实验审查包 .zip!ablation_details.csv",
+    "sha256": "b75d65660960664336b9bb0889ef5ff0f589520e16d4485959fd5e24413e99de"
+  },
+  {
+    "path": "results/supplement_20261029/ablation_summary.csv",
+    "source": "24数据集补充实验审查包 .zip!ablation_summary.csv",
+    "sha256": "3f2c12bd95f4f3e00c6eb60682ec5940777e0bb67776b62fb905e3ec9ad96b03"
+  },
+  {
+    "path": "results/supplement_20261029/auc_mean_matrix.csv",
+    "source": "24数据集补充实验审查包 .zip!auc_mean_matrix.csv",
+    "sha256": "3aaf5513367357a4465bc7452fb81ab29539fa33bfaddd1e10bd6cf050c78cad"
+  },
+  {
+    "path": "results/supplement_20261029/auc_std_matrix.csv",
+    "source": "24数据集补充实验审查包 .zip!auc_std_matrix.csv",
+    "sha256": "1ebc3ef085e87d75a84671f506d32c701cf6c19a17f221c7118a7b06bcfd9120"
+  },
+  {
+    "path": "results/supplement_20261029/bandwidth_selected_parameters.csv",
+    "source": "24数据集补充实验审查包 .zip!bandwidth_selected_parameters.csv",
+    "sha256": "d9a74bdaba649c0770ed70992b25f0636d52943c87f2715e19ae4b02010fe42b"
+  },
+  {
+    "path": "results/supplement_20261029/environment.json",
+    "source": "24数据集补充实验审查包 .zip!environment.json",
+    "sha256": "39bf766df1de8d5b431d022659fab284be2d9f9bda92483096891690183f0ccb"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/all_fixed_slice_changes.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/all_fixed_slice_changes.csv",
+    "sha256": "b66e750b5c973d733eb3b0192491bd1395892aa1c92852c40902e4e5bf6ffe64"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/dataset_summary.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/dataset_summary.csv",
+    "sha256": "9a6c9f5efe953dd4e1c2deb18c646effccee84678bfa1676b28b03862ebe3412"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/details.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/details.csv",
+    "sha256": "4a1364580764b0517603f694c9d6bf97337bb33aa6748ba7fb9518c88eab8e26"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/macro_curves.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/macro_curves.csv",
+    "sha256": "0510cbf041b0a5d1dcad5cce47237848b76c035a225306462e7aac6e68517fd0"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/scales.csv",
+    "sha256": "d71c5084a7241886339280b02c0d6974e5c82fa7dfe57c94a509a93c9b3bfdc7"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/adult_morethan50K_343_variant1__42/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/adult_morethan50K_343_variant1__42/results.csv",
+    "sha256": "637b4ca6ac4cbc092c7bd1c5170203cfd8732a9c25ca90ad4dc6a4743e158820"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/adult_morethan50K_343_variant1__42/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/adult_morethan50K_343_variant1__42/scales.csv",
+    "sha256": "57d6a2e2ff9d7ef1303d7727accd51bf528ea1926dd5a2885c58a1ff071a5173"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/adult_morethan50K_343_variant1__43/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/adult_morethan50K_343_variant1__43/results.csv",
+    "sha256": "07ac03d37ee1d2699d38f1dd2bbef8d7c7cc742f83384c163cfeb9aafdb46ea5"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/adult_morethan50K_343_variant1__43/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/adult_morethan50K_343_variant1__43/scales.csv",
+    "sha256": "08c2a8fd73f8323d75584c06c712e9f7aac2e5a3fa9a374d89925db996c76a60"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/adult_morethan50K_343_variant1__44/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/adult_morethan50K_343_variant1__44/results.csv",
+    "sha256": "a7cab3761232d6e6f512c9dad6bc4f7f605a04444ff36f235813d02906dda8cc"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/adult_morethan50K_343_variant1__44/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/adult_morethan50K_343_variant1__44/scales.csv",
+    "sha256": "1267d207a04b2b6ac847f4addf02b5d5b1a119b12389dcacd198502ed956acd5"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/adult_morethan50K_694_variant1__42/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/adult_morethan50K_694_variant1__42/results.csv",
+    "sha256": "d50af2928119f3748f965d57b559b62219c7f5f24f4ddbe502fc2d98b49a414e"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/adult_morethan50K_694_variant1__42/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/adult_morethan50K_694_variant1__42/scales.csv",
+    "sha256": "a451ce772c8e2e96030ada05231a80bbcaefacaf07e322c75602fb72b098b085"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/adult_morethan50K_694_variant1__43/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/adult_morethan50K_694_variant1__43/results.csv",
+    "sha256": "39ac05a74df5ed0aafe4b910fb2dda2434ef23d4c823a5f36a68a8142c609ff3"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/adult_morethan50K_694_variant1__43/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/adult_morethan50K_694_variant1__43/scales.csv",
+    "sha256": "0e7916d1043966092be45058a11c907c8cfdf5435766c6c921d3e3aabae5b343"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/adult_morethan50K_694_variant1__44/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/adult_morethan50K_694_variant1__44/results.csv",
+    "sha256": "39af0c289760cc1804072e8859fce7e05e2a903185e078169826d5f5f2ed89f8"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/adult_morethan50K_694_variant1__44/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/adult_morethan50K_694_variant1__44/scales.csv",
+    "sha256": "f7c709304b597341816a9a634809aa1f98e0b4f5444a91522d1df75456297757"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/bands_band_6_variant1__42/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/bands_band_6_variant1__42/results.csv",
+    "sha256": "42ac171e4ea7a6a6cf9f462e2cfb32158e1c5c34ad7ede24861391620d3f0fd6"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/bands_band_6_variant1__42/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/bands_band_6_variant1__42/scales.csv",
+    "sha256": "ac3c0b93243793156099607275164af31e8ce455b5a4fd3e08f3bad903555778"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/bands_band_6_variant1__43/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/bands_band_6_variant1__43/results.csv",
+    "sha256": "9d535e7cd32a96572f29dae55b70882c5a102c2133391473808ac1e8fff205b1"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/bands_band_6_variant1__43/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/bands_band_6_variant1__43/scales.csv",
+    "sha256": "125e0392f81699e2402a955cab3767e345f29b642fb9ec85e6c7f6141f811e69"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/bands_band_6_variant1__44/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/bands_band_6_variant1__44/results.csv",
+    "sha256": "7053a205cdbb3cd9a0d2eaa950c964bfd5e5fd215cf6db947d1a6e1e182a7597"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/bands_band_6_variant1__44/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/bands_band_6_variant1__44/scales.csv",
+    "sha256": "0eef1979aa9302718208b39ca28b32ae6e8655d243f2236e4e83437c76a41d18"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/chess_nowin_16_variant1__42/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/chess_nowin_16_variant1__42/results.csv",
+    "sha256": "9f46828bd3352b3002671d13ff390ecc941b8c4d00788a1879f80e2ce247eb3b"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/chess_nowin_16_variant1__42/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/chess_nowin_16_variant1__42/scales.csv",
+    "sha256": "d23199b2ae41271f335748cba44f6eb748ddda69c4ef4c41d67cdebdc231ee6b"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/chess_nowin_16_variant1__43/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/chess_nowin_16_variant1__43/results.csv",
+    "sha256": "96fc5a7a3c3746e2fdb51df63cd57bfd578a23d8bdb9d6c7ae002a609a90dde6"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/chess_nowin_16_variant1__43/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/chess_nowin_16_variant1__43/scales.csv",
+    "sha256": "1cc689f36c5a3d549cd418e5ed89914eb1475d83437969ec58cfced11de4ee9e"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/chess_nowin_16_variant1__44/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/chess_nowin_16_variant1__44/results.csv",
+    "sha256": "1e769fbd54e5830d81f31c4ca00d3871e8b93c66dd78c9ae97a8d455e253bd5a"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/chess_nowin_16_variant1__44/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/chess_nowin_16_variant1__44/scales.csv",
+    "sha256": "fbf10bdce2d823c668c0edd0d542fd9fd471659b6aadc398f05caaa5e2fe4106"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/chess_nowin_185_variant1__42/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/chess_nowin_185_variant1__42/results.csv",
+    "sha256": "e45bc32c0c8b9d2747e170ea887ea7ef942435f78d224e8d9603bddf493ecda8"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/chess_nowin_185_variant1__42/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/chess_nowin_185_variant1__42/scales.csv",
+    "sha256": "26e3d040eb4f7ee79e00a05e238e3c8c8cede760b5d03de8161cffc551b5cb43"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/chess_nowin_185_variant1__43/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/chess_nowin_185_variant1__43/results.csv",
+    "sha256": "94d777ac95a0f78733c4f9a8c82c7d12a4c66993284c4caec79589d459947907"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/chess_nowin_185_variant1__43/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/chess_nowin_185_variant1__43/scales.csv",
+    "sha256": "f666ae16fd8e51af951dfbef035ab009ad138ef4d1c04b77608aab010326ec80"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/chess_nowin_185_variant1__44/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/chess_nowin_185_variant1__44/results.csv",
+    "sha256": "b26d7ba4b4832081fa0f33ef92b4e23ea66309f5ba92730a204b80d10384a7a9"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/chess_nowin_185_variant1__44/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/chess_nowin_185_variant1__44/scales.csv",
+    "sha256": "7112fe19bac00560546329513f8ad704ce132e1f72abba4abbbcf329cf631fa4"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/chess_nowin_34_variant1__42/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/chess_nowin_34_variant1__42/results.csv",
+    "sha256": "4177bd7da2cb2e98a89bbc67df4cb637740b950756f99e99f4a8955c831a524f"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/chess_nowin_34_variant1__42/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/chess_nowin_34_variant1__42/scales.csv",
+    "sha256": "565d77ce699a7be0b8d846379df7ad9d958397fdddaf043af799d3a3059d0f5a"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/chess_nowin_34_variant1__43/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/chess_nowin_34_variant1__43/results.csv",
+    "sha256": "f4e54276b1450d92f3e35f431261c176a89e57dea8ca2f36d3cec491ad7bd02f"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/chess_nowin_34_variant1__43/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/chess_nowin_34_variant1__43/scales.csv",
+    "sha256": "07f4cb26a4e76d3cda610bd8873926bb7537e05435fc959b0ec9ca4a1150a716"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/chess_nowin_34_variant1__44/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/chess_nowin_34_variant1__44/results.csv",
+    "sha256": "72480cc07732c1f8dd14f86ff30565b7eb34d23c526213b951a441e37cf42d82"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/chess_nowin_34_variant1__44/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/chess_nowin_34_variant1__44/scales.csv",
+    "sha256": "775ee14ef0f4eae88d0c5727422bf95515600893f008a20e18a86d422b5551a9"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/chess_nowin_87_variant1__42/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/chess_nowin_87_variant1__42/results.csv",
+    "sha256": "39d263b0372c761893f3c965f4b3f0e6daa5cf16700ffc739cfa8c412634529f"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/chess_nowin_87_variant1__42/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/chess_nowin_87_variant1__42/scales.csv",
+    "sha256": "474d0f296ea1d05854829ddbe35258370fcf0135c0a240275c3251790e47b0de"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/chess_nowin_87_variant1__43/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/chess_nowin_87_variant1__43/results.csv",
+    "sha256": "fde5f4ff2da941bcd5b0b3313d72661401816793abe6de04cdcbcb2ad703a2af"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/chess_nowin_87_variant1__43/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/chess_nowin_87_variant1__43/scales.csv",
+    "sha256": "20c5ba279d005f8fbe45e3c877a62acbd882f856212311650c958a652b239a5a"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/chess_nowin_87_variant1__44/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/chess_nowin_87_variant1__44/results.csv",
+    "sha256": "33b32db7c96892f7907e82ba16c6874f5cb5872b51e99671016576c7af02a20f"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/chess_nowin_87_variant1__44/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/chess_nowin_87_variant1__44/scales.csv",
+    "sha256": "26b91ec6fe77d28112304eb142aa933cb4634a735f7dd83e9cd0d7752b5f2e7c"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/diabetes_tested_positive_26_variant1__42/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/diabetes_tested_positive_26_variant1__42/results.csv",
+    "sha256": "8db7f7d8bc7721f7a8963f5393c8057aa99779307e1fd1549fd5178ea23d6539"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/diabetes_tested_positive_26_variant1__42/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/diabetes_tested_positive_26_variant1__42/scales.csv",
+    "sha256": "7ad23d4b3bfb21c443f81ed7d95973b4e8277648584763c20d8d586fd92760b4"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/diabetes_tested_positive_26_variant1__43/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/diabetes_tested_positive_26_variant1__43/results.csv",
+    "sha256": "1edb6930cd8308638041ecf4722960c9fe5672b2adde858b27f5099e519ec40f"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/diabetes_tested_positive_26_variant1__43/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/diabetes_tested_positive_26_variant1__43/scales.csv",
+    "sha256": "3870eefb70bca9e7781e1f6975b7529bede79df906e0df1479384d35f66da648"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/diabetes_tested_positive_26_variant1__44/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/diabetes_tested_positive_26_variant1__44/results.csv",
+    "sha256": "f50d7cfcf00512e2a2c5092d1f5c8be3e5d54f38ddf1c2e3ee1dfa155a5baed0"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/diabetes_tested_positive_26_variant1__44/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/diabetes_tested_positive_26_variant1__44/scales.csv",
+    "sha256": "6c974a9c4516768b233a68d4c6952a98c08f4910d8c075cc04205618287cbaa2"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/ecoli__42/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/ecoli__42/results.csv",
+    "sha256": "ac9f1f8474c450877138758affe913761a27d3c7dcf0b78d663d8a88fffcf436"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/ecoli__42/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/ecoli__42/scales.csv",
+    "sha256": "b102ba7440b90385dcd7289c00f1727feea11d569bb76613e27f2af92d93567e"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/ecoli__43/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/ecoli__43/results.csv",
+    "sha256": "4c1db9c543af6581d79db8738e89a5fdfb37be41497ca5b9bc7093ac2900d5fe"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/ecoli__43/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/ecoli__43/scales.csv",
+    "sha256": "bc03189fca2be367dd873873e6c46cba4178ba89857d0f642e5b524dd86d16cc"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/ecoli__44/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/ecoli__44/results.csv",
+    "sha256": "052ee3390e716cfc853f6ce86734100d068f744a79a55b1044194ca13689c24c"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/ecoli__44/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/ecoli__44/scales.csv",
+    "sha256": "294ea8342eefe2f108b0eb9ca5e880509c0632c916cad19a031a53c28ee9823f"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/ionosphere_b_24_variant1__42/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/ionosphere_b_24_variant1__42/results.csv",
+    "sha256": "4c70be185074977a0ac16a69e9ba97fe28f262b63b7b0b6b77cbf5ac26eaa2c4"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/ionosphere_b_24_variant1__42/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/ionosphere_b_24_variant1__42/scales.csv",
+    "sha256": "9f4cd2e7fb98fea5caa75bf7ca0c132726c755d365047bd27c4ecb4a21d7dd12"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/ionosphere_b_24_variant1__43/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/ionosphere_b_24_variant1__43/results.csv",
+    "sha256": "874e23b69aad6fea0c1b7b2d8b6da80c825fea824a585730cf1969a5903c8a7c"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/ionosphere_b_24_variant1__43/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/ionosphere_b_24_variant1__43/scales.csv",
+    "sha256": "5661bb40d41d6c90226010b5234674b196974ffb32c1d416775750b614d19416"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/ionosphere_b_24_variant1__44/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/ionosphere_b_24_variant1__44/results.csv",
+    "sha256": "1ec81ee29fcfb368f79306363b32181703824adde59967ec3d1d62fba38af1c5"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/ionosphere_b_24_variant1__44/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/ionosphere_b_24_variant1__44/scales.csv",
+    "sha256": "96da54064de8f15fa01168ef162ee8c67d51ba234b397acc875ce0d567228e1a"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/letter__42/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/letter__42/results.csv",
+    "sha256": "16d58447c0a0efad4f2665db449893753f2fce5b0b49af9394b2360a94e4ecf2"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/letter__42/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/letter__42/scales.csv",
+    "sha256": "387098e820ec8d81c8e5cc5b8f14c7238831dfd1ee05d50b080f9a0789f1f582"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/letter__43/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/letter__43/results.csv",
+    "sha256": "1eec902a182442d34077194800cf169ac4af310e39dd68116070c8765e251e98"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/letter__43/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/letter__43/scales.csv",
+    "sha256": "dd6f30df667d09e37a585acfacc33ac67d357d227be390d1183fdda6625991e5"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/letter__44/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/letter__44/results.csv",
+    "sha256": "3b60a0a9752ceaaafac8a35876c48581eaece9796017a7fe4db9019aa0148bee"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/letter__44/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/letter__44/scales.csv",
+    "sha256": "7b878570b65e0b6314f4012abc1ab5070e90775c90421a94ba55504a20ecd7b7"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/lymphography__42/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/lymphography__42/results.csv",
+    "sha256": "a8f4cda5c75f01d201b5c3fe37d5451037871fe3f51a46fd9164f55b922d3e60"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/lymphography__42/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/lymphography__42/scales.csv",
+    "sha256": "f30255c712d81daab444bfd69d5bda3f1af21179c9dd53482b17c9a7cbb7b726"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/lymphography__43/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/lymphography__43/results.csv",
+    "sha256": "970a5e0fafe6e126f7bdfb4f85f3c778cd5757b14fb6f98a6c9d95ae216777b1"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/lymphography__43/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/lymphography__43/scales.csv",
+    "sha256": "d5026fcc32500ce130f6f6fbddbda99ed5b86cc80bf65367b0c8d6c8f1ac26eb"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/lymphography__44/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/lymphography__44/results.csv",
+    "sha256": "f248ca15087a48b4a4599651a08a2a973af4cf3ae02e15edc2a072bcad63cdac"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/lymphography__44/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/lymphography__44/scales.csv",
+    "sha256": "a289af28e165e51da9edfd1d84154d707b863d797272e044b7dfa938eceff2d5"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/satellite__42/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/satellite__42/results.csv",
+    "sha256": "1acd0fddf717f6adad0852442125cd7c895c4a165cb9482d7d5594abcffcccf4"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/satellite__42/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/satellite__42/scales.csv",
+    "sha256": "0bc03a8637a142e74e41335db7b041a7350640bc5829dcfe32995fdc92d6fe70"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/satellite__43/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/satellite__43/results.csv",
+    "sha256": "28ef484b59e7fdf5e48cd142df82ff1c4869805aafecfb1e0565f3f3069c64ab"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/satellite__43/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/satellite__43/scales.csv",
+    "sha256": "005975ed6d0ca445fc33f8656f2b4991e9043fc46df6e2a05f94d4ecd76ae630"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/satellite__44/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/satellite__44/results.csv",
+    "sha256": "4fe6a2005b136ef49b5a421f61fc4b7af18260b4c78b06c190b89fcec0ee7a1e"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/satellite__44/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/satellite__44/scales.csv",
+    "sha256": "bef2400eeb356402bcfb0208e38a60f24695578f23d1e149bff39c5fdd8ae4d7"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/satimage2__42/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/satimage2__42/results.csv",
+    "sha256": "ffaa6d70854723b1052ec72faebbe3d793d4d0a04cf335394c8aa7dcc3bb12fb"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/satimage2__42/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/satimage2__42/scales.csv",
+    "sha256": "1b4356066579ec224a3b0fee05ae68bd7a831b013b1b1a3acc476b9c999dc61e"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/satimage2__43/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/satimage2__43/results.csv",
+    "sha256": "ab44d7295cd83ed1fc05c5c41ccc41bbe71b07b820d0996e29bee2d80315410d"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/satimage2__43/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/satimage2__43/scales.csv",
+    "sha256": "67ccb38d6a60cc4a1f2e4da680ef6b1c2afb22ead3577333461d8579f6a1d2b7"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/satimage2__44/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/satimage2__44/results.csv",
+    "sha256": "7ca6c59e220b20b7bd2d3b3c1623bb84417fa868f335af525d52bfee45ec0355"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/satimage2__44/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/satimage2__44/scales.csv",
+    "sha256": "8ec3f0d89a16204ac6b5d742bbd7d1dc03403e7bb545f070e2bf31a45cbc52f4"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/sick_sick_35_variant1__42/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/sick_sick_35_variant1__42/results.csv",
+    "sha256": "f57d0f41beb41218147b57337d1e669eb2e2e9e4587ebce60428f0648b490852"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/sick_sick_35_variant1__42/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/sick_sick_35_variant1__42/scales.csv",
+    "sha256": "a221c31ed46eddbc905f7746703b8992eafac8f6efe19faaa4117a8a55b9fd0a"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/sick_sick_35_variant1__43/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/sick_sick_35_variant1__43/results.csv",
+    "sha256": "0074e04a07d0d281ed4ce6fa2962bb99acfaf072ac2b2f142a9b72f3b935ad49"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/sick_sick_35_variant1__43/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/sick_sick_35_variant1__43/scales.csv",
+    "sha256": "88d1556e3b43e85ca8bdd2089e8d2cd695795ab59d7bdae0008e85230e45974e"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/sick_sick_35_variant1__44/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/sick_sick_35_variant1__44/results.csv",
+    "sha256": "422e9f1b638fa9326b888e1e21fc3f66073e8dd4ee043f90cd08c015e3ee28ef"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/sick_sick_35_variant1__44/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/sick_sick_35_variant1__44/scales.csv",
+    "sha256": "8b9eb71969e24598bc359eb3db6d8123f54eff93b251fa88dfa835c31644ccdf"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/speech__42/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/speech__42/results.csv",
+    "sha256": "20a0a74966d691b5007d40a566d2b38f4d034b5bafc0544075bd9710a3fad5b6"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/speech__42/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/speech__42/scales.csv",
+    "sha256": "f7e76174b2bb72364965674dff75392724da7e9669e05084aa344795fcf12e48"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/speech__43/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/speech__43/results.csv",
+    "sha256": "ba0222b51632e7fb2b1a10a5989a340ed310aa4aba02859d240566a15ef1bd78"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/speech__43/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/speech__43/scales.csv",
+    "sha256": "21e1dac6c9b44dc1d781494f8c85ad3f3755d471a712017ffeba2a812f3211a4"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/speech__44/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/speech__44/results.csv",
+    "sha256": "c337f4ca85e582ac2ac314b3386cefc72ef6e1587ed20d7fa83fe374dbd003c8"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/speech__44/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/speech__44/scales.csv",
+    "sha256": "09be10fe570ce3b66e0cf517d1f4b43fbd8f7721b742053b1a907c9a3da8db7b"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/tic_tac_toe_negative_12_variant1__42/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/tic_tac_toe_negative_12_variant1__42/results.csv",
+    "sha256": "f391528cfe62afa1ebf6f97ccd14005bac575a550c4475d0fdb78983195aacc6"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/tic_tac_toe_negative_12_variant1__42/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/tic_tac_toe_negative_12_variant1__42/scales.csv",
+    "sha256": "11be2a40c6eb906b8a75870c342fdfaf48b116fc41471f45d62e9dc39133c54b"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/tic_tac_toe_negative_12_variant1__43/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/tic_tac_toe_negative_12_variant1__43/results.csv",
+    "sha256": "69f341990cb21ae034463eae9e35607c892a3d34e04669fd064ed8e3b5e2bd53"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/tic_tac_toe_negative_12_variant1__43/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/tic_tac_toe_negative_12_variant1__43/scales.csv",
+    "sha256": "52101cba964a724b6ac4621a81a554e4a87baaa6a05ff41d552f0acca1093114"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/tic_tac_toe_negative_12_variant1__44/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/tic_tac_toe_negative_12_variant1__44/results.csv",
+    "sha256": "33e5138a722aba5c33f5c966b073c63db27664bbefaeea2a1c63884ffd2737ba"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/tic_tac_toe_negative_12_variant1__44/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/tic_tac_toe_negative_12_variant1__44/scales.csv",
+    "sha256": "159c3de8d75faba2e019c288621c938717874ba5ae82c7242b008e2e6f3d694c"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/tic_tac_toe_negative_26_variant1__42/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/tic_tac_toe_negative_26_variant1__42/results.csv",
+    "sha256": "8350fba58bc62e63bf10f0e6d86bc6a2109de8e6969e8eda646f32da6e1b05a2"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/tic_tac_toe_negative_26_variant1__42/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/tic_tac_toe_negative_26_variant1__42/scales.csv",
+    "sha256": "46a9d4e6c5a917d6e663fd608bea38caea898fb888b933d35cde19ae2141ca54"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/tic_tac_toe_negative_26_variant1__43/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/tic_tac_toe_negative_26_variant1__43/results.csv",
+    "sha256": "455a283899e68b6973621101cad921e80e51fbacb235c7e0563f6a005ea99f60"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/tic_tac_toe_negative_26_variant1__43/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/tic_tac_toe_negative_26_variant1__43/scales.csv",
+    "sha256": "0affac65591ab342ca18a8ee5ee4d2e959f69066683a968cbf50ce2ecc764e3d"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/tic_tac_toe_negative_26_variant1__44/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/tic_tac_toe_negative_26_variant1__44/results.csv",
+    "sha256": "21f7aab6dbac054d04eded84bbd303666f77f97d3fd1dee3b0f600c9d1f7be7a"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/tic_tac_toe_negative_26_variant1__44/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/tic_tac_toe_negative_26_variant1__44/scales.csv",
+    "sha256": "bb08d93a1ad30cde9b400cbfd5134575ca8d4977f550b371c939705930ddcff2"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/tic_tac_toe_negative_32_variant1__42/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/tic_tac_toe_negative_32_variant1__42/results.csv",
+    "sha256": "d42e5b0a7c25bcbba58819abb3e01670f37b2f380ea339251adb8ff86c416dbd"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/tic_tac_toe_negative_32_variant1__42/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/tic_tac_toe_negative_32_variant1__42/scales.csv",
+    "sha256": "7f3eced126747ee9215fac001d10bf11838a33a75f0e75deeb5a477ddcc0eebc"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/tic_tac_toe_negative_32_variant1__43/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/tic_tac_toe_negative_32_variant1__43/results.csv",
+    "sha256": "3edf9018a09a9ab03ec06daff4f4adcf2f1b1a365805dfcf3161a7183893917f"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/tic_tac_toe_negative_32_variant1__43/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/tic_tac_toe_negative_32_variant1__43/scales.csv",
+    "sha256": "ac33783e0d27be4aaa83050d18ca16f606e2d1285a1ed093953ce52a58d27249"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/tic_tac_toe_negative_32_variant1__44/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/tic_tac_toe_negative_32_variant1__44/results.csv",
+    "sha256": "1ccdc32c8039a4cf8184ea7cc57d1530b74b48d81983770e05570665de94844e"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/tic_tac_toe_negative_32_variant1__44/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/tic_tac_toe_negative_32_variant1__44/scales.csv",
+    "sha256": "96ec7dd8cafa3c095e58f76c687f125337a554e7c5ca5c0acabe3ae9555338f1"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/wbc__42/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/wbc__42/results.csv",
+    "sha256": "d3446a5871e6882bf0c2630d494a45d8cf3c0ac1d86ef9849db77a8c7de4662e"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/wbc__42/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/wbc__42/scales.csv",
+    "sha256": "78c2ac79ba8f1ced671b9213e2783720127a62adf62d59ee859cc8d3178ad5a0"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/wbc__43/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/wbc__43/results.csv",
+    "sha256": "4bea2bb6ac607fa9780dfe98a26107f3bc92d7d47ae9c07b1f374805a6f89f2c"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/wbc__43/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/wbc__43/scales.csv",
+    "sha256": "4ea172cc9a9f33f3a6d3879dfaaf5eb7e4064583150e10a4106ed48c914b3a9a"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/wbc__44/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/wbc__44/results.csv",
+    "sha256": "a0068e5ad041b1862f2145fe2928e8c52967b237a14873001428f55be43f8cd4"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/wbc__44/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/wbc__44/scales.csv",
+    "sha256": "4624271957bd65d4df8ccbca266d48122a92d287018c8783927c9cc69120dd51"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/wbc_malignant_39_variant1__42/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/wbc_malignant_39_variant1__42/results.csv",
+    "sha256": "67e02611b57f91db19dbbbee37045b1399fe618b37b5f852e121922e0071e2fc"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/wbc_malignant_39_variant1__42/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/wbc_malignant_39_variant1__42/scales.csv",
+    "sha256": "da0a0cce65a03ae4fd05982fc0f953b753244ca8d00dc60db0871a739288f0cc"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/wbc_malignant_39_variant1__43/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/wbc_malignant_39_variant1__43/results.csv",
+    "sha256": "41184a0a2560c62f58689ddc3e1e4b8f43c9eec5126bbd456a25d38150e66b3e"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/wbc_malignant_39_variant1__43/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/wbc_malignant_39_variant1__43/scales.csv",
+    "sha256": "25e4cbb32e52d77017701d08302725687f64b65e6b9e038b0459ee8ac18deb90"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/wbc_malignant_39_variant1__44/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/wbc_malignant_39_variant1__44/results.csv",
+    "sha256": "faba8dab2f89e920deffd26dc1fde07566999511fd35782529c8acf45c928f36"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/wbc_malignant_39_variant1__44/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/wbc_malignant_39_variant1__44/scales.csv",
+    "sha256": "482847596438ddc856731e9f7dbdccae922ad288830cc62e8af74ec6522bf44a"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/wpbc_variant1__42/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/wpbc_variant1__42/results.csv",
+    "sha256": "614c641cb225db21d703c12a49b53a4750cc97348585bd3f4687c00f2e6abfa0"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/wpbc_variant1__42/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/wpbc_variant1__42/scales.csv",
+    "sha256": "95939e899e8a9f85e96c5e81c68294d1b9c7e146abce7d15ed107f3fb735a77e"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/wpbc_variant1__43/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/wpbc_variant1__43/results.csv",
+    "sha256": "07e340f9c61e47fe823edbb5b7025d47cf719cc525a12945d80a600194c46243"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/wpbc_variant1__43/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/wpbc_variant1__43/scales.csv",
+    "sha256": "ad368a5e939b95a9d6bb8966543e9fe2d3a31cff5e03b4ddfc043428c215b569"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/wpbc_variant1__44/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/wpbc_variant1__44/results.csv",
+    "sha256": "0a1bc47df45e6107ebd90ae0e01e4f6452ed309671c4d3d2e4e126e1c44cce99"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/wpbc_variant1__44/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/wpbc_variant1__44/scales.csv",
+    "sha256": "7fcbd036d99df3cecdcf13d29e4a8d14cac9bee02eb59bcb2b21dc1f267110e5"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/yeast_ERL_5_variant1__42/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/yeast_ERL_5_variant1__42/results.csv",
+    "sha256": "bfce668f8d00d7e7bcc9966d529de26902db07079ab63c244114ef369e76fd5e"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/yeast_ERL_5_variant1__42/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/yeast_ERL_5_variant1__42/scales.csv",
+    "sha256": "edca9ce1e78a1b8fc53f1d79cff6a449701484f9b9056bfa02ec7e83bb3ad990"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/yeast_ERL_5_variant1__43/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/yeast_ERL_5_variant1__43/results.csv",
+    "sha256": "b9272ba3540ff7935cf573018f3ac0944be82b257b2add6899b0f8f4fe891f06"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/yeast_ERL_5_variant1__43/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/yeast_ERL_5_variant1__43/scales.csv",
+    "sha256": "1c501cadfb673e2aada3ceba9e983c157174a954e7c7198feff97fabaac669ac"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/yeast_ERL_5_variant1__44/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/yeast_ERL_5_variant1__44/results.csv",
+    "sha256": "34254cc695ff19bc7bf5e50c7cfa7bd4bbf7b53e0303613dc8aa62692ff8ac65"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/yeast_ERL_5_variant1__44/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/yeast_ERL_5_variant1__44/scales.csv",
+    "sha256": "70b9a45cafaa4ff23b63552ae73d1f0f0ee054c7b94ce8e8cb11f710f26d7351"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/zoo_variant1__42/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/zoo_variant1__42/results.csv",
+    "sha256": "f5c9c2339ffa481e5c2316173432099c35ee5b4208c108f0c9532a31cd0be481"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/zoo_variant1__42/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/zoo_variant1__42/scales.csv",
+    "sha256": "d741eee42d7544aea8a0acde45b5e11b35119a54733c9934c53296269e479c25"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/zoo_variant1__43/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/zoo_variant1__43/results.csv",
+    "sha256": "b6ba9bacace449f63ac90f11e085a53360824f6d9f7a6430bf97b33ca4d2ff34"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/zoo_variant1__43/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/zoo_variant1__43/scales.csv",
+    "sha256": "7df22d86d6cfa72c7a2438f4e8b00a55b0a9664bc3363711f8b69ec8e8034bd0"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/zoo_variant1__44/results.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/zoo_variant1__44/results.csv",
+    "sha256": "a1e7defd92e2e2af9569bcc33c704b65a597bdbf769e8c717c096eb68213521d"
+  },
+  {
+    "path": "results/supplement_20261029/sensitivity/tasks/zoo_variant1__44/scales.csv",
+    "source": "24数据集补充实验审查包 .zip!sensitivity/tasks/zoo_variant1__44/scales.csv",
+    "sha256": "2f5e7ac5097266a709c3e97ce10dfcecf2ba35047c434e4b945db4d52bf03557"
+  },
+  {
+    "path": "results/supplement_20261029/timing_sessions/session02_after_user_resume_20261029/timing/details.csv",
+    "source": "24数据集补充实验审查包 .zip!timing_sessions/session02_after_user_resume_20261029/timing/details.csv",
+    "sha256": "0b74aa8d18489db557c403b41f0038e8e945b644e9ed36418b09f6c38c24249e"
+  },
+  {
+    "path": "results/supplement_20261029/timing_sessions/session02_after_user_resume_20261029/timing/environment.json",
+    "source": "24数据集补充实验审查包 .zip!timing_sessions/session02_after_user_resume_20261029/timing/environment.json",
+    "sha256": "2c0819c34ee82551d94b31d40e6c4e856dd6876d6b1e6e8aca0a07d6f9e1cb79"
+  },
+  {
+    "path": "results/supplement_20261029/timing_sessions/session02_after_user_resume_20261029/timing/failures.json",
+    "source": "24数据集补充实验审查包 .zip!timing_sessions/session02_after_user_resume_20261029/timing/failures.json",
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  {
+    "path": "results/supplement_20261029/timing_sessions/session02_after_user_resume_20261029/timing/macro_summary.csv",
+    "source": "24数据集补充实验审查包 .zip!timing_sessions/session02_after_user_resume_20261029/timing/macro_summary.csv",
+    "sha256": "28c4555974573bb9d01e5017d8da569384c3dabe996a004ae575ec6e342ac3c0"
+  },
+  {
+    "path": "results/supplement_20261029/timing_sessions/session02_after_user_resume_20261029/timing/progress.json",
+    "source": "24数据集补充实验审查包 .zip!timing_sessions/session02_after_user_resume_20261029/timing/progress.json",
+    "sha256": "db2d73235f2dfbab1a7a5133dcb0ef142b782c8b8c4120368c7338e710e44a49"
+  },
+  {
+    "path": "results/supplement_20261029/timing_sessions/session02_after_user_resume_20261029/timing/summary.csv",
+    "source": "24数据集补充实验审查包 .zip!timing_sessions/session02_after_user_resume_20261029/timing/summary.csv",
+    "sha256": "1b0b309dbab70588ed67af7e4a93238270182a7bf5fcaf06e84debc06745b8cb"
+  },
+  {
+    "path": "results/sensitivity_L_20261030/L_dataset_summary(1).csv",
+    "source": "D:\\sihanwang\\GBFES\\结果\\2026.10.30\\L_dataset_summary(1).csv",
+    "sha256": "9d38cc15aa3feb6d60ecf87164c9985a4bdcb8ff866d3d09e8cba5b53cd04c21"
+  },
+  {
+    "path": "results/sensitivity_L_20261030/L_dataset_summary.csv",
+    "source": "D:\\sihanwang\\GBFES\\结果\\2026.10.30\\L_dataset_summary.csv",
+    "sha256": "9d38cc15aa3feb6d60ecf87164c9985a4bdcb8ff866d3d09e8cba5b53cd04c21"
+  },
+  {
+    "path": "results/sensitivity_L_20261030/L_details(1).csv",
+    "source": "D:\\sihanwang\\GBFES\\结果\\2026.10.30\\L_details(1).csv",
+    "sha256": "ff3b997a28ce88d175de36191306df7593e859e5821f74a99674db87d9d46c7e"
+  },
+  {
+    "path": "results/sensitivity_L_20261030/L_macro_full24(1).csv",
+    "source": "D:\\sihanwang\\GBFES\\结果\\2026.10.30\\L_macro_full24(1).csv",
+    "sha256": "1b7250176d45c04753a9ea2d20c3f3cb52e84ca39cbc07ba805f7bc9fa8b9d5e"
+  },
+  {
+    "path": "results/matlab_user_materials/data.mat",
+    "source": "D:\\sihanwang\\GBFES\\GBFES_INFFUS_R3\\MATLAB统计检验材料_24数据集\\data.mat",
+    "sha256": "85c28b2d19a7d317fb8efd844f82431e00cd7f7bad6b4148fb4f29146cd70fc2"
+  },
+  {
+    "path": "results/matlab_user_materials/outlier_results.eps",
+    "source": "D:\\sihanwang\\GBFES\\GBFES_INFFUS_R3\\MATLAB统计检验材料_24数据集\\outlier_results.eps",
+    "sha256": "670975cf69e2b56552ea77300fd9025710fe7e03a3a047beb4fb511003535e20"
+  },
+  {
+    "path": "results/matlab_user_materials/outlier_results.pdf",
+    "source": "D:\\sihanwang\\GBFES\\GBFES_INFFUS_R3\\MATLAB统计检验材料_24数据集\\outlier_results.pdf",
+    "sha256": "38bfd60a254c00302bc75d21948171fade669dffe7ee261d60d45a8e7f741e89"
+  },
+  {
+    "path": "results/deep_configurations/已审计的benchmark_deep.py",
+    "source": "D:\\sihanwang\\GBFES\\GBFES_INFFUS_R3\\复盘\\深度模型配置核对材料\\已审计的benchmark_deep.py",
+    "sha256": "56f90f42a2a9f67b27f7119b9e5818c5ded7615d84008347bc1e5406f1a87fc5"
+  },
+  {
+    "path": "results/deep_configurations/正式运行参数_984项.json",
+    "source": "D:\\sihanwang\\GBFES\\GBFES_INFFUS_R3\\复盘\\深度模型配置核对材料\\正式运行参数_984项.json",
+    "sha256": "b70c2d961906efe07d2af5bfe00b3b705b3063a7c9f3f5ca48deeb999f4d4c89"
+  },
+  {
+    "path": "notes/逐条检查报告_20261030.txt",
+    "source": "D:\\sihanwang\\GBFES\\GBFES_INFFUS_R3\\复盘\\逐条检查报告_20261030.txt",
+    "sha256": "ba2fb8b8f42413c9e4b026979dcf153eb589d50f8052de70e49b5030b1bcd1b3"
+  },
+  {
+    "path": "notes/深度模型参数_实际配置_复制用.txt",
+    "source": "D:\\sihanwang\\GBFES\\GBFES_INFFUS_R3\\复盘\\深度模型参数_实际配置_复制用.txt",
+    "sha256": "523aa7b6fbc094dcf935e68284c2ae25697551834cc079c409932870d68d887f"
+  },
+  {
+    "path": ".gitignore",
+    "source": "organization notes 2026-10-31",
+    "sha256": "c05f60fa224971de1ff68d8e024d33e60d45e4a985b213a402aca8c3b7e29a70"
+  },
+  {
+    "path": "README.md",
+    "source": "organization notes 2026-10-31",
+    "sha256": "86f13436fb41325e1c996aedc56ad340ca5efbeb8285a1684d24af590732e71e"
+  },
+  {
+    "path": "notes/manuscript_history/README.md",
+    "source": "organization notes 2026-10-31",
+    "sha256": "c15ba257f7a81ad30b92d0d27dff59b0dfc00762159635800dcb28f1fd0c7435"
+  },
+  {
+    "path": "code/README.md",
+    "source": "organization notes 2026-10-31",
+    "sha256": "c7d979e0feac5a6c2bd81e483a4f04570c9d54ba1d8936a5b5d958eba8f8fc5c"
+  },
+  {
+    "path": "notes/整理记录_20261031.md",
+    "source": "organization notes 2026-10-31",
+    "sha256": "32022f364fd63c9848c7f89402ea27c635b80c2a50b720ee43520904799cfbc6"
+  }
+]

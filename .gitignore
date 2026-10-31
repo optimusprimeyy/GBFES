@@ -1,0 +1,23 @@
+# Local original upload archives (backed up outside repository)
+/*.zip
+# Python and OS
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+Thumbs.db
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+# Large model files / credentials
+*.pt
+*.pth
+.env
+.env.*

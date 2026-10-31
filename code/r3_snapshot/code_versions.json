@@ -1,0 +1,53 @@
+{
+  "code": [
+    {
+      "file": "code/accepted_structures.py",
+      "sha256": "468b327f19dbe59a35f2f629844af526433a7fe3f457e33c988ddddb422cd7f0"
+    },
+    {
+      "file": "code/bandwidth_contract.py",
+      "sha256": "121e8136179be97ba50127d4ef344d8c34b0700337624dfdaae7d02a684ced20"
+    },
+    {
+      "file": "code/baseline/GBFES.py",
+      "sha256": "b88ee6686e73c47112fd1f007341af3e9b673d4054b25b864e701ada91b4c0ff"
+    },
+    {
+      "file": "code/baseline/GBshengcheng.py",
+      "sha256": "fe8e276da354cafac7dd2797af757ec1e242c2d3ec677bee3191f754002af94b"
+    },
+    {
+      "file": "code/certified_order.py",
+      "sha256": "cf97c73d732a2a0f43a3794942c5c4e8e8344e104d642198910aa0d5e9b3e173"
+    },
+    {
+      "file": "code/common.py",
+      "sha256": "603e838fe5eab622214de5afde18190bc8be199fdec8a1d48a4a7756806be985"
+    },
+    {
+      "file": "code/formal_experiment.py",
+      "sha256": "8b0dbc37714367eec8e881a4f908936bb47cb4b117665ccdec4a30234b6df074"
+    },
+    {
+      "file": "code/native.py",
+      "sha256": "aa77c65c03262a8d6fc481f3ebb0ad37298ff4c902b86e0dd015ffad7090757c"
+    },
+    {
+      "file": "code/neighborhood.py",
+      "sha256": "df4d408211c10d508afa1665960654cb16acc06c162bfc74c8a25f3283f322ad"
+    },
+    {
+      "file": "code/outer_cache.py",
+      "sha256": "4e7f3dc8a4231da883bde1747e3f6fc622f9f96e067d069e571e01f23571b1d3"
+    },
+    {
+      "file": "code/variants.py",
+      "sha256": "9283bdb32cf8cdbc7394f366a072008b52167e8d8459acc4d2759da3554b9750"
+    }
+  ],
+  "protocol_sha256": "c14f541b3e63571027e4d3c0bfb8346b99d23754923dfa48b2faaacbe4b1a32c",
+  "environment_sha256": "39bf766df1de8d5b431d022659fab284be2d9f9bda92483096891690183f0ccb",
+  "manifest_sha256": "2d906df1d6b585758680487955067db94f7368c5955f0217823f335c5a14e927",
+  "inputs_registry_sha256": "319ead454dc3808f9c5e37505b5de6314c60535e15ea2498560c64ee3958ad80",
+  "fingerprint": "ff9ce0045fe97537d82a0252a7e1a3a5d5b2bb8d270a743110ddc39dd02c959d"
+}

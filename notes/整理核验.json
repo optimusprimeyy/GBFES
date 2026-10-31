@@ -1,0 +1,15 @@
+{
+  "issues": [],
+  "original_code_and_dataset_files_byte_identical": 28,
+  "source_manifest_entries_verified": 389,
+  "non_zip_files": 420,
+  "non_zip_total_MiB": 10.88,
+  "files_above_50MiB": [],
+  "paper_only_paths_and_bibliography_name_changed": true,
+  "latex_compiled": false,
+  "pushed": false,
+  "legacy_code_matches_after_Git_line_ending_normalization": [
+    "Code/GBFES.py",
+    "Code/GettingGranularBalls.py"
+  ]
+}

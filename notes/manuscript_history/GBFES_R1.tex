@@ -1,0 +1,939 @@
+\documentclass[preprint,12pt]{elsarticle}
+
+%% Use the option review to obtain double line spacing
+%% \documentclass[authoryear,preprint,review,12pt]{elsarticle}
+
+%% Use the options 1p,twocolumn; 3p; 3p,twocolumn; 5p; or 5p,twocolumn
+%% for a journal layout:
+%% \documentclass[final,1p,times]{elsarticle}
+%% \documentclass[final,1p,times,twocolumn]{elsarticle}
+%% \documentclass[final,3p,times]{elsarticle}
+%% \documentclass[final,3p,times,twocolumn]{elsarticle}
+%% \documentclass[final,5p,times]{elsarticle}
+%% \documentclass[final,5p,times,twocolumn]{elsarticle}
+\usepackage[colorlinks,linkcolor=black,anchorcolor=black,citecolor=black]{hyperref}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{epsfig}
+\usepackage{mathrsfs}
+\usepackage{bm}
+\usepackage{color}
+\usepackage{mathrsfs}
+%\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage[linesnumbered,ruled]{algorithm2e}
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{subfigure}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{epstopdf}
+\usepackage{makecell}
+\usepackage{lineno}
+\usepackage{amsthm}
+\usepackage{hyperref}
+\biboptions{numbers,sort&compress}
+\theoremstyle{definition} % 使定义的内容显示为正体
+\newtheorem{definition}{Definition}
+\journal{Information Fusion}
+\graphicspath{{Figures/}}
+\begin{document}
+
+\begin{frontmatter}
+
+%% Title, authors and addresses
+\title{Granular-Ball Fuzzy Entropy Based Multi-Granularity Fusion Model For Anomaly Detection}
+
+\author[adr1]{Sihan~Wang}
+\ead{wangsihan0713@foxmail.com}
+\author[adr2]{Binbin~Sang}
+\ead{sangbinbin@cqnu.edu.cn}
+\author[adr3]{Hongmei Chen}
+\ead{hmchen@swjtu.edu.cn}
+\author[adr4]{Wei~Huang}
+\ead{hwfj@fzu.edu.cn}
+\author[adr5]{Yeshalem~Gezahegn}
+\ead{contactyeshalem@dbu.edu.et}
+\author[adr6]{Zhong Yuan\corref{cor1}}
+\ead{yuanzhong@scu.edu.cn}
+
+\cortext[cor1]{Corresponding author}
+
+%% Author affiliation
+\affiliation[adr1]{College of Computer Science, Sichuan University, Chengdu 610065, China}
+\affiliation[adr2]{College of Computer and Information Science, Chongqing Normal University, Chongqing, 401331, P.R. China}
+\affiliation[adr3]{School of Computing and Artificial Intelligence, Southwest Jiaotong University, Chengdu 611756, China}
+\affiliation[adr4]{College of Computer and Data Science, Fuzhou University, Fuzhou, 350108, China}
+\affiliation[adr5]{College of Computing Science, Debre Berhan University, 445 Debre Berhan, Ethiopia}
+\affiliation[adr6]{School of Artificial Intelligence, Sichuan University, Chengdu 610065, China}
+
+
+%% Abstract
+\begin{abstract}
+    Anomaly detection is a key technique in data analysis. Traditional anomaly detection methods make it challenging to capture the characteristic information of data at different granularities. Although existing granular-ball computing methods are good at handling multi-granularity information, \textcolor{blue}{they mainly focus on granular-ball-level anomalies while overlooking intra-GB anomaly difference across samples.}
+    To address this limitation, our study proposes a novel granular-ball fuzzy entropy-based multi-granularity fusion anomaly detection method. It defines granular-ball based fuzzy information entropy and related metrics, quantifying the uncertainty of data across multi-granularity levels. Then, the anomaly degree of granular balls is assessed using their relative fuzzy entropies. Next, it merges similar granular balls via a thresholding strategy and calculates the local density difference of each sample to distinguish the degree of anomaly of the samples in the same granular ball. Finally, it derives anomaly scores of samples through a multi-granularity fusion strategy combining global anomaly degrees and local anomaly information.
+    \textcolor{blue}{Experimental results show that the proposed method achieves competitive performance on multiple datasets.}
+The code is publicly available online at \href{https://github.com/optimusprimeyy/GBFES}{https://github.com/optimusprimeyy/GBFES}.
+\end{abstract}
+
+%%Graphical abstract
+% \begin{graphicalabstract}
+% %\includegraphics{grabs}
+% \end{graphicalabstract}
+
+%%Research highlights
+% \begin{highlights}
+% \item Granular-ball fuzzy entropy quantifies fuzzy uncertainty of Granular-ball structures.
+% \item Reachable density difference is used to characterize anomalies within Merged Balls.
+% \item Multi-granularity fusion strategy is proposed for anomaly scoring.
+
+% \end{highlights}
+
+%% Keywords
+\begin{keyword}
+%% keywords here, in the form: keyword \sep keyword
+Granular computing \sep anomaly detection\sep granular-ball\sep fuzzy entropy\sep multi-granularity fusion.
+\end{keyword}
+\end{frontmatter}
+
+
+\section{Introduction}
+
+The goal of anomaly detection is to discover a small amount of data that has extremely unusual behavior compared to most other samples. 
+The task covers many areas that are quite popular research applications recently, such as fraud detection \cite{al2021financial}, network intrusion \cite{9557836}, and \textcolor{blue}{forest early wildfire detection \cite{zhang202510}}. 
+
+For this task, researchers have proposed a wide variety of algorithms, which are roughly categorized into 5 categories: 1) Statistically-based methods \cite{li2020copod} usually require assumptions about the distribution of the data and are more dependent on the experience of experts. 2) Proximity-based methods \cite{wahid2021nanod} are usually more sensitive to local anomalies and less effective in detecting global anomalies. Consequently, they may be more suitable for identifying samples that behave abnormally in local regions but may be less effective for global anomalies that are not prominent in local regions. 3) Clustering-based methods  \cite{he2003discovering} determine samples that are far from the center of any cluster or do not belong to any cluster as outliers. They usually need to set the number of clusters or other parameters, and are more dependent on the choice of parameters. 4) Deep Learning-based (DL) methods \cite{huang2025deep} have also emerged as a prominent research direction. However, most of them usually require a large number of normal datasets for training the model, which is a considerable cost overhead. Moreover, the "black-box" nature and lack of interpretability of neural networks are problems to be solved. 5) Granular Computing-based (GrC) methods are gaining traction due to the prevalence of uncertainty in existing anomalies, characterized by fuzziness and roughness. 
+
+As an important model within GrC, Granular-Ball Computing (GBC) \cite{xia2019granular} mainly captures the multi-granularity features of data by constructing GBs with different granularity sizes. 
+However, most existing GBC-based methods characterize each GB mainly through \textcolor{blue}{coarse geometric properties}, such as radius, center, or sample count.
+These descriptors are insufficient to reflect the internal uncertainty of samples within a GB, especially when anomalies are sparsely embedded or weakly separated.
+From an information-theoretic perspective, fuzzy entropy is well suited for characterizing the abnormality of GBs, as it quantifies the dispersion of GB-level fuzzy similarity distributions rather than mere geometric properties.
+\textcolor{blue}{On the other hand, although a granule is often treated as an indivisible whole \cite{yao2008granular}, overlooking intra-GB sample-level characteristics significantly limits the capacity to distinguish subtle anomaly difference within the same GB.
+This issue becomes particularly prominent when anomalies are sparsely distributed or exhibit low discriminability.
+To achieve finer discrimination, there is an urgent need to further characterize sample-level anomaly behaviors within GB structures. Nevertheless, independent GBs contain limited samples, which makes direct sample-level analysis unstable.
+Existing research adopts Merged GBs (MGBs) \cite{xie2024mgnr} to alleviate such sparsity issue.
+Inspired by multi-granularity information fusion paradigms \cite{wang2025sgd}, we leverage this established MGB framework and design a local density metric tailored for intra-MGB samples.}
+
+\textcolor{blue}{To this end,} this paper proposes a GB-based fuzzy entropy anomaly detection method. We define the GB-based fuzzy information entropy and related metrics. Then, the GBs that are close to each other are merged to obtain a larger MGB, so as to characterize the local abnormality of the samples by using the local reachability density of the samples in each MGB. Finally, the GB Fuzzy Entropy-based anomaly Score (GBFES) of each sample is obtained by fusing the relative fuzzy entropy of the GB to which the sample belongs and the local density difference of the sample in the MGB, so as to evaluate the anomaly degree of each sample more accurately. The main contributions of this paper are as follows.
+
+\begin{enumerate} [\indent (1)]
+    % \item We develop a GB-based fuzzy information entropy that quantifies uncertainties of GBs, and assess the abnormality of each GB through the relative fuzzy entropy of the GB.
+    \item \textcolor{blue}{We develop a GB-based fuzzy information entropy to quantify the fuzzy uncertainty of GB structures based on fuzzy relations among GBs, and further evaluate the anomaly degree of GBs through relative fuzzy entropy.}
+	\item We merge similar GBs to form a larger MGB, and characterize the local anomaly degree of a sample by using its local reachable density difference.
+	\item  We define a new multi-granularity fusion anomaly score, which comprehensively assesses the anomaly degree of the samples at both global and local levels, overcoming the limitations of a single metric under complex data distribution conditions.
+\end{enumerate}
+
+The remaining sections of the paper are organized as follows. Section \ref{section2} presents related work on the latest anomaly detection technology. Section \ref{section3} provides the preliminaries on fuzzy sets, GBC, and LOF. Section \ref{section4} introduces the GB-based fuzzy information entropy and its related measures. Section \ref{section5} elaborates on the proposed anomaly detection method. The experimental results and statistical analysis are shown in Section \ref{section6}. Section \ref{section7} concludes the paper and provides some future research directions.
+
+
+\section{Related Work}\label{section2}
+Existing unsupervised anomaly detection methods can be broadly categorized into statistical-based methods \cite{qu2020anomaly}, proximity-based methods \cite{yang2021mean, xie2020local}, clustering-based methods \cite{saeedi2018novel,thang2011anomaly}, DL-based methods \cite{yin2020anomaly, zhang2023beyond}, and GrC-based methods. We mainly focus on the methods most relevant to our work, i.e., GrC-based methods, particularly GBC. 
+
+%GrC method
+\subsection{GrC-based methods} 
+These methods \cite{chen2024fusing} utilize a multi-level representation of the data to enhance the detection of anomalies, making the anomaly detection process more accurate and efficient. Rough Set Theory (RST) \cite{jiang2008rough}, as an effective tool for handling uncertainty and incomplete knowledge, was first introduced into the field of anomaly detection.
+From the perspective of information theory, Jiang et al. \cite{jiang2019outlier} proposed an anomaly detection method based on approximation accuracy entropy. 
+However, RST relies heavily on equivalence relations and is difficult to effectively handle the continuous numerical data that widely exists in practical applications.
+
+To address this issue, Fuzzy Rough Sets (FRS) and Neighborhood Rough Sets (NRS) \cite{chen2010neighborhood} have been successively applied to anomaly detection. 
+Yuan et al. \cite{yuan2021multigranulation} further combined neighborhood information entropy with multi-granularity relative entropy to achieve effective anomaly detection for mixed-type data.
+To deal with anomalous data with fuzzy information, Wu et al. \cite{wu2024kernelized} proposed an unsupervised anomaly detection method based on kernelized FRS, which constructs the fuzzy approximation space by optimizing the kernel function. Similarly, Wang et al. \cite{wang2024exploiting} put forth a distance-based fuzzy rough entropy and devised a corresponding anomaly detection algorithm, which is more effective for detecting global anomalies.
+Although methods based on FRS and NRS are effective in quantifying uncertainty and global anomalies, most methods do not explicitly construct hierarchical granular structures, which limits their ability to capture structural relationships at different scales. \textcolor{blue}{To remedy this drawback, adaptive multi-scale granular partitioning frameworks have been developed to extract multi-level data features \cite{wu2025adaptive}.}
+
+%GBC method
+\subsection{GBC-based methods} 
+These methods \cite{yang2025three} have recently attracted increasing attention in anomaly detection due to their ability to represent data with hierarchical and multi-granularity structures.
+By constructing GBs of different sizes, GBC provides a compact and interpretable description of data distributions, which is beneficial for modeling complex data with heterogeneous densities.
+Several studies have explored the potential of GB representations for characterizing abnormal patterns by analyzing the distributional properties of GBs.
+Wang et al. \cite{wang2025granular} proposed a GB-based Random walk Anomaly Detection (GBRAD) method, which uses adaptive GBs to construct a state transfer matrix to capture the distribution characteristics of different regions.
+Su et al. \cite{su2024detecting} first proposed a anomaly detection method based on GB Fuzzy Rough Sets (GBFRS).
+Cheng et al. \cite{cheng2025gbmod} proposed a GBC-based Mean-shift outlier detection method (GBMOD), which improves the detection efficiency of large-scale data.
+Li et al. \cite{li2025kernelized} proposed a Kernelized Fuzzy fusion model based on GBC, which integrates multi-granularity GBs with kernelized fuzzy rough sets to capture non-linear relationships and hierarchical outlier information.
+To address the challenges in mixed-attribute data, Su et al. \cite{su2025granular} proposed a anomaly detection method based on GB fuzzy sets. It collaboratively handles the uncertainty in mixed numerical and nominal attribute data by constructing GB fuzzy information granules.
+
+Given that GBC is more capable of capturing the hierarchical features of the data at the multi-granularity level, it can effectively improve the shortcomings of the distance-based fuzzy rough entropy anomaly detection model in detecting local anomalies. Therefore, we rationally propose a GB-based fuzzy information entropy anomaly detection method to improve the adaptability to complex data distributions as well as enhance the robustness of the model.
+
+\section{Preliminaries}\label{section3}
+\subsection{Fuzzy set}
+Let $\boldsymbol{X} \in \mathbb{R}^{n \times d}$ denote the data matrix consisting of $n$ samples and $d$ features, where $\boldsymbol{X} = [\boldsymbol{x}_1;\boldsymbol{x}_2;\cdots;\boldsymbol{x}_n]$ denotes arrangement by samples (each $\boldsymbol{x}_i \in \mathbb{R}^d$ is a row vector). Alternatively, the matrix can be interpreted as a collection of feature vectors $\mathcal{F} = \{\boldsymbol{f}_1, \boldsymbol{f}_2, \cdots, \boldsymbol{f}_d\}$, where $\boldsymbol{f}_j \in \mathbb{R}^n$.The value of the $i$-th sample on the $j$-th feature is denoted as $\boldsymbol{f}_j(\boldsymbol{x}_i)$, or equivalently $\boldsymbol{X}_{ij}$. 
+
+\begin{definition} If $\widetilde{A}$ is a map of the domain $\{\boldsymbol{x}_1, \boldsymbol{x}_2,\cdots,\boldsymbol{x}_n\}$ to $[0, 1]$, i.e.,
+	\begin{eqnarray}
+		\widetilde{A} : \{\boldsymbol{x}_1, \boldsymbol{x}_2,\cdots,\boldsymbol{x}_n\} \rightarrow\lbrack 0,1\rbrack,
+	\end{eqnarray}
+then $\widetilde{A}$ is called the fuzzy set on $\boldsymbol{X}$. 
+\end{definition}
+
+For any $\boldsymbol{x} \in \boldsymbol{X}$, $\widetilde{A}(\boldsymbol{x})$ is called the membership degree of $\boldsymbol{x}$ to the fuzzy set $\widetilde{A}$. The set of all fuzzy sets on $\boldsymbol{X}$, denoted as $\widetilde{A}(\boldsymbol{X})$. The operations of a fuzzy set include containment, equality, and concurrent complement. Let $\widetilde{A}_1,\widetilde{A}_2 \in \widetilde{A}(\boldsymbol{X})$. For any $\boldsymbol{x} \in \boldsymbol{X}$, we have:
+\begin{enumerate}[\indent (1)]
+	\item If $\widetilde{A}_1(\boldsymbol{x}) \le \widetilde{A}_2(\boldsymbol{x})$, then $\widetilde{A}_1 \subseteq \widetilde{A}_2$;
+	\item If $\widetilde{A}_1(\boldsymbol{x}) = \widetilde{A}_2(\boldsymbol{x})$, then $\widetilde{A}_1 = \widetilde{A}_2$;
+	\item $\widetilde{A}_1 \cup \widetilde{A}_2(\boldsymbol{x}) = \max\{\widetilde{A}_1(\boldsymbol{x}),\widetilde{A}_2(\boldsymbol{x})\} = \widetilde{A}(\boldsymbol{x})\vee \widetilde{B}(\boldsymbol{x}) $;
+	\item $\widetilde{A}_1 \cap \widetilde{A}_2(\boldsymbol{x}) = \min\{\widetilde{A}_1(\boldsymbol{x}),\widetilde{A}_2(\boldsymbol{x})\} = \widetilde{A}_1(\boldsymbol{x}) \wedge  \widetilde{A}_2(\boldsymbol{x}) $;
+	\item If $\widetilde{A}^c(\boldsymbol{x}) = 1 - \widetilde{A}(\boldsymbol{x})$, then $\widetilde{A}^c$ is called  the complement of $\widetilde{A}$.
+\end{enumerate}
+
+\begin{definition}
+	Given any subset of attributes $\mathcal{B} = \{\boldsymbol{f}_{i_1},\boldsymbol{f}_{i_2},\cdots,\boldsymbol{f}_{i_k}\}  \subseteq \mathcal{F}$, $k \le d$, the fuzzy relation $\widetilde{R}_B$ on $\mathcal{B}$ over $\boldsymbol{X}$ is defined as
+	\begin{eqnarray}
+		\widetilde{R}_{B}: \{\boldsymbol{x}_1, \boldsymbol{x}_2,\cdots,\boldsymbol{x}_n\}  \times  \{\boldsymbol{x}_1, \boldsymbol{x}_2,\cdots,\boldsymbol{x}_n\}  \rightarrow\lbrack 0,1\rbrack.
+	\end{eqnarray}	
+\end{definition}
+
+Let $\widetilde{R}$ be the fuzzy relation on $\boldsymbol{X}$. For any $\boldsymbol{x}_i, \boldsymbol{x}_j, \boldsymbol{x}_k \in \boldsymbol{X}$,  there could exist the following three properties:
+\begin{enumerate} [\indent (1)]
+  \item $\widetilde{R}$ has reflexivity.  $\Leftrightarrow  \widetilde{R}(\boldsymbol{x}_i,\boldsymbol{x}_i) = 1; $
+  \item $\widetilde{R}$ has symmetry. $\Leftrightarrow \widetilde{R}(\boldsymbol{x}_i,\boldsymbol{x}_j) = \widetilde{R}(\boldsymbol{x}_j,\boldsymbol{x}_i);$
+  \item $\widetilde{R}$ has transitivity. $\Leftrightarrow \widetilde{R}(\boldsymbol{x}_i,\boldsymbol{x}_k) \ge \min \{\widetilde{R}(\boldsymbol{x}_i, \boldsymbol{x}_j), \widetilde{R}$ $(\boldsymbol{x}_j, \boldsymbol{x}_k)\}$.
+\end{enumerate}
+
+If $\widetilde{R}$ satisfies all three properties, then $\widetilde{R}$ can be denoted as the fuzzy equivalence relation. If it only satisfies (1) and (2), then  $\widetilde{R}$ can be called as the fuzzy similarity relation.
+
+\begin{definition}
+Given $\mathcal{B} \subseteq \mathcal{F}$, the fuzzy granule structure of $\boldsymbol{X}$ can be induced by the fuzzy similarity relation $\widetilde{R}_\mathcal{B}$,  which defined as
+ \begin{eqnarray}
+ 	G(\widetilde{R}_\mathcal{B}) = \left \{ \left [ \boldsymbol{x}_1 \right]_{\widetilde{R}_\mathcal{B}},\left [ \boldsymbol{x}_2 \right]_{\widetilde{R}_\mathcal{B}},\cdots,\left [ \boldsymbol{x}_n \right]_{\widetilde{R}_\mathcal{B}}\right \},
+ \end{eqnarray}
+where $\left [ \boldsymbol{x}_i \right ]_{\widetilde{R}_\mathcal{B}} = \left ( \widetilde{R}_\mathcal{B}(\boldsymbol{x}_i,\boldsymbol{x}_1),\widetilde{R}_\mathcal{B}(\boldsymbol{x}_i,\boldsymbol{x}_2),\cdots,\widetilde{R}_\mathcal{B}(\boldsymbol{x}_i,\boldsymbol{x}_n) \right ) $ is called the fuzzy granule of the sample $\boldsymbol{x}_i$ w.r.t. ${\widetilde{R}_\mathcal{B}}$.  $G(\widetilde{R}_\mathcal{B})$ can be denoted as the fuzzy similarity matrix ${\mathbf{R}_\mathcal{B}}={{\left[ {\widetilde{R}_\mathcal{B}{\left(\boldsymbol{x}_i,\boldsymbol{x}_j \right)}} \right]}_{n\times n}}$.
+\end{definition}
+
+\subsection{GBC} \label{GBC}
+GBC is capable of adaptively representing the sample space and learning based on GBs by generating GBs with varying granularity sizes. The generation of GBs is a top-down, coarse-to-fine process, with the granularity information of each GB represented by two parameters: the center and the radius. The GBs are coarse-grained, which is not easy to be affected by fine-grained noise samples, thus ensuring the robustness of the model. Each GB is mainly represented by two metrics, its center and radius, to indicate the information it contains.
+
+\begin{definition}
+For any GB $\mathcal{GB}_j$, it is defined as a triple:
+\begin{eqnarray}
+        \mathcal{GB}_j &=& \Big(\boldsymbol{c}_j, r_j, S\!_j\Big),\\
+        \boldsymbol{c}_j &=& \frac{1}{|S\!_j|}\sum_{l=1}^{|S\!_j|}\boldsymbol{x}_i, \\
+       r_j &=& \frac{1}{n_j}\sum_{i=1}^{n_j}\|\boldsymbol{x}_i - \boldsymbol{c}_j\|_2,
+    \end{eqnarray}
+    where $\boldsymbol{c}_j$ and $r_j$ are the center and radius of $\mathcal{GB}_j$, and $S_j$ is the set of samples contained in it, $||\cdot||_2$ is the 2-norm operation.
+	The radius is the average rather than the maximum of the distances of all samples to the center of the GB, reasonably taking into account the information about the distance of all samples from the center of the GB.
+\end{definition}
+
+In the GB generation process, the 2-Means clustering algorithm represents a widely utilized method for GB splitting. Determining whether or not to divide the GB also requires the definition of appropriate criteria that will guide the division of the GB. In supervised learning, the GB splitting criterion is generally that GBs with purity less than a specified threshold will be split. Whereas in unsupervised learning, the GB splitting criterion will compare the quality of the parent ball with the quality of the weighted sub-GBs, which is applicable to noisy unlabeled datasets \cite{xie2024mgnr}.
+
+\begin{definition}
+For any $\mathcal{GB}_j$, the ratio of the number of samples contained in $\mathcal{GB}_j$ to the sum of the distances between these samples and the center is defined as the Distribution Measure (DM) of $\mathcal{GB}_j$, calculated as
+\begin{eqnarray}
+	DM_j = \frac{1}{n_j}{\sum^{n_j}_{i=1}||\boldsymbol{x}_i-\boldsymbol{c}_j||}.
+\end{eqnarray}
+\end{definition}
+
+\begin{definition}
+For any $\mathcal{GB}_j$, let $\mathcal{GB}_{j1}, \mathcal{GB}_{j2}$ denote the sub-GBs obtained by splitting $\mathcal{GB}_j$ using 2-Means. The weighted DM value ($DM^\text{weight}$) of the two sub-GBs is defined as
+\begin{eqnarray}
+	DM^\text{weight}_j = \frac{n_{j1}}{n_j}DM_{j1} + \frac{n_{j2}}{n_j}DM_{j2},
+\end{eqnarray}
+where $n_{j1}$ and $n_{j2}$ denote the sample number contained with $\mathcal{GB}_{j1}$ and $\mathcal{GB}_{j2}$, respectively.
+\end{definition}
+
+The GB splitting criterion is set to split $\mathcal{GB}_j$ into $\mathcal{GB}_{j1}$ and $\mathcal{GB}_{j2}$ if $DM_j$ is greater than $DM^\text{weight}_j$, otherwise no division is performed. 
+The final set of GBs, denoted as $\mathcal{GB}s = \{ \mathcal{GB}_1, \mathcal{GB}_2,\cdots, \mathcal{GB}_m\}$, is obtained when no further GBs satisfy the splitting criteria, where $m$ represents the total number of GBs.
+
+\subsection{LOF}
+The LOF \cite{breunig2000LOF}, a density-based method, mainly addresses the defect that distance-based methods ignore the local density characteristics of samples. Specifically, most distance-based algorithms judge anomalies based only on the global distance between samples without considering the local density of the samples. It may result in normal samples in sparse regions being incorrectly labeled as anomalies, while actual anomalies around dense regions are mistaken for normal samples. The algorithm LOF identifies anomalies by taking into account the local densities of the samples, and thus more accurately detect those local anomalies.
+
+For any $\boldsymbol{x}_i \in \boldsymbol{X}$, the $k$-distance neighborhood of $\boldsymbol{x}_i$ is defined to contain all samples whose distance to $\boldsymbol{x}_i$ is not greater than the $k$-distance of $\boldsymbol{x}_i$, i.e., $N_{k}(\boldsymbol{x}_i)=\{\boldsymbol{x}_j \in \boldsymbol{X} \setminus  \{\boldsymbol{x}_i\}| dist(\boldsymbol{x}_i, \boldsymbol{x}_j) \le k\text{-distance}(\boldsymbol{x}_i)\}$, where $k\text{-distance}(\boldsymbol{x}_i)$ refers to its distance from its $k$-th nearest neighbor.
+% \begin{definition}
+%     Given the $k$-distance of $\boldsymbol{x}_i$, for any $\boldsymbol{x}_j \in \boldsymbol{X} \setminus \{\boldsymbol{x}_i\}$, the reachability distance of $\boldsymbol{x}_j$ with respect to $\boldsymbol{x}_i$ is defined as 
+%     \begin{equation}\label{reachdist}
+%         \text{reach-dist}_k(\boldsymbol{x}_i \leftarrow \boldsymbol{x}_j) = \max \{ k\text{-distance}(\boldsymbol{x}_i), dist(\boldsymbol{x}_i,\boldsymbol{x}_j)\}.
+%     \end{equation}
+% \end{definition}
+
+% Eq. (\ref{reachdist}) yields that if the sample $\boldsymbol{x}_j$ is farther away from the observation $\boldsymbol{x}_i$, the reachability distance of them is their original distance. In contrast, when their distance is less than the $k$-distance of $\boldsymbol{x}_i$, the reachable distance becomes the $k$-distance of $\boldsymbol{x}_i$. For these samples, their effect on $\boldsymbol{x}_i$ is uniformly set to $k\text{-distance}(\boldsymbol{x}_i)$, regardless of their actual distance from $\boldsymbol{x}_i$. This reduces fluctuations due to distance changes and provides a smoothing effect.
+
+% \begin{definition}
+%     The local reachability density of $\boldsymbol{x}_i$ is defined as
+%     \begin{eqnarray}\label{reachdensity}
+        
+%     \end{eqnarray}
+% \end{definition}
+
+\begin{definition}
+The LOF of $\boldsymbol{x}_i$ is defined as
+    \begin{eqnarray}\label{LOF}
+        LOF_{k}(\boldsymbol{x}_i)=\frac{\sum_{\boldsymbol{x}_j \in N_{k}(\boldsymbol{x}_i)}\frac{lrd_{k}(\boldsymbol{x}_j)}{{lrd}_{k}(\boldsymbol{x}_i)}}{\left|N_{k}(\boldsymbol{x}_i)\right|},
+    \end{eqnarray}
+     \textcolor{blue}{where ${lrd}_{k}(\boldsymbol{x}_i)=1 /\left(\frac{\sum_{\boldsymbol{x}_j \in N_{k}(\boldsymbol{x}_i)} \text{reach-dist}_{k}(\boldsymbol{x}_j\leftarrow\boldsymbol{x}_i)}{\left|N_{k}(\boldsymbol{x}_i)\right|}\right)$ is the local reachability density of $\boldsymbol{x}_i$, and $\text{reach-dist}_{k}(\boldsymbol{x}_j\leftarrow\boldsymbol{x}_i)$ is the reachability distance of $\boldsymbol{x}_j$ with respect to $\boldsymbol{x}_i$ \cite{breunig2000LOF}.}
+\end{definition}
+
+Eq. (\ref{LOF}) shows that if the local reachability density of $\boldsymbol{x}_i$ is lower, as well as the local reachability density of its k-nearest neighbors is higher, it means that $\boldsymbol{x}_i$ is a relatively isolated sample within that local neighborhood. Therefore, $\boldsymbol{x}_i$ is assigned a higher LOF value, indicating that it is more anomalous.
+
+\section{GB-based fuzzy information entropy and its related measures}\label{section4}
+
+In this section, the formula of fuzzy information entropy is first described. Based on this, an improved GB-based fuzzy information entropy is proposed, and some other GB-based metrics are explored.
+
+Fuzzy information entropy \cite{zadeh1965fuzzy} is a measure of information uncertainty used in fuzzy set theory. The concept was originally extended from Shannon's information entropy theory to address uncertain data. In the context of fuzzy information entropy, uncertain information comes not only from the absence of information but also from its fuzziness.
+
+\begin{definition}
+The fuzzy information entropy on the fuzzy similarity relation $\widetilde{R}_\mathcal{B}$ is defined as:
+\begin{eqnarray}
+	E\left( \mathcal{B}\right)=E\left({\widetilde{R}_{\mathcal{B}}} \right)=-\frac{1}{n}\underset{i=1}{\overset{n}{\mathop \sum }}\,\log_{2}\frac{\left| {{\left[ {\boldsymbol{x}_{i}} \right]}_{{\widetilde{R}_{\mathcal{B}}}}} \right|}{n} ,
+\end{eqnarray}
+where $|[\boldsymbol{x}_i]_{\widetilde{R}_\mathcal{B}}|=\sum_{j=1}^{n}\widetilde{R}_\mathcal{B}(\boldsymbol{x}_i,\boldsymbol{x}_j)$ is the cardinality of $[\boldsymbol{x}_i]_{\widetilde{R}_\mathcal{B}}$.
+\end{definition}
+
+The existing fuzzy information entropy is mainly defined based on samples. In order to effectively portray the uncertainty at the GB level, the GB-based fuzzy similarity is defined as follows.
+\begin{definition}
+For any $\mathcal{GB}_i,\mathcal{GB}_j \in \mathcal{GB}s$, the fuzzy similarity between $\mathcal{GB}_i$ and $\mathcal{GB}_j$ generated on $\mathcal{B}$ is defined as
+
+
+{\color{blue}
+\begin{eqnarray}\label{R} 
+    \widetilde{R}^{gb}_{\mathcal{B}}(\mathcal{GB}_i,\mathcal{GB}_j) 
+    =    \begin{cases}
+    \exp \left(-\dfrac{dist_{\mathcal{B}}^2(\mathcal{GB}_i,\mathcal{GB}_j) }{\sigma}\right), & i \neq j,\\
+    1, & i = j.
+    \end{cases}
+\end{eqnarray}}
+
+
+where $dist_{\mathcal{B}}(\mathcal{GB}_i,\mathcal{GB}_j) =||{\boldsymbol{c}}_i-\boldsymbol{c}_j||+r_i+r_j$ denotes the distance between $\mathcal{GB}_i$ and $\mathcal{GB}_j$ on the attribute subset $\mathcal{B}$, and $\sigma$ is the Gaussian kernel parameter. 
+\end{definition}
+
+Eq. (\ref{R}) can be expressed as a GB-based fuzzy similarity matrix $\mathbf{R}^{gb}_{\mathcal{B}}=\left[ r_{i j}^{gb} \right]_{m\times m}$. It can be demonstrated that $\mathbf{R}$ is symmetric. We denote the GB-based fuzzy granule structure of $\mathcal{GB}s$ induced by the fuzzy similarity relation $\widetilde{R}^{gb}_{\mathcal{B}}$ as $G(\widetilde{R}^{gb}_{\mathcal{B}}) = \left \{ \left [ \mathcal{GB}_1 \right]_{\widetilde{R}^{gb}_\mathcal{B}},\left [ \mathcal{GB}_2 \right]_{\widetilde{R}^{gb}_{\mathcal{B}}},\cdots,\left [ \mathcal{GB}_m \right]_{\widetilde{R}^{gb}_{\mathcal{B}}}\right \}$, where $\left [ \mathcal{GB}_i \right]_{\widetilde{R}^{gb}_{\mathcal{B}}}$ can be abbreviated as $\left [ \mathcal{GB}_i\right ]_{\mathcal{B}} =\left ( \widetilde{R}^{gb}_{\mathcal{B}}(\mathcal{GB}_i,\mathcal{GB}_1),\widetilde{R}^{gb}_{\mathcal{B}}(\mathcal{GB}_i,\mathcal{GB}_2),\cdots,\widetilde{R}^{gb}_{\mathcal{B}}(\mathcal{GB}_i,\mathcal{GB}_m) \right )$. 
+
+According to the fuzzy information entropy based on GBs, we can get the following definitions of its relevant metrics based on GB.
+\begin{definition}\label{new fuzzy entropy}
+	The novel GB-based fuzzy information entropy w.r.t. $\widetilde{R}^{gb}_\mathcal{B}$ is calculated as
+	\begin{eqnarray}
+    		GFE\left( {\mathcal{B}} \right) = GFE\left({\widetilde{R}^{gb}_{\mathcal{B}}} \right)
+            =-\frac{1}{m}\underset{i=1}{\overset{m}{\mathop \sum }}\,\log_{2}\frac{\left|\left[\mathcal{GB}_i \right]_{\mathcal{B}} \right|}{|\mathcal{GB}s|}, 
+	\end{eqnarray}
+	where $\left|\left[\mathcal{GB}_i \right]_{\mathcal{B}} \right|=\sum_{j=1}^{m}\widetilde{R}^{gb}_{\mathcal{B}}(\mathcal{GB}_i,\mathcal{GB}_j)$.
+\end{definition}
+
+This definition introduces the novel GB-based fuzzy information entropy for the attribute subset $\mathcal{B}$. It newly measures the uncertainty of the distribution of fuzzy values within $\mathcal{B}$ at a novel coarse-grained level.
+
+\begin{definition}\label{joint}
+ For any ${\mathcal{B}}_1,{\mathcal{B}}_2 \subseteq {\mathcal{F}}$, the GB-based fuzzy joint entropy of $\mathcal{B}_1$ and $\mathcal{B}_2$ is given by
+	{\color{blue}
+    \begin{eqnarray}
+		GFE\left( {\mathcal{B}_{1}},{\mathcal{B}_{2}} \right) = -\frac{1}{m}\underset{i=1}{\overset{m}{\mathop \sum }}\,\log_{2}\frac{\left| [\mathcal{GB}_i]_{\mathcal{B}_1}\cap [\mathcal{GB}_{i}]_{\mathcal{B}_2}\right|}{|\mathcal{GB}s|}.
+	\end{eqnarray}
+    }
+\end{definition}
+
+{The GB-based fuzzy joint entropy measures the average uncertainty of GBs induced by two attribute subsets $\mathcal{B}_1$ and $\mathcal{B}_2$ from a granularity perspective.
+The intersection term $\left|[\mathcal{GB}_i]_{\mathcal{B}_1}\cap[\mathcal{GB}_i]_{\mathcal{B}_2}\right|$ captures the overlap between the fuzzy relation of GBs induced by the two attribute sets. A smaller overlap indicates higher joint uncertainty across $\mathcal{B}_1$ and $\mathcal{B}_2$.}
+
+\begin{definition}\label{joint}
+ For any $\mathcal{B}_1,\mathcal{B}_2 \subseteq \mathcal{F}$, the GB-based fuzzy conditional entropy of $\mathcal{B}_2$ under the condition of $\mathcal{B}_1$ is defined as
+	\begin{eqnarray}
+		GFE\left( {\mathcal{B}_{2}}|{\mathcal{B}_{1}} \right)=-\frac{1}{m}\underset{i=1}{\overset{m}{\mathop \sum }}\,\log_{2}\frac{\left| [\mathcal{GB}_i]_{\mathcal{B}_1}\cap [\mathcal{GB}_i]_{\mathcal{B}_2}\right|}{|[\mathcal{GB}_i]_{\mathcal{B}_1}|}.
+	\end{eqnarray}
+\end{definition}
+
+It measures the uncertainty of $\mathcal{B}_2$ when $\mathcal{B}_1$ is known, taking into account the GB-based fuzzy relations between elements of the two sets. This entropy is particularly useful for understanding the dependency structure between two fuzzy sets, especially when one set influences the uncertainty of the other.
+
+\begin{definition}\label{joint}
+The GB-based fuzzy mutual information between $\mathcal{B}_1$ and $\mathcal{B}_2$ is defined as
+	\begin{equation}
+		GFMI\left( {\mathcal{B}_{1}};{\mathcal{B}_{2}} \right)=-\frac{1}{m}\underset{i=1}{\overset{m}{\mathop \sum }}\,\log_{2}\frac{\left| [\mathcal{GB}_i]_{{\mathcal{B}_1}} \right| \cdot \left | [\mathcal{GB}_i]_{{\mathcal{B}_2}}\right|}{m \cdot \left| [\mathcal{GB}_i]_{{\mathcal{B}_1}}\cap [\mathcal{GB}_i]_{{\mathcal{B}_2}}\right|}.
+	\end{equation}
+\end{definition}
+
+The GB-based mutual information quantifies the fuzzy information shared between attribute sets $\mathcal{B}_1$ and $\mathcal{B}_2$ through their GB structures. Larger values indicate stronger dependencies between the attribute subsets.
+
+\textcolor{blue}{Although $GFE\left( {\mathcal{B}_{1}},{\mathcal{B}_{2}} \right)$, $GFE\left( {\mathcal{B}_{2}}|{\mathcal{B}_{1}} \right)$, and $GFMI\left( {\mathcal{B}_{1}};{\mathcal{B}_{2}} \right)$ are not directly used in the detection model proposed next, they provide a theoretical basis for future studies on attribute dependency and feature interaction analysis under the GB framework.}
+
+
+\section{Multi-Granularity fusion model for anomaly detection}\label{section5}
+In this section, a detailed description is provided of the multi-granularity fusion model for anomaly detection. Firstly, a novel GB-based fuzzy information entropy and its associated metrics are proposed, which uses the GB-based relative fuzzy entropy to describe the anomaly degree of the corresponding GB. 
+\textcolor{blue}{However, GB-level characterization alone cannot effectively distinguish anomaly difference among samples within the same GB. Therefore, similar GBs are further merged into larger GB structures MGBs, and GBLOF is proposed based on the LOF algorithm to characterize local density deviations of individual samples within MGBs.
+Finally, inspired by fusion paradiams \cite{huang2025hybrid, wu2023twc}, a fusion strategy is designed to jointly integrate the global GB-level anomaly information provided by GRFE and the local sample-level anomaly information characterized by GBLOF, thereby producing the final anomaly score for each sample. Fig. \ref{Framework} depicts the overall framework of the proposed method.}
+
+\begin{figure*}
+\centering
+\includegraphics[width=1\textwidth]{framework_of_GBFES.pdf}
+\caption{The framework of GBFES.} 
+\label{Framework}
+\end{figure*}
+
+
+\subsection{Anomaly degree of GBs}
+\begin{definition}
+For any $\mathcal{GB}_i \in \mathcal{GB}s$, let $
+G_{\mathcal{GB}s-\{\mathcal{GB}_i\}}(\mathcal{F}) = 
+\left\{ [\mathcal{GB}_{i_1}]_\mathcal{F}, \, [\mathcal{GB}_{i_2}]_\mathcal{F}, \, \cdots, \right. \\ \left. [\mathcal{GB}_{i_{m-1}}]_\mathcal{F} 
+\right\}$ denote the set of fuzzy information granules of all the GBs in $\mathcal{GB}s-\{ \mathcal{GB}_i\}$ w.r.t. $\widetilde{R}^{gb}_\mathcal{F}$. Then the GB-based relative fuzzy entropy of ${\mathcal{GB}_i}$ on the fuzzy similarity relation $\widetilde{R}^{gb}_\mathcal{F}$ is defined as
+    \begin{equation}
+    GRFE_\mathcal{F}(\mathcal{GB}_i) = 
+    \begin{cases}
+        1 - \frac{GFE_{i}(\mathcal{F})}{GFE(\mathcal{F})}, & \text{if } \frac{GFE_{i}(\mathcal{F})}{GFE(\mathcal{F})}<1; \\
+        0, & \text{otherwise},
+    \end{cases}
+    \end{equation}
+    
+where ${{GFE}_{i}}\left( \mathcal{F} \right)=-\frac{1}{|\mathcal{GB}s-\{\mathcal{GB}_i\}|}\underset{l=1}{\overset{m-1}{\mathop \sum }}\,\log_{2}\frac{|[\mathcal{GB}_{i_l}]_{\mathcal{F}}|}{m-1}, $ denotes the fuzzy entropy under the attribute set $\mathcal{F}$ after removing $\mathcal{GB}_i$ from $\mathcal{GB}s$.
+\end{definition}
+
+In the given definition, the removal of $\mathcal{GB}_i$ provides insight into its contribution to the uncertainty of $\widetilde{R}^{gb}_\mathcal{F}$. Specifically, if the removal of $\mathcal{GB}_i$ results in a significant decrease in the fuzzy entropy $GFE_i(\mathcal{F})$, it indicates that $\mathcal{GB}_i$ plays a substantial role in contributing to the uncertainty of $\widetilde{R}^{gb}_\mathcal{F}$. Conversely, if the fuzzy entropy $GFE_i(\mathcal{F})$ remains stable or increases after the removal of $\mathcal{GB}_i$, it suggests that $\mathcal{GB}_i$ has a minimal impact on the uncertainty of $\widetilde{R}^{gb}_\mathcal{F}$. 
+
+Furthermore, a higher value of $GRFE$ for $\mathcal{GB}_i$ signifies a greater degree of uncertainty associated with $\mathcal{GB}_i$, which increases the likelihood of $\mathcal{GB}_i$ being identified as an anomalous GB. Therefore, the use of $GRFE$ as a metric to assess the anomaly degree of $\mathcal{GB}$ is demonstrated to be effective.
+
+
+\subsection{GB-based LOF}
+The preceding subsection has defined the GB-based relative fuzzy entropy, with the objective of depicting the anomaly degree of the GB. This can be analyzed at a coarse-grained level to demonstrate the anomaly degree of the samples it covers on a global scale. However, this may prove inadequate if the anomaly degree of the GB is directly assigned to the final anomaly scores of the samples it covers. It is worth noting that the samples within the same GB are not identical, and their degree of abnormality should rightly be different. Therefore, further exploration is required to determine how to mine the information of local difference between samples within a GB to more accurately portray the anomaly degree of the samples.
+
+It is evident that the sizes of GBs vary. Thus, it may not be ideal to explore the difference between samples in each GB separately. The approach will be taken to merge GBs that are close together or where overlap occurs to an MGB, with the implementation of the algorithm LOF for each resulting MGB. This allows the local anomaly degree of the samples to be mined.
+
+The rule of GB merging is \cite{xie2024mgnr}: When the distance between the two GBs is less than the threshold value $\tau$, the merging is performed. The threshold value $\tau$ is defined as follows.
+\begin{eqnarray}\label{tau}
+\tau = \frac{\min{(r_i,r_j)}}{\min{(t_i,t_j)}+1},
+\end{eqnarray}
+where $t_i$ is the number of overlaps between $\mathcal{GB}_i$ and its neighbouring GBs, i.e., $t_i = \sum^{m}_{k \neq i} \boldsymbol{1}_{\{ ||\boldsymbol{c}_i - \boldsymbol{c}_k|| < r_i + r_k \}}$. And $t_j$ is defined in the same way as $t_i$.
+
+The similar GBs are merged to obtain the final set of MGBs $\left. \mathcal{MGB}s=\{\mathcal{MGB}_1, \cdots, \right. \\ \left. \mathcal{MGB}_q\right\}$.
+
+\begin{definition}
+    For any $\boldsymbol{x}_i \in \mathcal{MGB}_j$, find its $k$-distance neighbourhood $N_k(\boldsymbol{x}_i)$ in $\mathcal{MGB}_j$. The novel GBLOF of $\boldsymbol{x}_i$ is defined as
+    \begin{equation}\label{GBLOF}
+        GBLOF_k(\boldsymbol{x}_i) = \frac{\sum_{\boldsymbol{x}_s \in N_{k}(\boldsymbol{x}_i)}\frac{lrd_{k}({\boldsymbol{x}_s})}{{lrd}_{k}(\boldsymbol{x}_i)}}{\left|N_{k}(\boldsymbol{x}_i)\right|},N_{k}(\boldsymbol{x}_s) \subseteq \mathcal{MGB}_j.
+    \end{equation}
+\end{definition}
+
+In our process of generating GBs using the method introduced in Section \ref{GBC}, the implementation of GB splitting through the employment of the 2-Means algorithm entails a considerable time expense. We pre-determine whether the number of samples contained in a GB is less than a predefined parameter $L$ (8 in our experiments) before using the 2-Means algorithm. If it is greater than $L$, the GB is allowed to continue splitting, while GBs with fewer samples than $L$ are considered to have reached the minimum GB criterion and 2-Means is no longer performed.
+
+In order to rationalize the choice of parameter $k$ in Eq. (\ref{GBLOF}), we set the value of $k$ used in each MGB to $L$. If the number of samples covered in $\mathcal{MGB}$ is less than $L$, it means that $\mathcal{MGB}$ is sufficiently small, and the value of $k$ is reset to be the number of samples contained in that $\mathcal{MGB}$. That is, the $k$ of the $j$-th $\mathcal{MGB}$ is set to $\min\{L,|\mathcal{MGB}_j|\}$.
+
+\subsection{Multi-Granularity Fusion Strategy}
+
+In order to accurately assess the anomaly degree for each sample, a fusion anomaly score is introduced which incorporates two key factors: the relative fuzzy entropy of the GBs and the LOF of samples in the MGBs.
+
+\begin{definition}
+For any $\boldsymbol{x}_i \in \mathcal{GB}_j$, $\boldsymbol{x}_i \in \mathcal{MGB}_r$, the final anomaly score of $\boldsymbol{x}_i$ is defined as
+\begin{equation} \label{AS}
+    AS(\boldsymbol{x}_i) =  GRFE(\mathcal{GB}_j) \times \alpha + GBLOF_k(\boldsymbol{x}_i) \times (1-\alpha),
+\end{equation}
+where $\alpha \in (0, 1)$ is a constant factor to control the trade-off of $GRFE(\mathcal{GB}_j)$ to $GBLOF(\boldsymbol{x}_i)$.
+\end{definition}
+
+\textcolor{blue}{In addition, since $GRFE(\mathcal{GB}_j)$ and $GBLOF_k(\boldsymbol{x}_i) $ are not naturally defined on the same numerical scale, $GRFE(\mathcal{GB}_j)$ and $GBLOF_k(\boldsymbol{x}_i)$ are normalized into $[0,1]$ before fusion to ensure comparability between the two components.}
+
+% In order to distinguish between normal and abnormal samples, a threshold value denoted by the symbol $\mathcal{E}$, is typically introduced. If the anomaly score $AS(\boldsymbol{x}_i)$ exceeds the threshold, then the sample $\boldsymbol{x}_i$ is classified as an anomaly. 
+
+The fused score incorporates both the global anomaly degree of the GB to which the sample belongs and the local anomaly information of the sample.  The anomaly degree of $\mathcal{GB}_j$ can represent the anomaly information of $\boldsymbol{x}_i$ at a certain coarse-grained level, while the local anomaly information of $\boldsymbol{x}_i$ in $\mathcal{MGB}_r$ effectively distinguishes samples belonging to the same GB at a fine-grained level. This fusion has been demonstrated to enhance the precision of anomaly detection and to improve the discernibility of anomaly scores between disparate samples.
+\textcolor{blue}{In practical applications, a threshold value $\varepsilon$ can be introduced to distinguish anomalous samples from normal ones based on the anomaly score $AS(\boldsymbol{x}_i)$. In this work, the proposed method is primarily evaluated from the perspective of anomaly ranking using threshold-independent metrics such as ROC-AUC.}
+\begin{algorithm}[!ht]
+\caption{Algorithm GBFES} \label{GBFES}
+  \small
+	\LinesNumbered
+	\KwIn{ $\boldsymbol{X}, L,k,\sigma, \alpha.$}
+	\KwOut{Anomaly Scores ($AS$).}
+    $\mathcal{GB}s \leftarrow \boldsymbol{X};$\\
+	\Repeat{The number of GB in $\mathcal{GB}s$ remains the same.}{ 
+		\For {each $\mathcal{GB}_j\in \mathcal{GB}s$}{
+            \If{$|\mathcal{GB}_j| \ge L$}{
+			Calculate $DM_j$, $DM_j^{\rm{weight}}$\;
+			\If{$DM_j \ge DM^\mathrm{weight}_j$}{
+				{Split $\mathcal{GB}_j$ into $\mathcal{GB}_{j_1}, \mathcal{GB}_{j_2}$\;
+				Add $\mathcal{GB}_{j_1}, \mathcal{GB}_{j_2}$ to $\mathcal{GB}s$, and remove $\mathcal{GB}_j$ from $\mathcal{GB}s$;}}} }}
+  {Obtain the final set of GBs ($\mathcal{GB}s = \{\mathcal{GB}_1,\cdots, \mathcal{GB}_m\}$);\\}
+  Compute the GB-based fuzzy similarity relation matrix ${\mathbf{{R}}}^{gb}_{\mathcal{F}}$\;
+  Compute the GB-based fuzzy information entropy $GFE(\mathcal{F})$\;
+  \For {$\mathcal{GB}_j \in \mathcal{GB}s$}{
+    Compute the relative fuzzy entropy $GRFE(\mathcal{GB}_j)$\;} 
+  $\mathcal{MGB}s \leftarrow \mathcal{GB}s$ \;          
+    \Repeat{The number of $\mathcal{MGB}$ in $\mathcal{MGB}s$ remains the same.}{
+    \For {each $\mathcal{GB}_i$ and $\mathcal{GB}_j$ ($i \neq j$) $\in \mathcal{MGB}$s}{
+           \If{$\mathcal{GB}_i$ and $\mathcal{GB}_j$ overlaps according to Eq. (\ref{tau})}{
+			Merge $\mathcal{GB}_i$ and $\mathcal{GB}_j$ into $\mathcal{MGB}_r$\;
+           Add $\mathcal{MGB}_r$ to, remove $\mathcal{GB}_i, \mathcal{GB}_j$ from $\mathcal{MGB}s$;}}
+        }
+        \For{each $\boldsymbol{x}_i \in \boldsymbol{X}$}{
+            Calculate $GBLOF_k(\boldsymbol{x}_i)$ by Eq. (\ref{GBLOF});
+        }
+	\For{each $\boldsymbol{x}_i \in \boldsymbol{X}$}{
+		Calculate $AS(\boldsymbol{x}_i)$ by Eq. (\ref{AS});}
+	return $AS$.
+\end{algorithm}
+
+\subsection{Analysis of Time Complexity}
+The pseudo-code of the algorithm GBFES is presented in this subsection, and the time complexity is analyzed.
+The time complexity of the proposed GBFES mainly consists of four parts.
+First, the generation of GBs is accomplished through iterative 2-means clustering. Since each clustering operation is performed on a subset of samples, and the number of GBs is much smaller than the number of samples, the time complexity of this stage is $O(dn)$, where $d$ is the dimension of the data.
+Second, the calculation of the fuzzy similarity matrix based on GBs and the corresponding fuzzy entropy involves pairwise operations between GBs, resulting in a complexity of $O(m^2)$, where $m$ represents the number of GBs, and $m$ is usually much smaller than $n$.
+Third,  the GBLOF for each sample is computed. Although the neighborhood structure is guided by the merged GBs and the effective neighborhood size is significantly reduced, the calculation of GBLOF is still performed at the sample level. Therefore, the worst-case time complexity of this stage remains $O(n^2)$.
+Finally, the fusion of anomaly scores is a linear operation with a time complexity of $n$.
+
+Overall, the worst-case time complexity of GBFES is $O(n^2)$.
+% However, by utilizing the GB-based structure, the effective neighborhood size in local density estimation is significantly reduced, which improves the actual efficiency compared to applying LOF directly on the original data.
+
+\section{Experiments}\label{section6}
+In this section, the performance of GBFES is evaluated and compared with the performance of 11 state-of-the-art outlier detection methods.
+\subsection{Experimental details}
+\textcolor{blue}{In this section, a series of comprehensive experiments are conducted to evaluate the performance of GBFES. We compare our method against several state-of-the-art anomaly detection baselines across various datasets. The following subsections elaborate on the data characteristics, and experimental analysis in detail.}
+\subsubsection{Description of datasets}
+\begin{table}[!ht]
+	\centering
+    \small
+    \renewcommand{\arraystretch}{0.9} % 增加行间距，解决间距太窄的问题
+	\caption{The specific information of datasets}
+	\label{DS}{
+	\resizebox{\textwidth}{!}{\begin{tabular}{llllllll}
+		\toprule ID&Datasets&Abbreviation&\#Attributes&\#Samples&\#Anomalies($\%$)\\
+		\midrule
+    1  &  Bands\_band\_6\_variant1 &  Bands\_6 & 39 & 318 & 6 (1.89)\\
+    2  &  Bands\_band\_16\_variant1 &  Bands\_16 & 39 & 328 & 16 (4.88)\\
+    3  &  Bands\_band\_42\_variant1 &  Bands\_42 & 39 & 354 & 42 (11.86)\\
+    4  &  Breast\_cancer\_variant1 &  Breast & 9 & 286 & 85 (29.72)\\
+    5  &  Cardio &  Cardio & 21 & 1831 & 176 (9.61)\\
+    6  &  Cardiotocography\_2and3\_33\_variant1 &  Cardioto & 21 & 1688 & 33 (1.95)\\
+    7  &  Chess\_nowin\_16\_variant1 &  Chess & 36 & 1685 & 16 (0.95)\\
+    8  &  Ecoli &  Ecoli & 7 & 336 & 9 (2.68 )\\
+    9  &  Glass &  Glass & 9 & 214 & 9 (4.21)\\
+    10  &  Letter &  Letter & 32 & 1600 & 100 (6.25)\\
+    11  &  Mushroom\_p\_85\_variant1 &  Mushroom\_85 & 22 & 4293 & 85 (1.98)\\
+    12  &  Mushroom\_p\_365\_variant1 &  Mushroom\_365 & 22 & 4573 & 365 (7.98)\\
+    13  &  Mushroom\_p\_467\_variant1 &  Mushroom\_467 & 22 & 4675 & 467 (9.99)\\
+    14  &  Mushroom\_p\_573\_variant1 &  Mushroom\_573 & 22 & 4781 & 573 (11.98)\\
+    15  &  Pendigits &  Pendigits & 16 & 6870 & 156 (2.27)\\
+    16  &  Satellite &  Satellite & 36 & 6435 & 2036 (31.64)\\
+    17  &  Satimage2 &  Satimage2 & 36 & 5803 & 71 (1.22)\\
+    18  &  Sick\_sick\_35\_variant1 &  Sick\_35 & 29 & 3576 & 35 (0.98)\\
+    19  &  Tic\_tac\_toe\_negative\_12\_variant1 &  TicTac\_12 & 9 & 638 & 12 (1.88)\\
+    20  &  Tic\_tac\_toe\_negative\_26\_variant1 &  TicTac\_26 & 9 & 652 & 26 (3.99)\\
+    21  &  Tic\_tac\_toe\_negative\_32\_variant1 &  TicTac\_32 & 9 & 658 & 32 (4.86)\\
+    22  &  Tic\_tac\_toe\_negative\_54\_variant1 &  TicTac\_54 & 9 & 680 & 54 (7.94)\\
+    23  &  Tic\_tac\_toe\_negative\_69\_variant1 &  TicTac\_69 & 9 & 695 & 69 (9.93)\\
+    24  &  Vowels &  Vowels & 12 & 1456 & 50 (3.43)\\
+    25  &  Waveform\_0\_100\_variant1 &  Waveform & 21 & 3443 & 100 (2.90)\\
+    26  &  Wine &  Wine & 13 & 129 & 10 (7.75)\\
+    27  &  Wpbc\_variant1 &  Wpbc & 33 & 198 & 47 (23.74)\\
+    28  &  Zoo\_variant1 &  Zoo & 16 & 101 & 17 (16.83)\\
+\bottomrule
+	\end{tabular}}}
+\end{table}
+
+Similar to other prevalent anomaly detection methods, our experiments primarily utilize 28 datasets of different sizes for our comparison experiments. These datasets are detailed in Table \ref{DS}, which are selected from the web \footnote{\url{https://github.com/BELLoney/Outlier-detection}}. The last column in Table \ref{DS} refers to the number of anomalies, with parentheses indicating the number of outliers as a percentage of the total number of samples.
+
+\subsubsection{Comparative algorithms}
+A total of 11 more recent comparative evaluation methods are gathered to ascertain the efficacy of our proposed methodology. These methods comprise:
+\begin{itemize}
+    \item \textbf{Density-based methods}:  Local Outlier Factor (LOF);
+    \item \textbf{DL-based Methods}:  Masked Cell Modeling (MCM) \cite{yin2024mcm}, Neural Transformations based Anomaly Detection (NeuTraL) \cite{qiu2024self}, {Disentangling Tabular Data Towards Better One-Class Anomaly Detection (Disent) \cite{ye2025disentangling}, Decomposed Representation Learning-based method (DRL) \cite{ye2025drl}};
+    \item \textbf{Fuzzy set-based methods}: Fuzzy Granular Anomaly Score (FGAS) \cite{liu2023fuzzy}, Multi-Fuzzy Granules Anomaly Detection (MFGAD) \cite{yuan2023mfgad}, Weighted Fuzzy-Rough Density-based Anomaly Detection (WFRDA) \cite{yuan2023anomaly};
+    \item  \textbf{GBC-based methods}: GB Mean-shift based Outlier Detection (GBMOD) \cite{cheng2024gb}, GB Density-based Outlier (GBDO) \cite{su2025identifying},  Multi-GB fuzzy information granules-based unsupervised Outlier Detection (MGBOD) \cite{su2025granular}.
+\end{itemize}
+
+\subsubsection{Implementation details}
+Details of the parameter settings for all comparison algorithms are listed in Table \ref{Comparemethod}. \textcolor{blue}{We configured the hyperparameters of all DL models in accordance with the settings recommended in the original papers of each DL model.} This parameter configuration aims to optimize the performance demonstration of each method and ensure that the experiments are as fair as possible.
+
+To ensure the fairness of the experiment, for all methods that need to divide the dataset into training set and test set, all samples of the dataset are used as both the training set and the test set, so as to realize truly unsupervised anomaly detection without label guidance.
+
+\begin{table*}[!htbp]
+	\centering
+	\caption{Comparison methods and their parameter setting}
+	\label{Comparemethod}
+    \small{
+	\resizebox{\textwidth}{!}{\begin{tabular}{llll}
+		\toprule 
+Method & Year, Journal    & Basis       & Parameter Setting \\\midrule
+LOF \cite{breunig2000LOF}& 2006, SIGMOD REC & Density     & $k\in [2,60]$, step=1    \\
+FGAS \cite{liu2023fuzzy}&  2023, Ins & Fuzzy set      &  $\sigma \in [0,100]$, step=5 \\
+WFRDA \cite{yuan2023anomaly}&  2023, ASOC & Fuzzy rough set &   $\sigma \in [0.1,2]$, step=0.1\\
+MFGAD \cite{yuan2023mfgad}&  2023, INFFUS & Fuzzy set      &  $\lambda \in [1,20]$, step=1 \\
+{MCM \cite{yin2024mcm} }&  2024, ICLR & {DL} &
+- \\
+ {NeuTraL \cite{qiu2024self}}&  2024, TPAMI & {DL} &-
+\\
+{GBMOD \cite{cheng2025gbmod}} & 2025, PR & GBC &  $k \in [2,60]$, step=1, $l=3$ \\
+ {Disent\cite{ye2025disentangling}}&  2025, AAAI & {DL}&-
+\\
+ {DRL \cite{ye2025drl}} & 2025, ICLR & {DL} &  -  \\
+ {GBDO \cite{su2025identifying}}&  2025, TNNLS & GBC & $k\in[1,30]$, step=1  \\
+
+{MGBOD \cite{su2025fusing}} & 2025, ASOC & GBC, Fuzzy set  &  $\sigma \in [0,1]$, step = 0.05 \\
+GBFES  &Ours & GBC, Fuzzy set & $\alpha \in [0.1,0.9]$, step = 0.1, $\sigma \in [0.05,1]$, step = 0.05\\
+\bottomrule
+	\end{tabular}}}
+\end{table*}
+
+\begin{figure*}[!ht]
+	\centering
+	 \hspace{-0.1in}
+	\subfigure[Bands\_6]{
+		\label{Bands6}
+		\includegraphics[width=0.24\textwidth]{bands_band_6_variant1.eps}}
+	 \hspace{-0.1in}
+	\subfigure[Bands\_16]{
+		\label{Bands16}
+		\includegraphics[width=0.24\textwidth]{bands_band_16_variant1.eps}}
+        	 \hspace{-0.1in}
+	\subfigure[Bands\_42]{
+		\label{Bands42}
+		\includegraphics[width=0.24\textwidth]{bands_band_42_variant1.eps}}
+	 \hspace{-0.1in}
+	\subfigure[Breast]{
+		\label{Breast}
+		\includegraphics[width=0.24\textwidth]{breast_cancer_variant1.eps}}
+            % \hspace{-0.1in}  
+	\subfigure[Cardio]{
+	\label{Cardio}
+       \includegraphics[width=0.24\textwidth]{cardio.eps}} 
+      \hspace{-0.1in}  
+	\subfigure[Cardioto]{
+		\label{Cardioto}
+        \includegraphics[width=0.24\textwidth]{cardiotocography_2and3_33_variant1.eps}}
+            \hspace{-0.1in}  
+            	\subfigure[Chess]{
+		\label{Chess}
+        \includegraphics[width=0.24\textwidth]{chess_nowin_16_variant1.eps}}
+            \hspace{-0.1in} 
+	\subfigure[Ecoli]{
+		\label{Ecoli}
+        \includegraphics[width=0.24\textwidth]{ecoli.eps}}
+	  \hspace{-0.1in}
+	\subfigure[Glass]{
+		\label{Glass}
+  \includegraphics[width=0.24\textwidth]{glass.eps}}
+  	\hspace{-0.1in}
+    	\subfigure[Letter]{
+		\label{Letter}
+  \includegraphics[width=0.24\textwidth]{letter.eps}}
+  	\hspace{-0.1in}
+        \subfigure[Mushroom\_85]{
+		\label{Mushroom_85}
+	\includegraphics[width=0.24\textwidth]{mushroom_p_85_variant1.eps}}
+	\hspace{-0.1in}
+            \subfigure[Mushroom\_365]{
+		\label{Mushroom_365}
+	\includegraphics[width=0.24\textwidth]{mushroom_p_365_variant1.eps}}
+    	\hspace{-0.1in}
+	\subfigure[Mushroom\_467]{
+		\label{Mushroom_467}
+	\includegraphics[width=0.24\textwidth]{mushroom_p_467_variant1.eps}}
+  \hspace{-0.1in}
+  	\subfigure[Mushroom\_573]{
+		\label{Mushroom_573}
+	\includegraphics[width=0.24\textwidth]{mushroom_p_573_variant1.eps}}
+    \hspace{-0.1in}
+        \subfigure[Pendigits]{
+		\label{Pendigits}
+	\includegraphics[width=0.24\textwidth]{pendigits.eps}}
+	\hspace{-0.1in}
+     \subfigure[Satellite]{
+		\label{Satellite}
+	\includegraphics[width=0.24\textwidth]{satellite.eps}}
+	\caption{Experimental comparison results on ROC for datasets 1-16}
+	\label{ROC1} %% label for eTIRODe figure
+\end{figure*}
+
+
+\begin{figure*}[!ht]
+	\centering
+	\hspace{-0.1in}
+         \subfigure[Satimage2]{
+		\label{Satimage2}
+	\includegraphics[width=0.24\textwidth]{satimage2.eps}}
+	\hspace{-0.1in}
+	\subfigure[Sick]{
+		\label{Sick}
+	\includegraphics[width=0.24\textwidth]{sick_sick_35_variant1.eps}}
+  \hspace{-0.1in}
+  	\subfigure[TicTac\_12]{
+		\label{TicTac_12}
+	\includegraphics[width=0.24\textwidth]{tic_tac_toe_negative_12_variant1.eps}}
+  \hspace{-0.1in}
+    	\subfigure[TicTac\_26]{
+		\label{TicTac_26}
+	\includegraphics[width=0.24\textwidth]{tic_tac_toe_negative_26_variant1.eps}}
+      \hspace{-0.1in}
+    	\subfigure[TicTac\_32]{
+		\label{TicTac_32}
+	\includegraphics[width=0.24\textwidth]{tic_tac_toe_negative_32_variant1.eps}}
+  \hspace{-0.1in}
+      	\subfigure[TicTac\_54]{
+		\label{TicTac_54}
+	\includegraphics[width=0.24\textwidth]{tic_tac_toe_negative_54_variant1.eps}}
+      \hspace{-0.1in}
+      	\subfigure[TicTac\_69]{
+		\label{TicTac_69}
+	\includegraphics[width=0.24\textwidth]{tic_tac_toe_negative_69_variant1.eps}}
+  \hspace{-0.1in}
+	\subfigure[Vowels]{
+		\label{Vowels}
+	\includegraphics[width=0.24\textwidth]{vowels.eps}}
+    	\hspace{-0.1in}
+        \subfigure[Waveform]{
+		\label{Waveform}
+	\includegraphics[width=0.24\textwidth]{waveform_0_100_variant1.eps}}
+      	\hspace{-0.1in}
+	\subfigure[Wine]{
+		\label{Wine}
+	\includegraphics[width=0.24\textwidth]{wine.eps}}
+  \hspace{-0.1in}
+	\subfigure[Wpbc]{
+		\label{Wpbc}
+	\includegraphics[width=0.24\textwidth]{wpbc_variant1.eps}}
+    \hspace{-0.1in}
+	\subfigure[Zoo]{
+		\label{Zoo}
+	\includegraphics[width=0.24\textwidth]{zoo_variant1.eps}}
+	\caption{Experimental comparison results on ROC for datasets 17-28}
+	\label{ROC2}
+\end{figure*}
+    
+
+\subsection{Comparative evaluation}
+In evaluating the experimental results, we use the two most common metrics, the Receiver Operating Characteristic (ROC) curve and the Area Under Curve (AUC). The ROC curve is a graphical tool that demonstrates the performance of an anomaly detection model in distinguishing between normal and anomalies at different thresholds. It evaluates the performance of the model by plotting the relationship between True Positive Rate (TPR) and False Positive Rate (FPR). It is evident that the closer the ROC curve is to the upper left corner, the superior the detection performance of the model. AUC is the area under the ROC curve and takes values between $[0,1]$. The higher the AUC, the better the model performance.
+
+The results of the ROC curve experiments for the 28 datasets are shown in Figs. \ref{ROC1}-\ref{ROC2}. In each dataset, the ROC curves for the 12 algorithms are drawn using different colors and symbols, where the curve marked by the solid square is the ROC curve of our algorithm GBFES.
+It is evident that the ROC curve of the GBFES algorithm is more proximate to the upper left corner of the first quadrant than the other 11 compared algorithms. For the majority of the datasets, the area under the ROC curve is the largest, and the ROC curve is more closely aligned with the upper left corner of the first quadrant. This is particularly evident in the following datasets: Bands\_6, Cardio, Glass, Mushroom\_85, Mushroom\_365, Mushroom\_467, {Pendigits}, Satimage2, TicTac\_12, Wine, and Zoo. \textcolor{blue}{Although our method is slightly inferior to the algorithms GBMOD, MGBOD, or FGAS in the upper-left region of the Bands\_16, Cardioto, and Sick datasets, it still has some advantages over the other 8 algorithms.} 
+
+For a clearer comparison of performance difference between algorithms, the use of AUC is a better choice. The AUC results are shown in Table \ref{AUC}. The bold numbers indicate the best-performing algorithm for each dataset, and values in parentheses denote the AUC rank of the algorithm. The average AUC values for these 12 algorithms LOF, FGAS, WFRDA, MFGAD, MCM, GBMOD, NeuTraL, Disent, DRL, GBDO, MGBOD, and GBFES, are 0.8059, 0.7990,	0.7896, 0.8114, 0.7349, 0.7813,	0.8625,	0.8304,	0.7981, 0.8638,	0.8621, and 0.9024, respectively. {Whereas the algorithm GBFES occupies 10 best AUCs as well as 9 second-highest AUCs in 28 datasets.} \textcolor{blue}{This method achieves better overall performance than most comparison algorithms.} Overall, in terms of ROC curve and AUC evaluation, GBFES outperforms other existing anomaly detection algorithms, demonstrating superior comprehensive performance.
+
+\begin{table*}[!ht]
+	\centering
+    \footnotesize
+	\caption{Comparative results of AUC experiments}\label{AUC}
+\renewcommand{\arraystretch}{1.2} % 增加行间距，解决间距太窄的问题
+    \resizebox{\textwidth}{!}{
+    \begin{tabular}{lllllllllllll}\toprule
+\textbf{Datasets}   & \textbf{LOF}  & \textbf{FGAS}  & \textbf{WFRDA}  & \textbf{MFGAD}  & \textbf{MCM}  & \textbf{NeuTraL}  & \textbf{GBMOD}  & \textbf{Disent}  & \textbf{DRL}  & \textbf{GBDO}  & \textbf{MGBOD}  & \textbf{GBFES}  \\\midrule
+Bands\_6 & 0.9455(4) & 0.9220(6) & 0.8232(8) & 0.9274(5) & 0.7057(11) & 0.6848(12) & 0.9476(3) & 0.8013(9) & 0.7954(10) & \underline{0.9618}(2) & 0.8328(7) & \textbf{0.9754}(1) \\
+Bands\_16 & 0.7888(6) & \textbf{0.8710}(1) & 0.7794(8) & 0.8159(5) & 0.7632(9) & 0.4888(12) & \underline{0.8568}(2) & 0.7065(11) & 0.7302(10) & 0.7845(7) & 0.8191(4) & 0.8341(3) \\
+Bands\_42 & 0.7155(8) & 0.7714(3) & 0.7213(7) & 0.7485(6) & 0.5965(11) & 0.5587(12) & \textbf{0.7909}(1) & 0.6500(9) & 0.6033(10) & 0.7597(4) & 0.7533(5) & \underline{0.7805}(2) \\
+Breast & 0.6541(8) & 0.6806(5) & 0.6536(9) & 0.6847(4) & 0.5277(12) & 0.6491(10) & 0.6766(6) & 0.6391(11) & 0.6720(7) & \underline{0.7011}(2) & 0.6955(3) & \textbf{0.7101}(1) \\
+Cardio & 0.7728(12) & \textbf{0.9527}(1) & 0.9220(7) & 0.8967(9) & 0.8562(11) & 0.8829(10) & 0.9248(6) & 0.9447(3) & 0.9175(8) & \underline{0.9506}(2) & 0.9293(5) & 0.9446(4) \\
+Cardioto & 0.8399(9) & 0.8505(8) & 0.8649(6) & 0.7840(12) & 0.8759(5) & 0.7999(11) & 0.8637(7) & 0.8890(3) & \underline{0.9039}(2) & 0.8217(10) & \textbf{0.9433}(1) & 0.8761(4) \\
+Chess & \textbf{0.9958}(1) & 0.9722(6) & 0.9424(10) & 0.9592(8) & 0.9488(9) & 0.9680(7) & 0.9733(5) & 0.9212(12) & 0.9290(11) & 0.9815(4) & 0.9861(3) & \underline{0.9867}(2) \\
+Ecoli & 0.8804(8) & \textbf{0.9555}(1) & 0.8746(9) & 0.8488(10) & 0.9433(3) & 0.8355(11) & 0.9178(5) & 0.9399(4) & 0.7424(12) & 0.9047(6) & 0.8940(7) & \underline{0.9534}(2) \\
+Glass & 0.8320(5) & 0.7035(12) & 0.7458(11) & 0.7463(10) & 0.7680(9) & 0.8602(3) & 0.8585(4) & 0.8298(6) & 0.7767(8) & \underline{0.8729}(2) & 0.7897(7) & \textbf{0.9450}(1) \\
+Letter & \textbf{0.9062}(1) & 0.5925(9) & 0.5844(10) & 0.7106(6) & 0.5485(11) & 0.7782(4) & 0.8161(3) & 0.5034(12) & 0.6523(8) & \underline{0.8412}(2) & 0.6872(7) & 0.7612(5) \\
+Mushroom\_85 & 0.9778(3) & 0.9265(9) & 0.8734(12) & 0.9749(4) & 0.8966(11) & 0.9659(5) & 0.9017(10) & \textbf{0.9986}(1) & 0.9491(7) & 0.9369(8) & 0.9538(6) & \underline{0.9920}(2) \\
+Mushroom\_365 & 0.6818(12) & 0.9038(6) & 0.8862(7) & 0.9418(4) & 0.8375(10) & 0.8515(9) & 0.8808(8) & \textbf{0.9602}(1) & 0.9040(5) & 0.9432(3) & 0.8185(11) & \underline{0.9567}(2) \\
+Mushroom\_467 & 0.6717(12) & 0.9059(5) & 0.8849(7) & 0.9302(3) & 0.8597(10) & 0.7928(11) & 0.8815(8) & \underline{0.9460}(2) & 0.8597(9) & 0.8852(6) & 0.9256(4) & \textbf{0.9563}(1) \\
+Mushroom\_573 & 0.6575(12) & 0.8906(6) & 0.8819(8) & 0.9152(5) & 0.8700(9) & 0.7403(11) & 0.9187(4) & 0.9429(3) & 0.8443(10) & \underline{0.9529}(2) & 0.8825(7) & \textbf{0.9585}(1) \\
+Pendigits & 0.5506(12) & 0.9458(6) & 0.9423(7) & 0.9414(8) & 0.9470(5) & 0.7569(11) & 0.9682(3) & 0.8440(10) & \textbf{0.9732}(1) & 0.9350(9) & \underline{0.9697}(2) & 0.9671(4) \\
+SSatellite & 0.5679(10) & 0.7339(7) & \underline{0.7852}(2) & 0.7637(6) & 0.3527(12) & 0.7004(8) & 0.7812(3) & 0.5456(11) & 0.7799(4) & 0.7677(5) & 0.6963(9) & \textbf{0.7882}(1) \\
+Satimage2 & 0.6365(12) & 0.9867(8) & 0.9717(9) & 0.9886(6) & 0.9986(3) & 0.9605(11) & 0.9982(4) & 0.9876(7) & 0.9668(10) & \textbf{0.9994}(1) & 0.9956(5) & \underline{0.9991}(2) \\
+Sick\_35 & 0.7667(12) & 0.8687(6) & 0.8679(7) & 0.8604(9) & \textbf{0.9019}(1) & 0.8846(4) & \underline{0.8969}(2) & 0.8570(10) & 0.8733(5) & 0.8605(8) & 0.8389(11) & 0.8895(3) \\
+TicTac\_12 & \textbf{0.9939}(1) & 0.8557(11) & 0.9135(10) & 0.9201(8) & 0.6695(12) & 0.9232(7) & 0.9886(3) & 0.9795(4) & 0.9523(6) & 0.9135(9) & 0.9539(5) & \underline{0.9911}(2) \\
+TicTac\_32 & \underline{0.9673}(2) & 0.7596(11) & 0.7639(10) & 0.7842(9) & 0.6332(12) & 0.8776(6) & 0.9050(5) & 0.9461(4) & 0.8392(7) & 0.8206(8) & \textbf{0.9783}(1) & 0.9470(3) \\
+TicTac\_26 & \textbf{0.9638}(1) & 0.7005(11) & 0.7576(8) & 0.7367(9) & 0.5260(12) & 0.8760(6) & 0.9174(4) & 0.8838(5) & 0.7215(10) & 0.8378(7) & \underline{0.9606}(2) & 0.9544(3) \\
+TicTac\_54 & \textbf{0.9428}(1) & 0.5889(11) & 0.6493(9) & 0.6697(8) & 0.4676(12) & 0.8720(4) & 0.8469(5) & 0.7918(7) & 0.6285(10) & 0.7998(6) & 0.8844(3) & \underline{0.9268}(2) \\
+TicTac\_69 & \textbf{0.9353}(1) & 0.5745(11) & 0.6599(10) & 0.6904(8) & 0.5324(12) & 0.8224(4) & 0.7937(6) & 0.7703(7) & 0.6718(9) & 0.8182(5) & 0.8840(3) & \underline{0.9091}(2) \\
+Vowels & \underline{0.9510}(2) & 0.7087(11) & 0.6862(12) & 0.7670(10) & 0.8700(9) & 0.9451(3) & 0.9390(4) & 0.8966(6) & 0.8882(7) & \textbf{0.9634}(1) & 0.8869(8) & 0.9101(5) \\
+Waveform & 0.7412(5) & 0.6987(10) & 0.7043(9) & 0.7364(6) & 0.4858(12) & 0.6525(11) & 0.7270(7) & 0.7950(3) & 0.7480(4) & 0.7194(8) & \underline{0.8169}(2) & \textbf{0.8170}(1) \\
+Wine & 0.9328(6) & 0.8849(10) & 0.9151(8) & 0.9454(4) & 0.9412(5) & 0.4739(12) & 0.8966(9) & 0.9210(7) & 0.6723(11) & \textbf{0.9832}(1) & 0.9664(3) & \underline{0.9832}(2) \\
+Wpbc & 0.5257(9) & \underline{0.5941}(2) & 0.5277(8) & 0.5642(5) & 0.5563(6) & 0.4672(12) & 0.5383(7) & 0.5181(10) & 0.4949(11) & 0.5891(3) & 0.5686(4) & \textbf{0.6246}(1) \\
+Zoo & 0.7689(7) & 0.5735(10) & 0.5259(11) & 0.4664(12) & 0.6975(9) & 0.8067(6) & 0.7444(8) & 0.8431(4) & 0.8564(3) & \underline{0.8803}(2) & 0.8270(5) & \textbf{0.9307}(1) \\
+\midrule
+Average & 0.8059 & 0.7990 & 0.7896 & 0.8114 & 0.7349 & 0.7813 & 0.8625 & 0.8304 & 0.7981 & 0.8638 & 0.8621 & 0.9024 \\
+1-st & 6 & 3 & 0 & 0 & 1 & 0 & 1 & 2 & 1 & 3 & 2 & 10 \\
+2-nd & 2 & 1 & 1 & 0 & 0 & 0 & 2 & 1 & 1 & 7 & 4 & 9 \\
+    \bottomrule
+\end{tabular}}
+\end{table*}
+
+
+\subsection{Ablation study}\label{ablation}
+\begin{table*}[!ht]
+\centering
+\caption{Ablation results regarding the score fusion mechanism ($\sigma=0.4$).}
+\label{ablation1}
+\renewcommand{\arraystretch}{1}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccc|lcccc}
+\toprule
+\textbf{Dataset} & \textbf{GRFE} & \textbf{GBLOF} & \textbf{GBFES} & \boldmath$\alpha$ & \textbf{Dataset} & \textbf{GRFE} & \textbf{GBLOF} & \textbf{GBFES} & \boldmath$\alpha$ \\ \midrule
+Bands\_6 & 0.6651 & 0.7826 & \textbf{0.9402} & 0.6 & Pendigits & 0.8408 & 0.5535 & \textbf{0.9138} & 0.9 \\
+Bands\_16 & 0.5435 & 0.6498 & \textbf{0.7175} & 0.4 & Satellite & 0.7521 & 0.5384 & \textbf{0.7806} & 0.7 \\
+Bands\_42 & 0.6564 & 0.6635 & \textbf{0.7033} & 0.9 & Satimage2 & 0.9895 & 0.6529 & \textbf{0.9938} & 0.8 \\
+Breast & 0.6838 & 0.6189 & \textbf{0.6853} & 0.6 & Sick\_35 & 0.8689 & 0.6398 & \textbf{0.8820} & 0.9 \\
+Cardio & \textbf{0.8955} & 0.7315 & 0.8823 & 0.5 & TicTac\_12 & 0.6693 & 0.8294 & \textbf{0.9891} & 0.3 \\
+Cardioto & 0.7819 & 0.6820 & \textbf{0.8035} & 0.6 & TicTac\_32 & 0.7365 & 0.9275 & \textbf{0.9435} & 0.2 \\
+Chess & 0.7576 & 0.8870 & \textbf{0.9742} & 0.4 & TicTac\_26 & 0.7194 & 0.7388 & \textbf{0.9256} & 0.6 \\
+Ecoli & 0.8716 & 0.7270 & \textbf{0.9337} & 0.3 & TicTac\_54 & 0.7749 & \textbf{0.8812} & 0.8387 & 0.1 \\
+Glass & 0.5970 & 0.4209 & \textbf{0.8304} & 0.1 & TicTac\_69 & 0.5673 & 0.7805 & \textbf{0.8594} & 0.3 \\
+Letter & 0.6418 & 0.5470 & \textbf{0.6966} & 0.3 & Vowels & 0.8117 & 0.7453 & \textbf{0.8842} & 0.4 \\
+Mushroom\_85 & 0.9831 & 0.3107 & \textbf{0.9840} & 0.8 & Waveform & 0.7256 & 0.6492 & \textbf{0.8018} & 0.3 \\
+Mushroom\_365 & \textbf{0.9532} & 0.3822 & 0.9489 & 0.9 & Wine & 0.7370 & 0.1685 & \textbf{0.9731} & 0.4 \\
+Mushroom\_467 & \textbf{0.9381} & 0.3830 & 0.9374 & 0.9 & Wpbc & \textbf{0.5960} & 0.5025 & 0.5732 & 0.7 \\
+Mushroom\_573 & \textbf{0.9301} & 0.3819 & 0.9260 & 0.8 & Zoo & \textbf{0.8978} & 0.4209 & 0.7493 & 0.8 \\\bottomrule
+\end{tabular}%
+}
+\end{table*}
+\textcolor{blue}{To investigate the individual contributions of the core modules and parameters within our proposed framework, we conduct systematic ablation studies. This analysis is structured into two parts. First, we examine the effectiveness of the score fusion mechanism that combines global and local indicators. Second, we evaluate the dependencies of the algorithm by isolating its key algorithmic components.}
+
+\subsubsection{Effectiveness of the Score Fusion Mechanism}
+\textcolor{blue}{To thoroughly investigate the effectiveness of each component within the proposed GBFES framework, we conduct comprehensive ablation studies from two perspectives: the score fusion mechanism and the structural components dependencies.}
+
+As described in Section \ref{section5}, GBFES combines the GB-based Relative Fuzzy Entropy (GRFE) and GBLOF scores through a fusion factor $\alpha$.
+\textcolor{blue}{To eliminate the possibility that the performance improvement stems from hyperparameter tuning rather than the fusion strategy itself, the key parameters are strictly fixed across all datasets, specifically setting the kernel parameter $\sigma = 0.4$, and parameters $L = 8$ and $K = 8$.}
+Three configurations are compared: using only GRFE, using only GBLOF, and the proposed fusion model GBFES.
+Table \ref{ablation1} reports the AUC results of these three configurations. Specifically, the columns \textbf{GRFE}, \textbf{GBLOF}, and \textbf{GBFES} correspond to the detection performance obtained using only GRFE, only GBLOF, and their fusion, respectively. The last column represents the fusion weight at which GBFES achieves the best AUC on each dataset. 
+
+Each individual component also has limitations. GRFE may perform poorly on datasets where local density contrast plays a dominant role, while GBLOF performs poorly on some datasets such as the Mushroom series datasets and Wine. In particular, the datasets Mushroom contain nominal attributes, in which case distance-based density estimation is less informative. The Wine dataset, on the other hand, is relatively small in size, which may reduce the stability of local density estimation. In these cases, relying solely on GBLOF leads to performance degradation.
+
+\textcolor{blue}{Overall, GBFES achieved the highest AUC on 21 out of 28 datasets.} This result indicates that integrating GRFE and GBLOF is empirically beneficial across a wide range of datasets, supporting the effectiveness of the proposed fusion strategy. GRFE focuses on global uncertainty and GB-level distribution characteristics, while GBLOF emphasizes local density contrast within GBs. Therefore, their fusion benefits from both global structural information and local density changes, enabling more reliable detection across different datasets.
+
+\subsubsection{Dependencies on Core Components}
+
+\textcolor{blue}{We supplement extra experiments in Table \ref{ablation_Rank_New} to evaluate the core components within GBFES. The ablation results verify that the MGB module and kernel parameter $\sigma$ are critical to promising performance, as removing either leads to substantial AUC reduction. }
+\begin{table}[h]
+    \centering
+    \footnotesize
+    \small
+	\caption{Ablation study on core components of GBFES.}\label{ablation_Rank_New}
+\begin{tabular}{l|ll}
+\toprule
+\textbf{Algorithm} &\textbf{Avg. AUC}  &  \textbf{Avg. Time(s)}  \\
+\midrule
+GBFES w/o MGB & 0.5259 & 9.734 \\
+GBFES w/o $\sigma$ & 0.8392  & \textbf{8.322}  \\
+\textbf{GBFES (Baseline)} & \textbf{0.9024}  &  9.505 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textcolor{blue}{
+In particular, the configuration "GBFES w/o MGB", which removes the MGB merging process and directly calculates GBLOF on individual GBs causes a sharp and severe drop in AUC, demonstrating that the cross-GB merging strategy is the core guarantee of stable and effective local anomaly modeling. 
+Moreover, in "GBFES w/o $\sigma$", we bypass the Gaussian kernel metric in Eq. (\ref{R}) and instead employ the expression $1 - dist_{\mathcal{B}}(\mathcal{GB}_i,\mathcal{GB}_j)$ to represent the relation. The prominent performance drop from 0.9024 to 0.8392 firmly demonstrates that the scaling and smoothing effects provided by $\sigma$ are crucial for capturing the more precise relative relationships between GBs. 
+}
+
+
+
+\subsection{\textcolor{blue}{Validation of Core Motivations and Mechanism Rationality}}
+\textcolor{blue}{In this section, we design targeted experiments to validate the foundational motivations and the underlying rationality of our proposed mechanism. The validation is conducted from two complementary dimensions: macro-level paradigm comparison and micro-level interpretability analysis.}
+
+\subsubsection{Verification of intra-GB information exploitation}
+
+\textcolor{blue}{Existing GBC-based methods mostly characterize GBs only through geometric features such as center and radius, while ignoring the internal sample distribution and uncertainty information within each GB. To verify this limitation and the effectiveness of our intra-GB information exploitation, we first compare the average AUC over 28 datasets across different modeling paradigms in Table \ref{granularity_comp}.}
+
+\begin{table}[!htbp]
+    \centering
+    \footnotesize
+    \caption{Average AUC by granularity paradigm}
+    \label{granularity_comp}
+    \begin{tabular}{lcc}
+        \toprule
+        Paradigm & Methods & Avg. AUC \\
+        \midrule
+        Single-granularity & LOF, FGAS, WFRDA, MCM, NeuTraL, Disent, DRL & 0.7913 \\
+        Existing multi-granularity & MFGAD, GBMOD, GBDO, MGBOD & 0.8499 \\
+        Proposed & GBFES & \textbf{0.9024} \\
+    \bottomrule
+    \end{tabular}
+\end{table}
+
+\textcolor{blue}{The results shown in Table \ref{granularity_comp} confirm that multi-granularity modeling outperforms single-granularity methods, and the further improvement of GBFES over existing multi-granularity GBC-based methods validates the effectiveness of exploiting intra-GB information. }
+
+\subsubsection{Interpretability Analysis via 2D Case Study}
+\textcolor{blue}{To empirically demonstrate the interpretability of the proposed multi-granularity fusion framework, we construct a controlled 2D synthetic dataset consisting of two distinct clusters: a large, compact normal cluster (low uncertainty, low GRFE) and a small, sparse anomalous cluster (high uncertainty, high GRFE). Two representative samples, $\boldsymbol{x}_1$ and $\boldsymbol{x}_2$, are selected to illustrate the two different anomaly modes captured by our method.}
+
+\begin{figure}[!ht]
+  \centering
+    \includegraphics[width=1.0\textwidth]{interpretability_case_corrected.pdf}
+  \caption{\textcolor{blue}{Interpretability Case Study for GBFES. Left: GB distribution and two key samples, where yellow triangle $\boldsymbol{x}_1$ is an anomaly in the anomalous GB and green star $\boldsymbol{x}_2$ is an outlier in the normal GB. Right: Breakdown of normalized GRFE and GBLOF scores for $\boldsymbol{x}_1$ and $\boldsymbol{x}_2$.}}
+  \label{interpretability_case} 
+\end{figure}
+
+\textcolor{blue}{For the first sample $\boldsymbol{x}_1$, which is located at the center of the sparse anomalous GB (marked by the yellow triangle in Fig.~\ref{interpretability_case}), the proposed method yields a high GRFE score of 1.00 and a low GBLOF score of 0.04. This indicates that the sample is flagged as anomalous primarily due to the high uncertainty of its global GB, even though it is locally dense within its GB. The anomaly is therefore driven by the global granularity component.
+Conversely, for the second sample $\boldsymbol{x}_2$, which is embedded as an outlier within the compact normal GB, the method yields a low GRFE score of 0.00 and a high GBLOF score of 1.00. Here, the sample belongs to a stable and certain GB, but its sparse local neighborhood reveals it as an outlier. The anomaly is therefore driven by the local granularity component.}
+
+\textcolor{blue}{By explicitly tracing the anomaly score to its global GRFE and local GBLOF components, as shown in the bar chart on the right of Fig.~\ref{interpretability_case}, the decision process becomes traceable. This case study verifies that the multi-granularity fusion mechanism not only improves detection performance but also provides clear interpretability  at the sample levels.
+}
+
+
+
+% \begin{table*}[!ht]
+% \centering
+% \caption{AUC results of the ablation study ($\sigma=0.5$)}
+% \label{ablation1}
+% \renewcommand{\arraystretch}{1} % 稍微增加了行高，使双栏排版更有呼吸感
+% \small
+% \resizebox{\textwidth}{!}{%
+% \begin{tabular}{lcccc|lcccc}
+% \toprule
+% \textbf{Dataset} & \textbf{GRFE} & \textbf{GBLOF} & \textbf{GBFES} & \boldmath$\alpha$ & \textbf{Dataset} & \textbf{GRFE} & \textbf{GBLOF} & \textbf{GBFES} & \boldmath$\alpha$ \\ \midrule
+% Bands\_6 & 0.7123 & 0.9359 & \textbf{0.9460} & 0.6 & Pendigits & 0.8602 & 0.3202 & \textbf{0.9782} & 0.3 \\
+% Bands\_16 & 0.4979 & 0.7402 & \textbf{0.7843} & 0.3 & Satellite & 0.7680 & 0.5534 & \textbf{0.7707} & 0.8 \\
+% Bands\_42 & 0.5482 & 0.6437 & \textbf{0.7349} & 0.3 & Satimage2 & 0.9956 & 0.5362 & \textbf{0.9959} & 0.7 \\
+% Breast & 0.6811 & 0.6206 & \textbf{0.7077} & 0.9 & Sick\_35 & 0.8644 & 0.6411 & \textbf{0.8844} & 0.8 \\
+% Cardio & 0.8417 & 0.7467 & \textbf{0.9110} & 0.3 & TicTac\_12 & 0.8401 & 0.9844 & \textbf{0.9844} & 0.2 \\
+% Cardioto & 0.8083 & 0.7531 & \textbf{0.8554} & 0.2 & TicTac\_26 & 0.7077 & 0.8610 & \textbf{0.8790} & 0.2 \\
+% Chess & 0.7153 & 0.9657 & \textbf{0.9754} & 0.5 & TicTac\_32 & 0.6268 & 0.8681 & \textbf{0.9169} & 0.2 \\
+% Ecoli & 0.8690 & 0.8072 & \textbf{0.9100} & 0.8 & TicTac\_54 & 0.6954 & 0.8663 & \textbf{0.8942} & 0.1 \\
+% Glass & 0.5783 & 0.7230 & \textbf{0.8027} & 0.6 & TicTac\_69 & 0.6866 & 0.8600 & \textbf{0.8625} & 0.3 \\
+% Letter & 0.6113 & 0.7364 & \textbf{0.8349} & 0.2 & Vowels & 0.8346 & 0.8301 & \textbf{0.9081} & 0.2 \\
+% Mushroom\_85 & 0.9811 & 0.3205 & \textbf{0.9929} & 0.6 & Waveform & 0.7334 & 0.7015 & \textbf{0.7949} & 0.8 \\
+% Mushroom\_365 & \textbf{0.9581} & 0.4090 & 0.9425 & 0.7 & Wine & 0.8513 & 0.1462 & \textbf{0.9403} & 0.8 \\
+% Mushroom\_467 & 0.9290 & 0.3973 & \textbf{0.9356} & 0.9 & Wpbc & \textbf{0.5717} & 0.4955 & 0.5554 & 0.2 \\
+% Mushroom\_573 & \textbf{0.9185} & 0.4774 & 0.9179 & 0.8 & Zoo & 0.6884 & 0.4580 & \textbf{0.8046} & 0.3 \\ \bottomrule
+% \end{tabular}%
+% }
+% \end{table*}
+\subsection{Statistical analysis}
+
+In order to prove that the experimental results were statistically significant, the results were evaluated by statistical analysis using Friedman's test and Nemenyi's post hoc test according to \cite{yuan2023mfgad} and \cite{wang2024exploiting}, respectively. Each algorithm needs to be ranked according to the AUC value from low to high before the experiment (1,2,3,......). If the AUC of both algorithms is the same, the average of the sequence values of both is taken. In Friedman's experiment, it is assumed that $M$ algorithms are compared on $N$ datasets, where $\tau_F$ satisfies the $F$-distribution with degrees of freedom $(M - 1)$ and $(M - 1)(N - 1)$. In this experiment, it is known that $N=28,M=12$, so $\tau_F$ satisfies the $F$-distribution with $11$ and $297$. Setting a significance level of 0.05, the calculation yields $\tau_F = 12.1970$, which is much larger than the critical value of $1.5924$. Therefore, it can be concluded that there is a difference between the performance of all the algorithms.
+
+\begin{figure}[!ht]
+  \centering
+    \includegraphics[width=0.65\textwidth]{outlier_results.eps}
+  \caption{Nemenyi's test results on AUC}
+  \label{Nemenyi_figure} 
+\end{figure}
+
+\textcolor{blue}{In the Nemenyi's test, algorithms are sorted in ascending order of AUC, which means a higher AUC value corresponds to a larger rank value. Fig. \ref{Nemenyi_figure} presents the mean rank of each algorithm on the horizontal axis, where a larger mean rank indicates better overall performance. Algorithms connected by the same red line have a mean rank difference smaller than CD, indicating that there is no statistically significant difference between them at the 0.05 level. In contrast, algorithms without a connecting red line exhibit a statistically significant performance difference.} 
+
+\textcolor{blue}{Fig. \ref{Nemenyi_figure} demonstrates that GBFES is statistically indistinguishable from three GB-based methods GBDO, MGBOD, and GBMOD at the 0.05 significance level, while it achieves significantly better performance than the other eight baseline methods. Among these GB-based peers, GBFES overlaps most closely with GBDO in mean rank, showing the smallest statistical difference.
+Although they show comparable overall statistical rankings, they differ substantially in working mechanism and applicable scenarios.
+Specially, GBDO only relies on the fuzzy neighborhood and reachability density between GBs for anomaly detection, and assigns identical anomaly scores to all samples within the same GB. Consequently, it fails to capture intra-GB structural difference and cannot refine fine-grained anomaly discrimination inside a single GB. It may perform competitively on datasets with uniform structures.
+In contrast, the proposed GBFES integrates GRFE and GBLOF in a multi-granularity fusion manner. GRFE characterizes the global uncertainty of each GB, while GBLOF further distinguishes local density variations among internal samples within MGBs. This two-level collaborative mechanism enables GBFES to better handle complex data distributions. It shows more stable generalization than GBDO on challenging datasets even though their overall statistical ranks are close.}
+
+
+\subsection{Parameter sensitivity analysis}
+\begin{figure*}[!ht]
+    \centering
+    \subfigure[Variation curves of AUC with $\sigma$ and $\alpha$]{%
+        \label{curve1}%
+        \includegraphics[width=0.45\textwidth]{sensitivity.eps}%
+    }
+    \hspace{0.05\textwidth}
+    \subfigure[Variation curves of AUC with $L$ and $k$]{%
+        \label{curve2}%
+        \includegraphics[width=0.45\textwidth]{sensitivity_L_k.eps}%
+    }
+    \caption{Results of parameter sensitivity experiments.}
+    \label{Sensfig}
+\end{figure*}
+\textcolor{blue}{Fig. \ref{Sensfig} shows the sensitivity of GBFES to parameters $\sigma$, $\alpha$, $L$, and $k$. Fig. \ref{Sensfig}\subref{curve1} displays the corresponding average AUC trends of all 28 datasets when one parameter is fixed and the other is varied. } 
+From Fig. \ref{Sensfig}\subref{curve1}, as $\alpha$ increases from a small value, the AUC rises steadily, then enters a plateau, and shows a slight downward trend when $\alpha$ becomes very large. This performance indicates that over-emphasizing one component may weaken the complementary effect of fusion. 
+In contrast, when $\sigma \in [0.5, 1.0]$, the curve related to $\sigma$ does not fluctuate significantly, which suggests that within this interval, the model performance is largely insensitive to $\sigma$. 
+In practical applications, selecting $\sigma$ from the interval $[0.5, 1.0]$ and $\alpha$ from $[0.3, 0.6]$ can achieve a good balance between robustness and detection performance. \textcolor{blue}{It should be noted that this range $[0.3,0.6]$ represents a robust and practical interval for $\alpha$, which ensures stable performance across most datasets. While the optimal $\alpha$ for individual datasets may slightly deviate from this range due to dataset-specific characteristics. In Subsection \ref{ablation}, the average value of the optimal $\alpha$ across all 28 datasets is 0.5536, which is in $[0.3, 0.6]$. It validates the consistency between this subsection and Subsection \ref{ablation}.}
+
+\textcolor{blue}{Fig. \ref{Sensfig}\subref{curve2} illustrates the performance variation with $L$ and $k$ when $\sigma$ and  $\alpha$ are both fixed at 0.5. For the threshold parameter $L$, the AUC increases gradually with larger $L$ and stabilizes when $L \ge 8$. This indicates that setting a reasonable splitting threshold effectively guarantees the quality of GBs. Accordingly, we set $L = 8$ in our experiments. For the neighborhood size $k$, the performance remains stable across the range $[6, 9]$, with only minor fluctuations, demonstrating the model’s robustness to $k$. Thus, we choose $k = 8$ as a representative value within this stable region.}
+
+
+
+\section{Conclusion}\label{section7}
+In this paper, an anomaly detection method based on GB-based fuzzy entropy is proposed, aiming to solve the problem that traditional methods cannot effectively capture the multi-granularity information of data. By combining fuzzy information theory and GBC theory, GBFES is able to accurately portray the degree of data anomalies by fusing multi-granularity information from both global and local perspectives. The experimental results show that the average AUC value of GBFES on 28 standard datasets reaches 0.9024, \textcolor{blue}{achieving competitive and overall better performance compared with the 9 mainstream detection methods, and exhibiting stable detection capability for complex data distributions.}
+% which is significantly better than the other 11 mainstream methods, demonstrating the superior detection ability for complex data.
+
+\textcolor{blue}{The ablation experiments further validate the key role of global and local anomaly information fusion in GBFES. In addition to its theoretical contributions, GBFES demonstrates promising performance across diverse tabular anomaly detection benchmarks, suggesting its potential applicability to real-world anomaly detection scenarios.}
+In future work, we will focus on optimizing the parameter settings and exploring its application potential in more complex data scenarios.
+
+\section*{Acknowledgments}
+	
+% The authors thank both the editors and reviewers for their valuable suggestions, which substantially improved this paper. 
+This work was supported by the National Natural Science Foundation of China (62306196, 62376230, and 62306054), Sichuan Science and Technology Program (2026NSFSC0783), and the Key Science and Technology Research Program of Chongqing Municipal Education Commission (KJZD-K202400507).
+
+
+\bibliographystyle{elsarticle-num} 
+\bibliography{myGBFESreference}
+
+\end{document}
+
+\endinput
+%%
+%% End of file `elsarticle-template-num.tex'.

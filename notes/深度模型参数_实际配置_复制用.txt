@@ -1,0 +1,97 @@
+﻿深度模型实际配置（供论文与补充材料使用）
+
+来源：全量实验审查包.zip内metadata/jobs的selected_parameters.json；独立公平性审计报告包.zip内实际benchmark_deep.py。
+本轮检查每种方法82×3=246份正式配置，共984份，排除了历史排除项和smoke测试。
+本说明只罗列实际运行配置，未改代码、未重新训练。
+
+一、当时怎么选参数
+四种方法均使用固定配置，没有逐数据集的训练AUC网格搜索。
+全部训练200轮，使用最后一轮模型，未按测试AUC挑轮次或挑运行。
+训练数据和预处理拟合仅用训练集正常样本；测试时直接用训练模型评分。
+四种方法均用Adam。
+划分种子42、43、44；模型训练种子为划分种子加10000，即10042、10043、10044。
+名义batch size见下；实际batch size=min(名义batch size,正常训练样本数)。
+训练批次打乱；若最后一个训练批次只有1个样本则丢弃该末批。
+这些是代码中的固定设置，不能未经逐篇核查便笼统声称全都等于原论文推荐设置。
+
+二、MCM
+训练轮数：200
+学习率：0.05
+名义batch size：512
+编码器层数en_nlayers：3
+解码器层数de_nlayers：3
+隐藏维度hidden_dim：256
+潜在维度z_dim：128
+mask_num：15
+mask_nlayers：3
+lambda：5
+Adam weight_decay：0.00001
+学习率调度：每个epoch后ExponentialLR，gamma=0.98
+输入维度：当前数据集特征数。
+
+三、NeuTraL-AD
+固定配置来源：config_arrhy.yml，各配置项取第一个值，不做逐数据集配置搜索。
+训练轮数：200
+学习率：0.0005
+名义batch size：128
+latent_dim：32
+enc_hdim：64
+enc_nlayers：5
+num_trans：11
+trans_nlayers：2
+trans_hdim：200
+trans_type：residual
+enc_bias：false
+batch_norm：true
+loss_temp：0.1
+Adam weight_decay（l2）：0.00001
+学习率调度：StepLR，step_size=100，gamma=0.5，每个epoch后更新。
+
+四、Disent
+训练轮数：200
+学习率：0.0001
+名义batch size：512
+hidden_dim：512
+设输入特征数为d，patch宽度p=min(18,d)。
+overlap=min(9,p-1)；patch步长=p-overlap。
+配置norm='none'，但不代表统一实验流程没有训练集预处理。
+Adam weight_decay：0
+学习率调度：无。
+实现以unfold生成完整patch，不额外补齐尾部不足一个patch的特征。
+注意：此前审计已发现单patch和尾部未覆盖问题。这是实际实现的限制；本轮仅记录，不替换已报告成绩，也不宣称已修复。
+
+五、DRL
+训练轮数：200
+学习率：0.05
+名义batch size：512
+编码器层数en_nlayers：2
+解码器层数de_nlayers：2
+hidden_dim：128
+z_dim：128
+prototype_num：5
+input_info：true；input_info_ratio：0.1
+cl：true；cl_ratio：0.06
+diversity：true；plearn：false
+Adam weight_decay：0.00001
+学习率调度：ExponentialLR，gamma=0.98，每个epoch后更新。
+完整存档还包含mask_num=15、lambda=5、mask_nlayers=3、num_workers=0、preprocess='none'等继承字段。
+这些继承字段不应全部写成DRL生效超参数，是否参与网络计算需看具体调用；完整JSON保留以便核查。
+preprocess='none'不表示统一实验流程没有预处理。
+
+六、Table 2四行可以简写成（保留原文献列，替换“-”）
+MCM：epochs = 200; batch size = 512; learning rate = 0.05.
+NeuTraL：epochs = 200; batch size = 128; learning rate = 0.0005.
+Disent：epochs = 200; batch size = 512; learning rate = 0.0001.
+DRL：epochs = 200; batch size = 512; learning rate = 0.05.
+
+这样只是正文表的摘要；网络维度、优化器、调度器等完整设置放补充材料。
+如果补充材料尚未制作/提交，不应提前写成“见Supplementary Table S1”。
+
+七、正文可用简短说明（按实际需要复制）
+The deep baselines use fixed hyperparameter configurations without dataset-specific hyperparameter search. All four models are trained for 200 epochs using Adam, and the final-epoch models are used for test scoring. The nominal batch sizes are 512 for MCM, Disent, and DRL, and 128 for NeuTraL-AD; each is capped by the number of normal training samples. Data-split seeds are 42, 43, and 44, and the corresponding neural training seeds are 10042, 10043, and 10044.
+
+建议把原文“We configured the hyperparameters of all DL models in accordance with the settings recommended in the original papers ...”替换为准确的固定配置说明，除非已逐一核实它们与原论文推荐配置一致。
+
+八、已保存证据
+深度模型配置核对材料/正式运行参数_984项.json：四种方法全部正式参数，按数据集/种子归档。
+深度模型配置核对材料/已审计的benchmark_deep.py：实际训练适配代码，含固定配置、优化器、学习率调度及最后轮模型选择规则。
