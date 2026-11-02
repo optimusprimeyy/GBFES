@@ -160,22 +160,22 @@
     "sha256": "9ff86a6ed07400c1c527f17cdef261fd1cc28f4deba905dfbab7f7c394c62708"
   },
   {
-    "path": "paper/response/name.tex",
+    "path": "response/name.tex",
     "source": "Response_INFFUS_D_26_00310R3 (1).zip!name.tex",
     "sha256": "e624e5fa387781244930631d6138446d82f90ed49e32fd63258366985b59a90a"
   },
   {
-    "path": "paper/response/ar2rc.cls",
+    "path": "response/ar2rc.cls",
     "source": "Response_INFFUS_D_26_00310R3 (1).zip!ar2rc.cls",
     "sha256": "a74b61caa2a22f5a3aa39829d92a52560611e21f3155908ab928599661c37db2"
   },
   {
-    "path": "paper/response/reference.bib",
+    "path": "response/reference.bib",
     "source": "Response_INFFUS_D_26_00310R3 (1).zip!reference.bib",
     "sha256": "8f9d97c05d492dc854f801b2d53fd042808cd196acc3ef922a92508ca61d69bc"
   },
   {
-    "path": "paper/response/outlier_results_R3.pdf",
+    "path": "response/outlier_results_R3.pdf",
     "source": "Response_INFFUS_D_26_00310R3 (1).zip!outlier_results_R3.pdf",
     "sha256": "6172bc43f3427a78a0e1e0c3e8c01f3409910c011d47e611b3d425892d9b13f8"
   },

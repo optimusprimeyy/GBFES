@@ -6,7 +6,7 @@
 
 - `paper/main.tex`：当前标记版正文，来自本次上传的 `GBFES_INFFUS (1).zip` 中的 `GBFES_R3.tex`。
 - `paper/references.bib`：正文文献；`paper/figures/`：正文实际引用的图片。
-- `paper/response/name.tex`：当前回复信，配套类文件和图片在同目录。
+- `response/name.tex`：当前回复信，配套类文件、文献、图片及回复信 PDF 在同目录。
 - `code/r3_snapshot/`：R3最终GBFES评分实现、协议和版本记录的服务器快照。
 - `code/baseline_snapshot/`：全量实验归档中的比较算法及统一实验入口快照。
 - `code/legacy/`：此次整理前仓库中的原代码与原数据，保留供追溯；不代表R3的全部数据或最终实现。
@@ -21,7 +21,7 @@
 ## 查看与编译论文
 
 正文以 `paper/` 为编译工作目录，主文件为 `main.tex`；需elsarticle及正文列出的LaTeX依赖。
-回复信以 `paper/response/` 为工作目录，主文件为 `name.tex`，使用随附的 `ar2rc.cls`。
+回复信以 `response/` 为工作目录，主文件为 `name.tex`，使用随附的 `ar2rc.cls`。
 可分别上传这两个目录到Overleaf，设置各自主文件。不要把notes中的旧稿设为编译入口。
 本次整理仅重命名正文入口/文献并更新图片路径，没有改写论文论证或实验结果；尚未进行LaTeX编译验收。
 
@@ -40,7 +40,7 @@ R3快照仍依赖服务器的 `/GBFES/Comparison_Methods/` 路径、历史缓存
 
 ## 协作约定
 
-正文修改paper/main.tex，回复修改paper/response/name.tex；更新表格时注明results中的数据来源。
+正文修改paper/main.tex，回复修改response/name.tex；更新表格时注明results中的数据来源。
 原始结果保留不覆盖，新实验放独立目录。提交前检查正文/回复一致性，再由最新标记稿生成清洁版。
 最新上传包里的unmarked文件仍作为历史材料保留，不能未经检查直接作为最终清洁版。
 本次仅整理本地文件；没有提交、推送、更改远端可见性或邀请协作者。
