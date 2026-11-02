@@ -1,0 +1,3 @@
+﻿method,common_complete_datasets,expected_datasets,measurements,equal_weight_mean_seconds,exact_equal_weight_mean_seconds,unit,GBFES_over_LOF_macro_mean_ratio
+GBFES,28,28,84,1.1480,1.1480224500119047,seconds,46.3383
+LOF,28,28,84,0.0248,0.024774789571428573,seconds,46.3383

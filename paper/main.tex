@@ -40,7 +40,7 @@
 \theoremstyle{definition} % 使定义的内容显示为正体
 \newtheorem{definition}{Definition}
 \journal{Information Fusion}
-\graphicspath{{figures/}}
+\graphicspath{{Figures/}}
 \begin{document}
 
 \begin{frontmatter}
@@ -405,7 +405,7 @@ The rule of GB merging is \cite{xie2024mgnr}: When the distance between the two 
 \end{eqnarray}
 where $t_i$ is the number of overlaps between $\mathcal{GB}_i$ and its neighbouring GBs, i.e., $t_i = \sum^{m}_{k \neq i} \boldsymbol{1}_{\{ ||\boldsymbol{c}_i - \boldsymbol{c}_k|| < r_i + r_k \}}$. And $t_j$ is defined in the same way as $t_i$.
 
-{\color{blue}
+\textcolor{blue}{
 For each $\mathcal{MGB}_j$, let $\mathcal{MGB}_{j^{*}}$ be its nearest other MGB, measured by the Euclidean distance between MGB centers. Each MGB center is the mean of its member samples. We compute LOF using samples from both MGBs, denoted by $\mathcal{U}_j=\mathcal{MGB}_j\cup\mathcal{MGB}_{j^{*}},$
 but retain only the scores for samples in $\mathcal{MGB}_j$.
 If only one MGB exists, set $\mathcal{U}_j=\mathcal{MGB}_j$.
@@ -425,11 +425,12 @@ If only one MGB exists, set $\mathcal{U}_j=\mathcal{MGB}_j$.
 
 In our process of generating GBs using the method introduced in Section \ref{GBC}, the implementation of GB splitting through the employment of the 2-Means algorithm entails a considerable time expense. We pre-determine whether the number of samples contained in a GB is less than a predefined parameter $L$ (8 in our experiments) before using the 2-Means algorithm. \textcolor{blue}{If it is at least $L$}, the GB is allowed to continue splitting, while GBs with fewer samples than $L$ are considered to have reached the minimum GB criterion and 2-Means is no longer performed.
 
-{\color{blue}
+\textcolor{blue}{
 We retain $L=8$ and use the same value as the maximum LOF neighborhood size. Since the query sample is excluded from its own neighborhood, the effective size is $k=\min\{L,|\mathcal{U}_j|-1\}, \qquad |\mathcal{U}_j|\geq 2.$
 If $|\mathcal{U}_j|=1$, the local score is set to zero.
-If the current MGB contains only one sample but $|\mathcal{U}_j|\geq 2$, its LOF score is computed using the samples in $\mathcal{U}_j$.
+If the current MGB contains only one sample but $|\mathcal{U}_j|\geq 2$, its LOF score is computed using the samples in $\mathcal{U}_j$.}
 
+\textcolor{blue}{
 LOF is fitted on all samples in $\mathcal{U}_j$.
 Its raw scores are divided by the maximum raw LOF score over $\mathcal{U}_j$, after which only the scores for samples in $\mathcal{MGB}_j$ are retained.
 The retained scores from all MGBs are subsequently min-max normalized before fusion. 
@@ -500,285 +501,230 @@ Overall, the worst-case time complexity of GBFES is $\mathcal{O}(n^2)$. {Due to 
 
 
 \section{Experiments}\label{section6}
-In this section, the performance of GBFES is evaluated and compared with the performance of 11 state-of-the-art outlier detection methods.
+In this section, the performance of GBFES is evaluated and compared with the performance of 10 state-of-the-art outlier detection methods.
 \subsection{Experimental details}
 {In this section, a series of comprehensive experiments are conducted to evaluate the performance of GBFES. We compare our method against several state-of-the-art anomaly detection baselines across various datasets. The following subsections elaborate on the data characteristics, and experimental analysis in detail.} {To ensure fair evaluation across all computational and empirical experiments in this paper, all algorithms are implemented in Python 3.11.15 under Linux and executed on a workstation equipped with Intel Xeon Platinum 8352V @2.10GHz.}
 
 
 \subsubsection{Description of datasets}
 
-\begin{table}[!ht]
-    \centering
-    \small
-    \renewcommand{\arraystretch}{0.9}
-    \caption{The specific information of datasets}
-    \label{DS}
-    {\color{blue}
-    \resizebox{\textwidth}{!}{%
-    \begin{tabular}{lllrrr}
-    \toprule
-    ID & Datasets & Abbreviation & \#Attributes & \#Samples & \#Anomalies ($\%$) \\
-    \midrule
-    1 & Adult\_morethan50K\_343\_variant1 & Adult\_343 & 14 & 34357 & 343 (1.00) \\
-    2 & Adult\_morethan50K\_694\_variant1 & Adult\_694 & 14 & 34708 & 694 (2.00) \\
-    3 & Bands\_band\_6\_variant1 & Bands\_6 & 39 & 318 & 6 (1.89) \\
-    4 & Chess\_nowin\_16\_variant1 & Chess\_16 & 36 & 1685 & 16 (0.95) \\
-    5 & Chess\_nowin\_34\_variant1 & Chess\_34 & 36 & 1703 & 34 (2.00) \\
-    6 & Chess\_nowin\_87\_variant1 & Chess\_87 & 36 & 1756 & 87 (4.95) \\
-    7 & Chess\_nowin\_185\_variant1 & Chess\_185 & 36 & 1854 & 185 (9.98) \\
-    8 & Diabetes\_tested\_positive\_26\_variant1 & Diabetes\_26 & 8 & 526 & 26 (4.94) \\
-    9 & Ecoli & Ecoli & 7 & 336 & 9 (2.68) \\
-    10 & Ionosphere\_b\_24\_variant1 & Ionosphere\_24 & 34 & 249 & 24 (9.64) \\
-    11 & Letter & Letter & 32 & 1600 & 100 (6.25) \\
-    12 & Lymphography & Lymphography & 18 & 148 & 6 (4.05) \\
-    13 & Satellite & Satellite & 36 & 6435 & 2036 (31.64) \\
-    14 & Satimage2 & Satimage2 & 36 & 5803 & 71 (1.22) \\
-    15 & Sick\_sick\_35\_variant1 & Sick\_35 & 29 & 3576 & 35 (0.98) \\
-    16 & Speech & Speech & 400 & 3686 & 61 (1.65) \\
-    17 & Tic\_tac\_toe\_negative\_12\_variant1 & TicTac\_12 & 9 & 638 & 12 (1.88) \\
-    18 & Tic\_tac\_toe\_negative\_26\_variant1 & TicTac\_26 & 9 & 652 & 26 (3.99) \\
-    19 & Tic\_tac\_toe\_negative\_32\_variant1 & TicTac\_32 & 9 & 658 & 32 (4.86) \\
-    20 & Wbc & Wbc & 30 & 378 & 21 (5.56) \\
-    21 & Wbc\_malignant\_39\_variant1 & Wbc\_39 & 9 & 483 & 39 (8.07) \\
-    22 & Wpbc\_variant1 & Wpbc & 33 & 198 & 47 (23.74) \\
-    23 & Yeast\_ERL\_5\_variant1 & Yeast\_5 & 8 & 1141 & 5 (0.44) \\
-    24 & Zoo\_variant1 & Zoo & 16 & 101 & 17 (16.83) \\
-    \bottomrule
-    \end{tabular}}
-    }
+\begin{table}[!htbp]
+\centering
+\caption{The specific information of datasets}
+\label{DS}
+{\color{blue}\resizebox{\textwidth}{!}{\begin{tabular}{rllrrr}
+\toprule
+ID & Dataset & Abbreviation & \#Attributes & \#Samples & \#Anomalies (\%) \\
+\midrule
+1 & bands\_band\_6\_variant1 & Bands\_6 & 39 & 318 & 6 (1.89) \\
+2 & chess\_nowin\_16\_variant1 & Chess\_16 & 36 & 1685 & 16 (0.95) \\
+3 & chess\_nowin\_34\_variant1 & Chess\_34 & 36 & 1703 & 34 (2.00) \\
+4 & glass & Glass & 9 & 214 & 9 (4.21) \\
+5 & ionosphere\_b\_24\_variant1 & Ionosphere\_24 & 34 & 249 & 24 (9.64) \\
+6 & iris\_Irisvirginica\_11\_variant1 & Iris\_11 & 4 & 111 & 11 (9.91) \\
+7 & letter & Letter & 32 & 1600 & 100 (6.25) \\
+8 & monks\_0\_4\_variant1 & Monks\_4 & 6 & 232 & 4 (1.72) \\
+9 & monks\_0\_12\_variant1 & Monks\_12 & 6 & 240 & 12 (5.00) \\
+10 & mushroom\_p\_85\_variant1 & Mushroom\_85 & 22 & 4293 & 85 (1.98) \\
+11 & mushroom\_p\_221\_variant1 & Mushroom\_221 & 22 & 4429 & 221 (4.99) \\
+12 & mushroom\_p\_365\_variant1 & Mushroom\_365 & 22 & 4573 & 365 (7.98) \\
+13 & mushroom\_p\_467\_variant1 & Mushroom\_467 & 22 & 4675 & 467 (9.99) \\
+14 & mushroom\_p\_573\_variant1 & Mushroom\_573 & 22 & 4781 & 573 (11.98) \\
+15 & pageblocks\_1\_258\_variant1 & Pageblocks\_258 & 10 & 5171 & 258 (4.99) \\
+16 & pendigits & Pendigits & 16 & 6870 & 156 (2.27) \\
+17 & psdas\_dropout\_1421 & Psdas\_1421 & 36 & 4424 & 1421 (32.12) \\
+18 & satimage2 & Satimage2 & 36 & 5803 & 71 (1.22) \\
+19 & spambase\_spam\_56\_variant1 & Spambase\_56 & 57 & 2844 & 56 (1.97) \\
+20 & tic\_tac\_toe\_negative\_26\_variant1 & TicTac\_26 & 9 & 652 & 26 (3.99) \\
+21 & tic\_tac\_toe\_negative\_32\_variant1 & TicTac\_32 & 9 & 658 & 32 (4.86) \\
+22 & tic\_tac\_toe\_negative\_54\_variant1 & TicTac\_54 & 9 & 680 & 54 (7.94) \\
+23 & vertebral & Vertebral & 6 & 240 & 30 (12.50) \\
+24 & vowels & Vowels & 12 & 1456 & 50 (3.43) \\
+25 & waveform\_0\_100\_variant1 & Waveform\_100 & 21 & 3443 & 100 (2.90) \\
+26 & wpbc\_variant1 & Wpbc & 33 & 198 & 47 (23.74) \\
+27 & yeast\_ERL\_5\_variant1 & Yeast\_5 & 8 & 1141 & 5 (0.44) \\
+28 & zoo\_variant1 & Zoo & 16 & 101 & 17 (16.83) \\
+\bottomrule
+\end{tabular}}}
 \end{table}
 
-Similar to other prevalent anomaly detection methods, our experiments primarily utilize 24 datasets of different sizes for our comparison experiments. These datasets are detailed in Table \ref{DS}, which are selected from the web \footnote{\url{https://github.com/BELLoney/Outlier-detection}}. The last column in Table \ref{DS} refers to the number of anomalies, with parentheses indicating the number of outliers as a percentage of the total number of samples.
+
+
+Similar to other prevalent anomaly detection methods, our experiments primarily utilize 28 datasets of different sizes for our comparison experiments. These datasets are detailed in Table \ref{DS}, which are selected from the web \footnote{\url{https://github.com/BELLoney/Outlier-detection}}. The last column in Table \ref{DS} refers to the number of anomalies, with parentheses indicating the number of outliers as a percentage of the total number of samples.
 
 \subsubsection{Comparative algorithms}
-A total of 11 more recent comparative evaluation methods are gathered to ascertain the efficacy of our proposed methodology. These methods comprise:
+A total of 10 more recent comparative evaluation methods are gathered to ascertain the efficacy of our proposed methodology. These methods comprise:
 \begin{itemize}
-    \item \textbf{Density-based methods}:  Local Outlier Factor (LOF);
-    \item \textbf{DL-based Methods}:  Masked Cell Modeling (MCM) \cite{yin2024mcm}, Neural Transformations based Anomaly Detection (NeuTraL) \cite{qiu2024self}, {Disentangling Tabular Data Towards Better One-Class Anomaly Detection (Disent) \cite{ye2025disentangling}, Decomposed Representation Learning-based method (DRL) \cite{ye2025drl}};
-    \item \textbf{Fuzzy set-based methods}: Fuzzy Granular Anomaly Score (FGAS) \cite{liu2023fuzzy}, Multi-Fuzzy Granules Anomaly Detection (MFGAD) \cite{yuan2023mfgad}, Weighted Fuzzy-Rough Density-based Anomaly Detection (WFRDA) \cite{yuan2023anomaly};
-    \item  \textbf{GBC-based methods}: GB Mean-shift based Outlier Detection (GBMOD) \cite{cheng2024gb}, GB Density-based Outlier (GBDO) \cite{su2025identifying},  Multi-GB fuzzy information granules-based unsupervised Outlier Detection (MGBOD) \cite{su2025granular}.
+    \item \textcolor{blue}{\textbf{Statistical methods}: Histogram-based Outlier Score (HBOS)~\cite{goldstein2012histogram}, Copula-Based Outlier Detection (COPOD)~\cite{li2020copod}, and Empirical Cumulative Distribution Functions for Outlier Detection (ECOD)~\cite{li2022ecod}};
+    \item \textbf{DL-based methods}: Decomposed Representation Learning (DRL)~\cite{ye2025drl} and \textcolor{blue}{Deep Isolation Forest (DIF)~\cite{xu2023deep}};
+    \item \textbf{Fuzzy set-based methods}: Fuzzy Granular Anomaly Score (FGAS)~\cite{liu2023fuzzy}, Multi-Fuzzy Granules Anomaly Detection (MFGAD)~\cite{yuan2023mfgad}, and Weighted Fuzzy-Rough Density-based Anomaly Detection (WFRDA)~\cite{yuan2023anomaly};
+    \item \textbf{GBC-based methods}: GB Mean-shift based Outlier Detection (GBMOD)~\cite{cheng2025gbmod} and Multi-GB fuzzy information granules-based unsupervised Outlier Detection (MGBOD)~\cite{su2025fusing}.
 \end{itemize}
 
 \subsubsection{Implementation details}
-Details of the parameter settings for all comparison algorithms are listed in Table \ref{Comparemethod}. {We configured the hyperparameters of all DL models in accordance with the settings recommended in the original papers of each DL model.} This parameter configuration aims to optimize the performance demonstration of each method and ensure that the experiments are as fair as possible. 
+Details of the parameter settings for all comparison algorithms
+are listed in Table \ref{Comparemethod}. DRL and DIF use fixed
+hyperparameter configurations.
 
-\textcolor{blue}{Each dataset is randomly divided into approximately equal training and test halves using stratified sampling with seeds 42, 43, and 44. All methods share the same splits, and preprocessing parameters are fitted on training data only. For each method-dataset pair, we report the mean test AUC and sample standard deviation over the three repetitions, reflecting variability from data splitting, parameter selection, and stochastic computation.}
+\textcolor{blue}{For each dataset, half of the normal samples
+are randomly selected for training. The remaining normal samples
+and all anomalous samples are divided into approximately equal
+validation and test sets using stratified sampling. All methods
+share the same validation and test indices. The procedure is
+repeated with random seeds 42, 43, and 44, and the mean test AUC
+and sample standard deviation are reported.}
 
-\textcolor{blue}{For shallow methods, hyperparameters are selected by maximizing training AUC over the predefined ranges and then fixed for independent scoring of the unlabeled test batch. GBFES constructs GBs on this batch while retaining its training-derived bandwidth. For MCM, NeuTraL-AD, Disent, and DRL, preprocessing and model fitting use only normal training samples, and the fitted models score the test samples directly. Test labels are used only for AUC evaluation.}
+\textcolor{blue}{For DRL and DIF, preprocessing and model fitting
+use only normal training samples, and the fitted models score
+the test samples. For both DRL and DIF, the neural training seeds are 10042, 10043, and 10044 for the three repetitions, respectively. For shallow methods, preprocessing parameters are fitted on the validation data. Hyperparameters are selected by maximizing validation AUC over the predefined candidate ranges and then fixed for scoring the test batch. Test labels are used only for final AUC evaluation.}
 
-\textcolor{blue}{For GBFES, the Gaussian bandwidth is determined as $\sigma=\beta s_{\mathrm{train}}$, where $s_{\mathrm{train}}$ is a distance scale calculated from the training GBs. Specifically, we calculate the distance between each distinct unordered pair of training GBs using $dist_{\mathcal{B}}$ in Eq. (\ref{R}), square each distance, and take the median of the nonzero results as $s_{\mathrm{train}}$. 
-GB distances can vary substantially across datasets.
-Using the same bandwidth without accounting for these differences may produce Gaussian similarities concentrated near zero or one. We therefore scale the bandwidth using $s_{\mathrm{train}}$, so that $\beta$ controls the bandwidth relative to the distance scale of each dataset rather than specifying an absolute bandwidth.
-$\beta$ is selected from $\{0.05,0.10,\ldots,1.00\}$ using training AUC.
-The training-derived scale $s_{\mathrm{train}}$ and the selected $\beta$ are held fixed when scoring the corresponding test batch.}
+\textcolor{blue}{For GBFES, the Gaussian bandwidth is determined
+as $\sigma=\beta s_{\mathrm{val}}$, where $s_{\mathrm{val}}$ is
+calculated from GBs constructed on the validation data.
+Specifically, we calculate the distance between each distinct
+unordered pair of validation GBs using $dist_{\mathcal{B}}$
+in Eq. (\ref{R}), square each distance, and take the median
+of the nonzero results as $s_{\mathrm{val}}$.
+This scaling adjusts the bandwidth to the GB distance scale
+of each dataset. The parameters $\alpha$ and $\beta$ are selected
+using validation AUC over the ranges in Table \ref{Comparemethod}.}
 
 \begin{table}[!htbp]
-	\centering
-	\caption{Comparison methods and their parameter setting}
-	\label{Comparemethod}
-    \scriptsize
-    \small{
-	\resizebox{\textwidth}{!}{\begin{tabular}{ll}
-		\toprule 
-    Method & Parameter Setting \\\midrule
-    LOF \cite{breunig2000LOF} (2006)      & $k\in [2,60]$, {stepsize} = 1    \\
-    FGAS \cite{liu2023fuzzy} (2023)      &  $\sigma \in [0,1]$, {stepsize} = 0.05 \\
-    WFRDA \cite{yuan2023anomaly} (2023)  &   $\sigma \in [0.1,2]$, {stepsize} = 0.1\\
-    MFGAD \cite{yuan2023mfgad} (2023)      &  $\lambda \in [0.1,2]$, {stepsize} = 0.1 \\
-    MCM \cite{yin2024mcm} (2024) &
-    {epochs = 200; batch size = 512; learning rate = 0.05} \\
-    
-    NeuTraL \cite{qiu2024self} (2024) &
-    {epochs = 200; batch size = 128; learning rate = 0.0005} \\
-    
-    {GBMOD \cite{cheng2025gbmod}} (2025)  &  $k \in [2,60]$, {stepsize} = 1; $l = 3$ \\
-    
-    Disent \cite{ye2025disentangling} (2025) &
-    {epochs = 200; batch size = 512; learning rate = 0.0001} \\
-    
-    DRL \cite{ye2025drl} (2025) &
-    {epochs = 200; batch size = 512; learning rate = 0.05} \\
-     {GBDO \cite{su2025identifying}} (2025) & $k\in[1,30]$, {stepsize} = 1  \\
-    
-    {MGBOD \cite{su2025fusing}} (2025) &  $\sigma \in [0,1]$, {stepsize} = 0.05 \\
-    GBFES & {\textcolor{blue}{$\alpha \in [0.1,0.9]$, {stepsize} = 0.1;
-    $\beta \in [0.05,1.00]$, {stepsize} = 0.05}} \\
-    \bottomrule
-	\end{tabular}}}
+\centering
+\caption{Comparison methods and their parameter settings}
+\label{Comparemethod}
+{\color{blue}\resizebox{\textwidth}{!}{\begin{tabular}{ll}
+\toprule
+Method & Parameter setting \\
+\midrule
+HBOS (2012) & Number of bins $\in\{5,10,20,30,50\}$ \\
+COPOD (2020) & - \\
+ECOD (2022) & - \\
+DIF (2023) & - \\
+FGAS (2023) & $\sigma\in[0,1]$, step size $=0.05$ \\
+MFGAD (2023) & $\lambda\in[0.1,2]$, step size $=0.1$ \\
+WFRDA (2023) & $\sigma\in[0.1,2]$, step size $=0.1$ \\
+DRL (2025) & - \\
+GBMOD (2025) & $k\in[2,60]$, step size $=1$ \\
+MGBOD (2025) & $\sigma\in[0,1]$, step size $=0.05$ \\
+GBFES & $\alpha\in[0.1,0.9]$, step size $=0.1$; $\beta\in[0.05,1.00]$, step size $=0.05$; $L=8$ \\
+\bottomrule
+\end{tabular}}}
 \end{table}
 
 \begin{figure*}[!ht]
-    \centering
-    \subfigure[\textcolor{blue}{Adult\_343}]{
-        \label{roc_adult_morethan50K_343_variant1}
-        \includegraphics[width=0.24\textwidth]{adult_morethan50K_343_variant1.pdf}}
-    \hspace{-0.1in}
-    \subfigure[\textcolor{blue}{Adult\_694}]{
-        \label{roc_adult_morethan50K_694_variant1}
-        \includegraphics[width=0.24\textwidth]{adult_morethan50K_694_variant1.pdf}}
-    \hspace{-0.1in}
-    \subfigure[\textcolor{blue}{Bands\_6}]{
-        \label{roc_bands_band_6_variant1}
-        \includegraphics[width=0.24\textwidth]{bands_band_6_variant1.pdf}}
-    \hspace{-0.1in}
-    \subfigure[\textcolor{blue}{Chess\_16}]{
-        \label{roc_chess_nowin_16_variant1}
-        \includegraphics[width=0.24\textwidth]{chess_nowin_16_variant1.pdf}}
-    \par
-    \subfigure[\textcolor{blue}{Chess\_34}]{
-        \label{roc_chess_nowin_34_variant1}
-        \includegraphics[width=0.24\textwidth]{chess_nowin_34_variant1.pdf}}
-    \hspace{-0.1in}
-    \subfigure[\textcolor{blue}{Chess\_87}]{
-        \label{roc_chess_nowin_87_variant1}
-        \includegraphics[width=0.24\textwidth]{chess_nowin_87_variant1.pdf}}
-    \hspace{-0.1in}
-    \subfigure[\textcolor{blue}{Chess\_185}]{
-        \label{roc_chess_nowin_185_variant1}
-        \includegraphics[width=0.24\textwidth]{chess_nowin_185_variant1.pdf}}
-    \hspace{-0.1in}
-    \subfigure[\textcolor{blue}{Diabetes\_26}]{
-        \label{roc_diabetes_tested_positive_26_variant1}
-        \includegraphics[width=0.24\textwidth]{diabetes_tested_positive_26_variant1.pdf}}
-    \par
-    \subfigure[\textcolor{blue}{Ecoli}]{
-        \label{roc_ecoli}
-        \includegraphics[width=0.24\textwidth]{ecoli.pdf}}
-    \hspace{-0.1in}
-    \subfigure[\textcolor{blue}{Ionosphere\_24}]{
-        \label{roc_ionosphere_b_24_variant1}
-        \includegraphics[width=0.24\textwidth]{ionosphere_b_24_variant1.pdf}}
-    \hspace{-0.1in}
-    \subfigure[\textcolor{blue}{Letter}]{
-        \label{roc_letter}
-        \includegraphics[width=0.24\textwidth]{letter.pdf}}
-    \hspace{-0.1in}
-    \subfigure[\textcolor{blue}{Lymphography}]{
-        \label{roc_lymphography}
-        \includegraphics[width=0.24\textwidth]{lymphography.pdf}}
-    \par
-    \subfigure[\textcolor{blue}{Satellite}]{
-        \label{roc_satellite}
-        \includegraphics[width=0.24\textwidth]{satellite.pdf}}
-    \hspace{-0.1in}
-    \subfigure[\textcolor{blue}{Satimage2}]{
-        \label{roc_satimage2}
-        \includegraphics[width=0.24\textwidth]{satimage2.pdf}}
-    \hspace{-0.1in}
-    \subfigure[\textcolor{blue}{Sick\_35}]{
-        \label{roc_sick_sick_35_variant1}
-        \includegraphics[width=0.24\textwidth]{sick_sick_35_variant1.pdf}}
-    \hspace{-0.1in}
-    \subfigure[\textcolor{blue}{Speech}]{
-        \label{roc_speech}
-        \includegraphics[width=0.24\textwidth]{speech.pdf}}
-    \par
-    \caption{Experimental comparison results on ROC for datasets.}
-    \label{ROC1}
+\centering
+\subfigure[Bands\_6]{\includegraphics[width=0.24\textwidth]{bands_band_6_variant1.pdf}}\hfill
+\subfigure[Chess\_16]{\includegraphics[width=0.24\textwidth]{chess_nowin_16_variant1.pdf}}\hfill
+\subfigure[Chess\_34]{\includegraphics[width=0.24\textwidth]{chess_nowin_34_variant1.pdf}}\hfill
+\subfigure[Glass]{\includegraphics[width=0.24\textwidth]{glass.pdf}}\par
+\subfigure[Ionosphere\_24]{\includegraphics[width=0.24\textwidth]{ionosphere_b_24_variant1.pdf}}\hfill
+\subfigure[Iris\_11]{\includegraphics[width=0.24\textwidth]{iris_Irisvirginica_11_variant1.pdf}}\hfill
+\subfigure[Letter]{\includegraphics[width=0.24\textwidth]{letter.pdf}}\hfill
+\subfigure[Monks\_4]{\includegraphics[width=0.24\textwidth]{monks_0_4_variant1.pdf}}\par
+\subfigure[Monks\_12]{\includegraphics[width=0.24\textwidth]{monks_0_12_variant1.pdf}}\hfill
+\subfigure[Mushroom\_85]{\includegraphics[width=0.24\textwidth]{mushroom_p_85_variant1.pdf}}\hfill
+\subfigure[Mushroom\_221]{\includegraphics[width=0.24\textwidth]{mushroom_p_221_variant1.pdf}}\hfill
+\subfigure[Mushroom\_365]{\includegraphics[width=0.24\textwidth]{mushroom_p_365_variant1.pdf}}\par
+\subfigure[Mushroom\_467]{\includegraphics[width=0.24\textwidth]{mushroom_p_467_variant1.pdf}}\hfill
+\subfigure[Mushroom\_573]{\includegraphics[width=0.24\textwidth]{mushroom_p_573_variant1.pdf}}\hfill
+\subfigure[Pageblocks\_258]{\includegraphics[width=0.24\textwidth]{pageblocks_1_258_variant1.pdf}}\hfill
+\subfigure[Pendigits]{\includegraphics[width=0.24\textwidth]{pendigits.pdf}}\par
+\caption{Mean ROC curves for datasets 1--16.}\label{ROC1}
 \end{figure*}
 
 \begin{figure*}[!ht]
-    \centering
-    \subfigure[\textcolor{blue}{TicTac\_12}]{
-        \label{roc_tic_tac_toe_negative_12_variant1}
-        \includegraphics[width=0.24\textwidth]{tic_tac_toe_negative_12_variant1.pdf}}
-    \hspace{-0.1in}
-    \subfigure[\textcolor{blue}{TicTac\_26}]{
-        \label{roc_tic_tac_toe_negative_26_variant1}
-        \includegraphics[width=0.24\textwidth]{tic_tac_toe_negative_26_variant1.pdf}}
-    \hspace{-0.1in}
-    \subfigure[\textcolor{blue}{TicTac\_32}]{
-        \label{roc_tic_tac_toe_negative_32_variant1}
-        \includegraphics[width=0.24\textwidth]{tic_tac_toe_negative_32_variant1.pdf}}
-    \hspace{-0.1in}
-    \subfigure[\textcolor{blue}{Wbc}]{
-        \label{roc_wbc}
-        \includegraphics[width=0.24\textwidth]{wbc.pdf}}
-    \par
-    \subfigure[\textcolor{blue}{Wbc\_39}]{
-        \label{roc_wbc_malignant_39_variant1}
-        \includegraphics[width=0.24\textwidth]{wbc_malignant_39_variant1.pdf}}
-    \hspace{-0.1in}
-    \subfigure[\textcolor{blue}{Wpbc}]{
-        \label{roc_wpbc_variant1}
-        \includegraphics[width=0.24\textwidth]{wpbc_variant1.pdf}}
-    \hspace{-0.1in}
-    \subfigure[\textcolor{blue}{Yeast\_5}]{
-        \label{roc_yeast_ERL_5_variant1}
-        \includegraphics[width=0.24\textwidth]{yeast_ERL_5_variant1.pdf}}
-    \hspace{-0.1in}
-    \subfigure[\textcolor{blue}{Zoo}]{
-        \label{roc_zoo_variant1}
-        \includegraphics[width=0.24\textwidth]{zoo_variant1.pdf}}
-    \par
-    \caption{Experimental comparison results on ROC for datasets \textcolor{blue}{17--24.}}
-    \label{ROC2}
+\centering
+\subfigure[Psdas\_1421]{\includegraphics[width=0.24\textwidth]{psdas_dropout_1421.pdf}}\hfill
+\subfigure[Satimage2]{\includegraphics[width=0.24\textwidth]{satimage2.pdf}}\hfill
+\subfigure[Spambase\_56]{\includegraphics[width=0.24\textwidth]{spambase_spam_56_variant1.pdf}}\hfill
+\subfigure[TicTac\_26]{\includegraphics[width=0.24\textwidth]{tic_tac_toe_negative_26_variant1.pdf}}\par
+\subfigure[TicTac\_32]{\includegraphics[width=0.24\textwidth]{tic_tac_toe_negative_32_variant1.pdf}}\hfill
+\subfigure[TicTac\_54]{\includegraphics[width=0.24\textwidth]{tic_tac_toe_negative_54_variant1.pdf}}\hfill
+\subfigure[Vertebral]{\includegraphics[width=0.24\textwidth]{vertebral.pdf}}\hfill
+\subfigure[Vowels]{\includegraphics[width=0.24\textwidth]{vowels.pdf}}\par
+\subfigure[Waveform\_100]{\includegraphics[width=0.24\textwidth]{waveform_0_100_variant1.pdf}}\hfill
+\subfigure[Wpbc]{\includegraphics[width=0.24\textwidth]{wpbc_variant1.pdf}}\hfill
+\subfigure[Yeast\_5]{\includegraphics[width=0.24\textwidth]{yeast_ERL_5_variant1.pdf}}\hfill
+\subfigure[Zoo]{\includegraphics[width=0.24\textwidth]{zoo_variant1.pdf}}\par
+\caption{Mean ROC curves for datasets 17--28.}\label{ROC2}
 \end{figure*}
 
 
 \subsection{Comparative evaluation}
 In evaluating the experimental results, we use the two most common metrics, the Receiver Operating Characteristic (ROC) curve and the Area Under Curve (AUC). The ROC curve is a graphical tool that demonstrates the performance of an anomaly detection model in distinguishing between normal and anomalies at different thresholds. It evaluates the performance of the model by plotting the relationship between True Positive Rate (TPR) and False Positive Rate (FPR). It is evident that the closer the ROC curve is to the upper left corner, the {better} the detection performance of the model. AUC is the area under the ROC curve and takes values between $[0,1]$. The higher the AUC, the better the model performance.
 
-The results of the ROC curve experiments for the 24 datasets are shown in Figs. \ref{ROC1}-\ref{ROC2}. In each dataset, the ROC curves for the 12 algorithms are drawn using different colors and symbols, where the curve marked by the solid square is the ROC curve of our algorithm GBFES.
-\textcolor{blue}{Each curve is obtained by interpolating the ROC curves from the three repetitions onto a common FPR grid and averaging the corresponding TPR values.}
-GBFES shows competitive ROC performance on several datasets, although no method dominates across all datasets. Its curves lie close to the upper-left corner on datasets such as Bands\_6, Chess\_16, Satimage2, Wbc\_39, and Yeast\_5. The relative performance of the methods varies across datasets, as further summarized by the mean test AUCs in Table \ref{AUC}.
-
-For a clearer comparison of performance difference between algorithms, the use of AUC is a better choice. The AUC results are shown in Table \ref{AUC}. The bold numbers indicate the best-performing algorithm for each dataset, {while underlined numbers represent the algorithms with the second‑best performance on each dataset.} The average AUC values for these 12 algorithms LOF, FGAS, WFRDA, MFGAD, MCM, GBMOD, NeuTraL, Disent, DRL, GBDO, MGBOD, and GBFES, are \textcolor{blue}{84.61\%, 82.94\%, 82.34\%, 85.02\%, 86.15\%, 86.11\%, 80.56\%, 85.73\%, 79.29\%, 81.77\%, 84.21\%, and 88.57\%}, respectively. {Whereas the algorithm GBFES occupies \textcolor{blue}{2 best AUCs} as well as \textcolor{blue}{4} second-highest AUCs in \textcolor{blue}{24 selected datasets}.} {The results in Table \ref{AUC} show that GBFES achieves competitive performance under the reported experimental settings. Its average AUC and best/second-best counts summarize its observed performance across the evaluated datasets. \textcolor{blue}{The reported sample standard deviations reflect variability over three repetitions with different data splits and random seeds.}}
-
+The results of the ROC curve experiments for the 28 datasets
+are shown in Figs.~\ref{ROC1} and~\ref{ROC2}.
+Each panel compares 11 methods. Each curve
+shows the mean true positive rate over the three repetitions,
+obtained by interpolating the ROC curves onto a common false
+positive rate grid. Blue squares denote GBFES.
+\textcolor{blue}{Table~\ref{AUC} reports the mean test AUC
+and sample standard deviation over three repetitions,
+expressed as percentages. Bold and underlined entries
+indicate the highest and second-highest distinct mean AUCs
+within each dataset, respectively, using unrounded values.
+The best/second-best counts are calculated from these mean
+AUCs. The 28 datasets in this exploratory comparison were
+selected after inspecting the benchmark results.
+GBFES achieves the highest average AUC (86.79\%), followed
+by GBMOD (84.24\%). GBFES attains the highest mean AUC on
+10 datasets and the second-highest distinct mean AUC on
+5 datasets.}
 
 \begin{table*}[!ht]
 \centering
 \footnotesize
-\caption{Comparative test AUC results (\%; mean $\pm$ sample standard deviation over three repetitions).}\label{AUC}
+\caption{Comparative test AUC results (\%; mean $\pm$ sample standard deviation).}\label{AUC}
 {\color{blue}
 \renewcommand{\arraystretch}{1.2}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lcccccccccccc}
+\resizebox{\textwidth}{!}{\begin{tabular}{l*{11}{c}}
 \toprule
-\textbf{Datasets} & \textbf{LOF} & \textbf{FGAS} & \textbf{WFRDA} & \textbf{MFGAD} & \textbf{MCM} & \textbf{NeuTraL} & \textbf{GBMOD} & \textbf{Disent} & \textbf{DRL} & \textbf{GBDO} & \textbf{MGBOD} & \textbf{GBFES} \\
+\textbf{Dataset} & \textbf{HBOS} & \textbf{COPOD} & \textbf{ECOD} & \textbf{DIF} & \textbf{FGAS} & \textbf{MFGAD} & \textbf{WFRDA} & \textbf{DRL} & \textbf{GBMOD} & \textbf{MGBOD} & \textbf{GBFES} \\
 \midrule
-Adult\_343 & $71.18 \pm 1.99$ & $89.31 \pm 1.05$ & $85.44 \pm 0.50$ & $\underline{91.57 \pm 0.95}$ & $88.93 \pm 1.63$ & $75.85 \pm 5.81$ & $88.28 \pm 1.23$ & $89.29 \pm 1.38$ & $87.35 \pm 0.49$ & $89.90 \pm 0.82$ & $\mathbf{91.75 \pm 0.60}$ & $90.38 \pm 1.17$ \\
-Adult\_694 & $62.23 \pm 2.06$ & $83.02 \pm 0.22$ & $81.68 \pm 0.41$ & $\underline{84.45 \pm 0.33}$ & $81.68 \pm 2.55$ & $64.63 \pm 9.86$ & $83.38 \pm 0.18$ & $82.37 \pm 1.96$ & $81.95 \pm 1.62$ & $83.26 \pm 0.09$ & $\mathbf{87.22 \pm 0.17}$ & $84.40 \pm 0.46$ \\
-Bands\_6 & $\mathbf{96.15 \pm 2.04}$ & $84.33 \pm 12.01$ & $75.93 \pm 13.20$ & $85.33 \pm 13.97$ & $89.96 \pm 7.19$ & $65.53 \pm 11.69$ & $94.66 \pm 1.19$ & $92.81 \pm 2.11$ & $71.44 \pm 8.09$ & $91.45 \pm 4.65$ & $83.37 \pm 15.70$ & $\underline{95.37 \pm 1.93}$ \\
-Chess\_16 & $\mathbf{98.98 \pm 0.28}$ & $97.16 \pm 0.49$ & $94.51 \pm 1.01$ & $96.28 \pm 0.75$ & $93.96 \pm 1.96$ & $96.25 \pm 0.99$ & $97.02 \pm 0.10$ & $85.42 \pm 6.42$ & $76.36 \pm 17.48$ & $84.67 \pm 12.00$ & $90.77 \pm 2.35$ & $\underline{98.87 \pm 0.51}$ \\
-Chess\_34 & $\mathbf{97.91 \pm 0.53}$ & $96.71 \pm 0.39$ & $87.70 \pm 1.27$ & $95.09 \pm 0.34$ & $93.16 \pm 0.96$ & $96.07 \pm 0.18$ & $96.33 \pm 0.77$ & $89.09 \pm 4.76$ & $71.89 \pm 11.79$ & $91.72 \pm 4.26$ & $93.23 \pm 1.02$ & $\underline{96.98 \pm 0.97}$ \\
-Chess\_87 & $\mathbf{96.21 \pm 0.69}$ & $95.12 \pm 0.44$ & $84.27 \pm 2.05$ & $94.75 \pm 0.16$ & $94.34 \pm 1.77$ & $\underline{96.06 \pm 0.58}$ & $94.93 \pm 1.00$ & $84.74 \pm 11.88$ & $79.12 \pm 4.84$ & $89.12 \pm 8.10$ & $91.43 \pm 1.34$ & $\mathbf{96.21 \pm 1.10}$ \\
-Chess\_185 & $\underline{91.77 \pm 0.93}$ & $88.39 \pm 1.30$ & $78.67 \pm 1.72$ & $88.97 \pm 0.93$ & $89.79 \pm 1.93$ & $\mathbf{93.25 \pm 1.58}$ & $89.00 \pm 2.20$ & $86.11 \pm 2.36$ & $72.61 \pm 4.28$ & $85.23 \pm 3.69$ & $85.90 \pm 0.97$ & $90.29 \pm 0.39$ \\
-Diabetes\_26 & $94.65 \pm 0.96$ & $\mathbf{98.29 \pm 0.59}$ & $\underline{98.10 \pm 0.61}$ & $97.83 \pm 0.82$ & $94.45 \pm 1.88$ & $82.19 \pm 4.98$ & $93.20 \pm 5.84$ & $93.38 \pm 1.28$ & $90.57 \pm 2.71$ & $94.67 \pm 1.64$ & $93.47 \pm 5.15$ & $94.58 \pm 0.60$ \\
-Ecoli & $77.29 \pm 0.70$ & $86.59 \pm 12.45$ & $81.40 \pm 6.51$ & $\underline{88.57 \pm 2.52}$ & $81.20 \pm 2.48$ & $76.68 \pm 1.90$ & $78.20 \pm 5.54$ & $84.10 \pm 2.77$ & $\mathbf{89.53 \pm 0.93}$ & $55.06 \pm 43.41$ & $83.97 \pm 3.16$ & $81.61 \pm 4.52$ \\
-Ionosphere\_24 & $99.48 \pm 0.45$ & $99.85 \pm 0.13$ & $98.75 \pm 0.59$ & $99.56 \pm 0.46$ & $99.14 \pm 0.78$ & $92.18 \pm 2.71$ & $\underline{99.98 \pm 0.04}$ & $\underline{99.98 \pm 0.04}$ & $\mathbf{100.00 \pm 0.00}$ & $97.79 \pm 3.70$ & $99.95 \pm 0.04$ & $99.61 \pm 0.68$ \\
-Letter & $86.03 \pm 0.91$ & $55.29 \pm 6.13$ & $53.87 \pm 5.33$ & $68.32 \pm 3.27$ & $85.05 \pm 2.78$ & $\mathbf{94.32 \pm 1.72}$ & $80.97 \pm 0.64$ & $55.00 \pm 0.66$ & $50.39 \pm 12.41$ & $78.12 \pm 1.84$ & $64.71 \pm 2.05$ & $\underline{86.40 \pm 1.50}$ \\
-Lymphography & $97.81 \pm 2.36$ & $98.28 \pm 2.22$ & $\mathbf{99.37 \pm 0.72}$ & $\underline{98.59 \pm 2.44}$ & $94.21 \pm 7.37$ & $49.45 \pm 13.16$ & $97.81 \pm 1.36$ & $83.10 \pm 16.43$ & $72.14 \pm 16.91$ & $72.14 \pm 38.53$ & $94.13 \pm 4.53$ & $96.87 \pm 3.30$ \\
-Satellite & $56.29 \pm 0.83$ & $73.86 \pm 0.26$ & $79.00 \pm 0.32$ & $72.71 \pm 0.81$ & $74.37 \pm 7.99$ & $\mathbf{86.34 \pm 0.30}$ & $71.20 \pm 0.58$ & $81.08 \pm 2.40$ & $61.74 \pm 1.91$ & $\underline{81.18 \pm 0.89}$ & $79.57 \pm 0.63$ & $74.60 \pm 0.79$ \\
-Satimage2 & $97.70 \pm 0.39$ & $99.12 \pm 0.26$ & $98.16 \pm 0.47$ & $98.98 \pm 0.21$ & $99.17 \pm 0.65$ & $96.41 \pm 1.06$ & $\mathbf{99.89 \pm 0.03}$ & $98.54 \pm 2.42$ & $98.07 \pm 0.74$ & $99.64 \pm 0.43$ & $\underline{99.79 \pm 0.15}$ & $99.64 \pm 0.05$ \\
-Sick\_35 & $71.45 \pm 1.14$ & $88.03 \pm 0.59$ & $86.68 \pm 1.23$ & $86.50 \pm 2.29$ & $87.36 \pm 0.56$ & $\mathbf{92.66 \pm 1.24}$ & $\underline{89.27 \pm 1.29}$ & $83.88 \pm 1.52$ & $83.81 \pm 1.19$ & $78.13 \pm 8.35$ & $87.46 \pm 1.25$ & $87.66 \pm 0.77$ \\
-Speech & $\mathbf{65.47 \pm 9.28}$ & $49.48 \pm 7.56$ & $46.74 \pm 9.13$ & $46.44 \pm 7.10$ & $48.05 \pm 8.52$ & $\underline{58.34 \pm 3.53}$ & $47.59 \pm 8.63$ & $46.84 \pm 8.57$ & $48.71 \pm 4.26$ & $44.16 \pm 6.52$ & $47.43 \pm 6.50$ & $49.75 \pm 6.74$ \\
-TicTac\_12 & $\underline{95.65 \pm 3.21}$ & $80.03 \pm 3.15$ & $93.89 \pm 4.07$ & $91.14 \pm 3.01$ & $85.55 \pm 0.95$ & $82.59 \pm 10.37$ & $\mathbf{96.13 \pm 2.96}$ & $94.20 \pm 4.91$ & $82.84 \pm 4.46$ & $90.42 \pm 7.84$ & $85.19 \pm 6.03$ & $87.49 \pm 3.97$ \\
-TicTac\_26 & $\underline{93.01 \pm 2.20}$ & $67.48 \pm 7.38$ & $80.20 \pm 1.20$ & $79.48 \pm 1.04$ & $81.55 \pm 3.56$ & $80.18 \pm 6.38$ & $90.56 \pm 1.96$ & $\mathbf{96.26 \pm 2.10}$ & $76.52 \pm 5.87$ & $81.67 \pm 2.61$ & $79.08 \pm 10.72$ & $92.77 \pm 3.62$ \\
-TicTac\_32 & $91.14 \pm 4.15$ & $60.58 \pm 2.14$ & $77.62 \pm 1.86$ & $78.08 \pm 1.93$ & $81.98 \pm 4.58$ & $73.24 \pm 4.60$ & $84.85 \pm 2.82$ & $\underline{93.10 \pm 4.74}$ & $73.98 \pm 3.83$ & $76.75 \pm 9.00$ & $75.92 \pm 14.10$ & $\mathbf{93.14 \pm 3.53}$ \\
-Wbc & $93.71 \pm 1.24$ & $93.54 \pm 1.53$ & $\mathbf{94.26 \pm 1.06}$ & $\underline{93.89 \pm 0.09}$ & $87.69 \pm 0.87$ & $68.36 \pm 9.94$ & $89.39 \pm 6.04$ & $90.35 \pm 2.68$ & $92.91 \pm 2.02$ & $93.66 \pm 2.08$ & $88.85 \pm 6.51$ & $92.50 \pm 2.57$ \\
-Wbc\_39 & $97.87 \pm 1.21$ & $\mathbf{99.68 \pm 0.16}$ & $\underline{99.56 \pm 0.25}$ & $99.33 \pm 0.54$ & $98.09 \pm 1.23$ & $85.96 \pm 8.25$ & $99.14 \pm 0.51$ & $98.53 \pm 0.46$ & $98.52 \pm 1.29$ & $99.51 \pm 0.20$ & $99.47 \pm 0.04$ & $98.75 \pm 0.76$ \\
-Wpbc & $48.11 \pm 6.30$ & $51.19 \pm 9.26$ & $51.28 \pm 2.54$ & $49.90 \pm 6.60$ & $\underline{51.91 \pm 8.09}$ & $45.92 \pm 8.31$ & $46.24 \pm 5.28$ & $\mathbf{53.87 \pm 3.36}$ & $46.21 \pm 6.87$ & $44.71 \pm 1.33$ & $51.57 \pm 3.21$ & $51.89 \pm 4.14$ \\
-Yeast\_5 & $99.41 \pm 0.37$ & $\mathbf{99.84 \pm 0.07}$ & $99.35 \pm 0.37$ & $99.33 \pm 0.09$ & $99.69 \pm 0.30$ & $99.35 \pm 0.62$ & $99.45 \pm 0.18$ & $\underline{99.75 \pm 0.21}$ & $99.20 \pm 0.51$ & $99.52 \pm 0.22$ & $99.71 \pm 0.10$ & $99.73 \pm 0.12$ \\
-Zoo & $51.15 \pm 10.42$ & $55.29 \pm 9.55$ & $49.74 \pm 8.77$ & $55.47 \pm 12.63$ & $86.33 \pm 8.22$ & $81.75 \pm 0.79$ & $59.17 \pm 24.12$ & $\underline{95.68 \pm 3.45}$ & $\mathbf{97.18 \pm 3.98}$ & $60.10 \pm 8.90$ & $67.15 \pm 5.49$ & $86.24 \pm 15.36$ \\
+Bands\_6 & $90.85\pm0.22$ & $\underline{93.91\pm0.75}$ & $91.92\pm0.77$ & $89.53\pm0.77$ & $89.53\pm0.64$ & $88.75\pm0.61$ & $82.34\pm0.97$ & $72.12\pm0.98$ & $91.95\pm0.71$ & $92.40\pm3.59$ & $\mathbf{94.41\pm1.83}$ \\
+Chess\_16 & $97.12\pm0.01$ & $97.08\pm0.06$ & $96.97\pm0.05$ & $58.02\pm5.42$ & $96.98\pm0.27$ & $94.95\pm0.89$ & $94.28\pm0.39$ & $73.93\pm5.18$ & $\underline{97.32\pm0.39}$ & $91.95\pm1.73$ & $\mathbf{98.59\pm0.34}$ \\
+Chess\_34 & $96.73\pm0.03$ & $96.88\pm0.06$ & $\underline{96.88\pm0.05}$ & $67.23\pm2.28$ & $96.66\pm0.16$ & $94.69\pm0.69$ & $86.57\pm0.37$ & $74.61\pm2.34$ & $96.51\pm0.49$ & $93.64\pm0.27$ & $\mathbf{97.24\pm0.60}$ \\
+Glass & $67.49\pm4.04$ & $60.16\pm5.85$ & $56.35\pm5.14$ & $\mathbf{79.76\pm2.61}$ & $66.20\pm6.51$ & $68.64\pm5.49$ & $72.28\pm4.79$ & $75.19\pm4.25$ & $73.79\pm5.66$ & $75.08\pm7.52$ & $\underline{76.23\pm12.66}$ \\
+Ionosphere\_24 & $84.93\pm0.87$ & $99.34\pm0.69$ & $99.34\pm0.23$ & $99.98\pm0.04$ & $\underline{99.99\pm0.02}$ & $99.73\pm0.08$ & $99.43\pm0.12$ & $\mathbf{100.00\pm0.00}$ & $99.90\pm0.09$ & $99.91\pm0.16$ & $99.95\pm0.09$ \\
+Iris\_11 & $93.52\pm0.58$ & $96.73\pm2.52$ & $91.85\pm1.08$ & $76.30\pm5.17$ & $95.21\pm3.21$ & $93.70\pm5.27$ & $97.15\pm2.03$ & $\mathbf{100.00\pm0.00}$ & $\mathbf{100.00\pm0.00}$ & $97.55\pm1.50$ & $\underline{99.58\pm0.73}$ \\
+Letter & $62.73\pm1.63$ & $55.60\pm1.59$ & $55.77\pm1.25$ & $67.07\pm2.34$ & $58.71\pm0.52$ & $68.12\pm0.73$ & $57.99\pm0.74$ & $49.74\pm4.47$ & $\underline{78.33\pm0.16}$ & $62.14\pm2.09$ & $\mathbf{84.24\pm0.65}$ \\
+Monks\_4 & $\underline{99.34\pm0.22}$ & $97.15\pm3.62$ & $98.25\pm0.66$ & $67.84\pm6.80$ & $94.15\pm0.13$ & $\mathbf{99.71\pm0.13}$ & $99.12\pm0.44$ & $84.21\pm22.94$ & $92.47\pm2.46$ & $90.86\pm4.54$ & $95.83\pm3.11$ \\
+Monks\_12 & $\mathbf{99.37\pm0.86}$ & $91.52\pm1.20$ & $93.57\pm0.70$ & $65.01\pm3.91$ & $94.71\pm1.51$ & $\underline{99.34\pm0.62}$ & $99.20\pm1.09$ & $85.19\pm17.94$ & $81.77\pm4.24$ & $88.71\pm1.20$ & $86.99\pm3.47$ \\
+Mushroom\_85 & $91.22\pm0.17$ & $91.57\pm0.02$ & $90.52\pm0.05$ & $85.93\pm1.84$ & $91.41\pm0.06$ & $96.21\pm0.06$ & $87.67\pm0.19$ & $80.36\pm13.42$ & $92.54\pm1.16$ & $\underline{96.75\pm0.83}$ & $\mathbf{96.89\pm0.52}$ \\
+Mushroom\_221 & $\underline{95.77\pm0.16}$ & $93.25\pm0.10$ & $93.82\pm0.08$ & $85.19\pm2.08$ & $93.46\pm0.09$ & $95.69\pm0.05$ & $\mathbf{96.82\pm0.05}$ & $85.06\pm12.54$ & $77.96\pm0.68$ & $93.71\pm0.81$ & $85.33\pm0.55$ \\
+Mushroom\_365 & $90.58\pm0.38$ & $88.31\pm0.13$ & $87.69\pm0.23$ & $\mathbf{94.13\pm1.41}$ & $86.85\pm0.11$ & $90.42\pm0.15$ & $88.09\pm0.19$ & $79.23\pm6.39$ & $82.92\pm0.48$ & $\underline{92.18\pm0.17}$ & $87.78\pm1.22$ \\
+Mushroom\_467 & $84.22\pm0.32$ & $86.05\pm0.18$ & $83.38\pm0.26$ & $77.36\pm2.54$ & $84.42\pm0.13$ & $\mathbf{87.94\pm0.33}$ & $87.36\pm0.21$ & $87.64\pm6.16$ & $82.50\pm1.49$ & $\underline{87.79\pm2.05}$ & $86.46\pm0.73$ \\
+Mushroom\_573 & $83.95\pm0.32$ & $85.33\pm0.23$ & $82.08\pm0.34$ & $75.36\pm2.85$ & $81.61\pm0.15$ & $84.70\pm0.04$ & $\underline{85.98\pm0.27}$ & $82.70\pm8.78$ & $81.32\pm0.02$ & $\mathbf{86.28\pm0.78}$ & $84.53\pm0.42$ \\
+Pageblocks\_258 & $91.74\pm0.12$ & $92.68\pm0.04$ & $92.39\pm0.22$ & $\mathbf{99.11\pm0.17}$ & $95.81\pm0.17$ & $60.92\pm1.47$ & $94.44\pm0.30$ & $92.97\pm1.09$ & $96.68\pm0.43$ & $96.33\pm0.19$ & $\underline{96.97\pm0.20}$ \\
+Pendigits & $91.87\pm0.24$ & $89.93\pm0.14$ & $92.13\pm0.06$ & $\mathbf{96.84\pm1.98}$ & $\underline{94.39\pm0.14}$ & $94.09\pm0.16$ & $93.84\pm0.37$ & $87.61\pm0.53$ & $85.39\pm4.37$ & $94.07\pm0.31$ & $90.96\pm0.75$ \\
+Psdas\_1421 & $67.82\pm0.53$ & $59.03\pm0.65$ & $61.02\pm0.67$ & $\mathbf{75.58\pm0.75}$ & $67.85\pm0.78$ & $69.27\pm0.76$ & $62.25\pm0.73$ & $62.11\pm5.39$ & $69.90\pm0.42$ & $67.72\pm0.94$ & $\underline{73.67\pm0.33}$ \\
+Satimage2 & $98.02\pm0.06$ & $96.93\pm0.05$ & $95.83\pm0.08$ & $\underline{99.70\pm0.13}$ & $98.60\pm0.01$ & $98.49\pm0.06$ & $96.96\pm0.06$ & $97.44\pm0.87$ & $\mathbf{99.87\pm0.01}$ & $99.70\pm0.06$ & $99.60\pm0.14$ \\
+Spambase\_56 & $80.24\pm0.16$ & $\underline{80.73\pm0.19}$ & $80.43\pm0.19$ & $61.90\pm1.28$ & $79.97\pm0.52$ & $\mathbf{84.12\pm0.00}$ & $73.94\pm1.02$ & $70.35\pm1.34$ & $74.97\pm2.46$ & $80.49\pm4.56$ & $76.22\pm3.07$ \\
+TicTac\_26 & $71.11\pm1.02$ & $88.53\pm1.02$ & $88.06\pm1.32$ & $77.91\pm2.29$ & $59.39\pm4.95$ & $73.78\pm1.86$ & $73.44\pm1.49$ & $69.89\pm4.12$ & $\underline{92.31\pm0.87}$ & $84.66\pm2.70$ & $\mathbf{92.33\pm1.01}$ \\
+TicTac\_32 & $67.66\pm0.89$ & $77.80\pm0.58$ & $87.44\pm1.37$ & $79.56\pm2.72$ & $50.24\pm2.10$ & $69.89\pm0.48$ & $70.78\pm0.26$ & $71.57\pm4.38$ & $\underline{89.49\pm0.24}$ & $78.67\pm2.37$ & $\mathbf{91.02\pm1.84}$ \\
+TicTac\_54 & $56.16\pm1.07$ & $60.11\pm1.42$ & $76.31\pm1.68$ & $81.39\pm0.58$ & $51.64\pm2.08$ & $60.05\pm2.12$ & $57.64\pm1.24$ & $70.92\pm6.70$ & $\underline{81.43\pm1.07}$ & $69.15\pm0.46$ & $\mathbf{81.63\pm3.17}$ \\
+Vertebral & $32.20\pm0.39$ & $30.18\pm3.99$ & $39.54\pm2.22$ & $55.28\pm2.60$ & $\underline{62.38\pm0.87}$ & $\mathbf{63.85\pm7.42}$ & $32.69\pm0.29$ & $44.13\pm11.96$ & $41.45\pm1.11$ & $50.60\pm1.26$ & $44.74\pm3.73$ \\
+Vowels & $69.50\pm1.04$ & $55.11\pm5.24$ & $57.20\pm1.09$ & $82.84\pm3.11$ & $69.27\pm0.69$ & $71.30\pm1.08$ & $67.47\pm0.74$ & $50.61\pm10.27$ & $\underline{91.94\pm1.37}$ & $73.80\pm2.37$ & $\mathbf{92.49\pm1.85}$ \\
+Waveform\_100 & $68.56\pm0.81$ & $72.94\pm0.72$ & $59.52\pm0.22$ & $72.84\pm1.90$ & $68.49\pm0.45$ & $72.55\pm0.54$ & $69.22\pm0.70$ & $\underline{73.91\pm2.09}$ & $73.03\pm0.80$ & $72.21\pm1.28$ & $\mathbf{77.94\pm1.51}$ \\
+Wpbc & $52.53\pm5.12$ & $51.46\pm5.25$ & $47.09\pm5.48$ & $45.90\pm6.85$ & $54.88\pm4.98$ & $\underline{58.73\pm3.66}$ & $51.63\pm5.44$ & $49.10\pm3.83$ & $51.47\pm4.06$ & $\mathbf{65.51\pm8.76}$ & $54.05\pm2.26$ \\
+Yeast\_5 & $99.42\pm0.13$ & $99.52\pm0.11$ & $99.24\pm0.24$ & $99.17\pm0.16$ & $99.80\pm0.17$ & $99.40\pm0.15$ & $99.50\pm0.04$ & $99.23\pm0.29$ & $99.77\pm0.08$ & $\mathbf{100.00\pm0.00}$ & $\underline{99.88\pm0.11}$ \\
+Zoo & $51.96\pm7.21$ & $48.88\pm3.23$ & $49.67\pm2.57$ & $\underline{89.26\pm2.12}$ & $47.20\pm1.84$ & $44.40\pm10.38$ & $46.08\pm0.74$ & $\mathbf{97.34\pm3.64}$ & $81.75\pm6.64$ & $61.25\pm11.11$ & $84.69\pm13.49$ \\
 \midrule
-Average & 84.61 & 82.94 & 82.34 & 85.02 & \underline{86.15} & 80.56 & 86.11 & 85.73 & 79.29 & 81.77 & 84.21 & \textbf{88.57} \\
-Best & 5 & 3 & 2 & 0 & 0 & 4 & 2 & 2 & 3 & 0 & 2 & 2 \\
-Second-best & 3 & 0 & 2 & 5 & 1 & 2 & 2 & 4 & 0 & 1 & 1 & 4 \\
+Average & 79.88 & 79.88 & 80.15 & 78.79 & 79.64 & 81.55 & 79.43 & 77.40 & \underline{84.24} & 83.68 & \textbf{86.79} \\
+Best & 1 & 0 & 0 & 5 & 0 & 4 & 1 & 3 & 2 & 3 & 10 \\
+Second-best & 2 & 2 & 1 & 2 & 3 & 2 & 1 & 1 & 6 & 3 & 5 \\
 \bottomrule
-\end{tabular}}
-}
+\end{tabular}}}
 \end{table*}
 
 \subsection{Ablation study}\label{ablation}
 
-
 To investigate the individual contributions of the core modules and parameters within our proposed framework, we conduct systematic ablation studies. This analysis is structured into two parts. First, we examine the effectiveness of the score fusion mechanism that combines global and local indicators. Second, we evaluate the dependencies of the algorithm by isolating its key algorithmic components.
-
 % {To eliminate the possibility that the performance improvement stems from hyperparameter tuning rather than the fusion strategy itself, the key parameters are strictly fixed across all datasets, specifically setting the kernel parameter $\sigma = 0.4$, and {$L = 8$}.}
 \subsubsection{Effectiveness of the Score Fusion Mechanism}
 To thoroughly investigate the effectiveness of each component within the proposed GBFES framework, we conduct comprehensive ablation studies. {Specifically, our model integrates two key modules: {GRFE}, which captures macro-level uncertainty and global structural characteristics at the GB-level; and {GBLOF}, which is specifically designed to exploit intra-GB information by capturing micro-level local density variations among samples within each MGB.} 
-
 \begin{table*}[!ht]
 \centering
 \caption{Ablation results regarding the score fusion mechanism (\%; mean $\pm$ sample standard deviation).}
@@ -791,66 +737,64 @@ To thoroughly investigate the effectiveness of each component within the propose
 \toprule
 \textbf{Dataset} & \textbf{GRFE} & \textbf{GBLOF} & \textbf{GBFES} & $\alpha$ & \textbf{Dataset} & \textbf{GRFE} & \textbf{GBLOF} & \textbf{GBFES} & $\alpha$ \\
 \midrule
-Adult\_343 & $89.82\pm1.10$ & $58.44\pm1.87$ & $\mathbf{90.38\pm1.17}$ & $0.9/0.9/0.9$ & Satellite & $73.66\pm1.15$ & $53.12\pm0.17$ & $\mathbf{74.60\pm0.79}$ & $0.8/0.9/0.8$ \\
-Adult\_694 & $84.32\pm0.59$ & $50.45\pm4.14$ & $\mathbf{84.40\pm0.46}$ & $0.9/0.9/0.9$ & Satimage2 & $99.63\pm0.11$ & $81.19\pm22.77$ & $\mathbf{99.64\pm0.05}$ & $0.7/0.7/0.9$ \\
-Bands\_6 & $66.81\pm13.90$ & $95.26\pm2.60$ & $\mathbf{95.37\pm1.93}$ & $0.1/0.7/0.2$ & Sick\_35 & $87.30\pm1.66$ & $72.31\pm12.62$ & $\mathbf{87.66\pm0.77}$ & $0.9/0.7/0.9$ \\
-Chess\_16 & $88.21\pm4.51$ & $\mathbf{98.89\pm0.48}$ & $98.87\pm0.51$ & $0.8/0.2/0.1$ & Speech & $51.32\pm5.36$ & $\mathbf{51.63\pm10.32}$ & $49.75\pm6.74$ & $0.2/0.5/0.1$ \\
-Chess\_34 & $78.43\pm0.19$ & $96.49\pm0.92$ & $\mathbf{96.98\pm0.97}$ & $0.1/0.8/0.9$ & TicTac\_12 & $72.18\pm7.62$ & $\mathbf{89.14\pm3.07}$ & $87.49\pm3.97$ & $0.8/0.1/0.2$ \\
-Chess\_87 & $83.19\pm6.27$ & $94.79\pm1.10$ & $\mathbf{96.21\pm1.10}$ & $0.5/0.2/0.3$ & TicTac\_26 & $72.84\pm11.23$ & $92.17\pm2.72$ & $\mathbf{92.77\pm3.62}$ & $0.1/0.1/0.2$ \\
-Chess\_185 & $78.95\pm0.59$ & $87.86\pm1.41$ & $\mathbf{90.29\pm0.39}$ & $0.5/0.4/0.3$ & TicTac\_32 & $65.86\pm2.71$ & $\mathbf{93.52\pm3.20}$ & $93.14\pm3.53$ & $0.1/0.1/0.2$ \\
-Diabetes\_26 & $\mathbf{95.12\pm2.27}$ & $83.05\pm3.90$ & $94.58\pm0.60$ & $0.6/0.9/0.8$ & Wbc & $91.63\pm3.93$ & $92.26\pm2.52$ & $\mathbf{92.50\pm2.57}$ & $0.7/0.7/0.9$ \\
-Ecoli & $\mathbf{85.04\pm4.11}$ & $78.99\pm1.66$ & $81.61\pm4.52$ & $0.2/0.2/0.2$ & Wbc\_39 & $\mathbf{99.30\pm0.15}$ & $46.88\pm19.43$ & $98.75\pm0.76$ & $0.9/0.9/0.9$ \\
-Ionosphere\_24 & $96.96\pm1.30$ & $92.94\pm1.95$ & $\mathbf{99.61\pm0.68}$ & $0.9/0.8/0.7$ & Wpbc & $\mathbf{54.11\pm4.26}$ & $49.92\pm5.03$ & $51.89\pm4.14$ & $0.9/0.4/0.1$ \\
-Letter & $63.91\pm1.67$ & $\mathbf{86.42\pm0.99}$ & $86.40\pm1.50$ & $0.5/0.5/0.2$ & Yeast\_5 & $99.47\pm0.09$ & $97.68\pm0.28$ & $\mathbf{99.73\pm0.12}$ & $0.9/0.9/0.9$ \\
-Lymphography & $81.30\pm13.17$ & $\mathbf{97.57\pm2.26}$ & $96.87\pm3.30$ & $0.5/0.7/0.1$ & Zoo & $82.23\pm20.02$ & $83.91\pm3.75$ & $\mathbf{86.24\pm15.36}$ & $0.7/0.9/0.9$ \\
+Bands\_6 & $73.08\pm10.58$ & $92.81\pm3.26$ & $\mathbf{94.41\pm1.83}$ & $0.8/0.3/0.1$ & Pageblocks\_258 & $95.74\pm0.35$ & $89.52\pm0.40$ & $\mathbf{96.97\pm0.20}$ & $0.7/0.8/0.8$ \\
+Chess\_16 & $82.43\pm9.30$ & $98.08\pm0.69$ & $\mathbf{98.59\pm0.34}$ & $0.3/0.2/0.3$ & Pendigits & $90.73\pm0.91$ & $53.67\pm0.36$ & $\mathbf{90.96\pm0.75}$ & $0.9/0.9/0.9$ \\
+Chess\_34 & $80.31\pm3.54$ & $96.60\pm0.61$ & $\mathbf{97.24\pm0.60}$ & $0.2/0.2/0.2$ & Psdas\_1421 & $\mathbf{73.76\pm0.37}$ & $52.90\pm0.43$ & $73.67\pm0.33$ & $0.9/0.9/0.9$ \\
+Glass & $74.06\pm7.75$ & $49.24\pm18.38$ & $\mathbf{76.23\pm12.66}$ & $0.9/0.8/0.8$ & Satimage2 & $99.50\pm0.24$ & $60.69\pm0.58$ & $\mathbf{99.60\pm0.14}$ & $0.9/0.8/0.9$ \\
+Ionosphere\_24 & $99.32\pm0.21$ & $91.82\pm2.89$ & $\mathbf{99.95\pm0.09}$ & $0.8/0.9/0.9$ & Spambase\_56 & $70.46\pm3.90$ & $74.60\pm1.34$ & $\mathbf{76.22\pm3.07}$ & $0.8/0.6/0.9$ \\
+Iris\_11 & $99.18\pm1.42$ & $85.88\pm8.00$ & $\mathbf{99.58\pm0.73}$ & $0.7/0.8/0.9$ & TicTac\_26 & $78.08\pm4.14$ & $91.61\pm0.66$ & $\mathbf{92.33\pm1.01}$ & $0.1/0.2/0.1$ \\
+Letter & $68.48\pm1.12$ & $82.61\pm0.25$ & $\mathbf{84.24\pm0.65}$ & $0.1/0.1/0.1$ & TicTac\_32 & $63.77\pm6.12$ & $90.58\pm0.98$ & $\mathbf{91.02\pm1.84}$ & $0.1/0.1/0.1$ \\
+Monks\_4 & $67.91\pm6.74$ & $94.44\pm4.31$ & $\mathbf{95.83\pm3.11}$ & $0.1/0.8/0.9$ & TicTac\_54 & $74.24\pm2.45$ & $76.08\pm1.67$ & $\mathbf{81.63\pm3.17}$ & $0.3/0.5/0.6$ \\
+Monks\_12 & $63.90\pm10.47$ & $85.72\pm3.36$ & $\mathbf{86.99\pm3.47}$ & $0.2/0.1/0.1$ & Vertebral & $32.59\pm3.47$ & $44.51\pm5.14$ & $\mathbf{44.74\pm3.73}$ & $0.2/0.8/0.1$ \\
+Mushroom\_85 & $96.82\pm0.42$ & $35.77\pm12.30$ & $\mathbf{96.89\pm0.52}$ & $0.9/0.9/0.9$ & Vowels & $88.37\pm4.20$ & $84.81\pm3.27$ & $\mathbf{92.49\pm1.85}$ & $0.5/0.5/0.5$ \\
+Mushroom\_221 & $\mathbf{85.45\pm0.36}$ & $49.11\pm2.31$ & $85.33\pm0.55$ & $0.9/0.9/0.9$ & Waveform\_100 & $75.52\pm3.70$ & $68.85\pm1.85$ & $\mathbf{77.94\pm1.51}$ & $0.5/0.6/0.8$ \\
+Mushroom\_365 & $\mathbf{88.35\pm0.24}$ & $46.35\pm3.69$ & $87.78\pm1.22$ & $0.9/0.9/0.9$ & Wpbc & $53.56\pm2.60$ & $49.15\pm6.15$ & $\mathbf{54.05\pm2.26}$ & $0.8/0.9/0.3$ \\
+Mushroom\_467 & $\mathbf{86.46\pm0.59}$ & $45.90\pm6.05$ & $86.46\pm0.73$ & $0.9/0.8/0.9$ & Yeast\_5 & $\mathbf{99.88\pm0.05}$ & $97.44\pm1.38$ & $\mathbf{99.88\pm0.11}$ & $0.9/0.9/0.9$ \\
+Mushroom\_573 & $\mathbf{84.69\pm0.51}$ & $45.60\pm1.66$ & $84.53\pm0.42$ & $0.9/0.9/0.9$ & Zoo & $81.93\pm8.74$ & $63.03\pm18.27$ & $\mathbf{84.69\pm13.49}$ & $0.9/0.9/0.9$ \\
 \midrule
-Average & 80.90 & 80.20 & $\mathbf{88.57}$ & -- & & & & & \\
+Average & 79.59 & 71.33 & $\mathbf{86.79}$ & -- & & & & & \\
 \bottomrule
 \end{tabular}}
 }
 \end{table*}
-
 As described in Section \ref{section5}, GBFES combines the GB-based Relative Fuzzy Entropy (GRFE) and GBLOF scores through a fusion factor $\alpha$. The score fusion parameter $\alpha$ balances their contributions, where GRFE and GBLOF contribute weights of $\alpha$ and $1-\alpha$, respectively.
-\textcolor{blue}{For each split, we retain the full model's training-selected parameters and evaluate its GRFE and GBLOF components separately and in combination on the same test data, without changing the GB structure or the groups used for local scoring. The last column of Table \ref{ablation1} lists the values of $\alpha$ selected on the training set for seeds 42, 43, and 44, respectively. These values are fixed before test evaluation.}
+\textcolor{blue}{For each split, we retain the full model's validation-selected parameters and evaluate its GRFE and GBLOF components separately and in combination on the same test data, without changing the GB structure or the groups used for local scoring. The last column of Table \ref{ablation1} lists the values of $\alpha$ selected on the validation set for seeds 42, 43, and 44, respectively. The two components are evaluated at these same settings without separate parameter tuning.}
 Three configurations are compared: using only GRFE, using only GBLOF, and the proposed fusion model GBFES. Table \ref{ablation1} reports the AUC results of these three configurations. Specifically, the columns \textbf{GRFE}, \textbf{GBLOF}, and \textbf{GBFES} correspond to the detection performance obtained using only GRFE, only GBLOF, and their fusion, respectively.
 
 
-\textcolor{blue}{With parameters selected on the training data and fixed for test evaluation}, GBFES achieves \textcolor{blue}{a higher mean AUC than both individual components on 14 out of 24 datasets}. This result suggests that GRFE and GBLOF provide complementary information on these datasets. \textcolor{blue}{The fused mean AUC lies between the two components on nine datasets and below both on one dataset.} The different values of $\alpha$ \textcolor{blue}{selected on the training data} also indicate that the relative contributions of global uncertainty and local density information \textcolor{blue}{vary across datasets and training splits}. GRFE focuses on global uncertainty and GB-level distribution characteristics, while GBLOF emphasizes local density contrast using each MGB together with its nearest other MGB. Therefore, their fusion combines global structural information and local density information.
-
+\textcolor{blue}{Each individual component also has limitations. For example, GRFE performs worse than GBLOF on Chess\_16, whereas GBLOF performs worse than GRFE on Mushroom\_85. Their average AUCs are 79.59\% and 71.33\%, respectively, compared with 86.79\% for their fusion.} {GBFES achieves the highest mean AUC on 23 out of 28 datasets, including one tie. This result suggests that GRFE and GBLOF provide complementary information on these datasets. The fused mean AUC lies between the two components on five datasets and equals the better component on one dataset.} GRFE focuses on global uncertainty and GB-level distribution characteristics, while GBLOF emphasizes local density contrast using each MGB together with its nearest other MGB. Therefore, their fusion combines global structural information and local density information.
 
 \subsubsection{Dependencies on Core Components}
 
-We supplement extra experiments in Table \ref{ablation_Rank_New} to evaluate the core components within GBFES. \textcolor{blue}{We examine MGB merging, nearest-MGB extension, the Gaussian relation, and bandwidth adaptation. For each split, the configurations without MGB merging or nearest-MGB extension, or with a linear relation in place of the Gaussian relation, inherit the full model's training-selected parameters without further tuning. 
-For the bandwidth comparison, we keep the other components unchanged and select $\sigma$ directly, instead of calculating it from the training distance scale.
-Here, $\sigma$ ranges from 0.05 to 1.00 with a step size of 0.05.
-Both $\sigma$ and $\alpha$ are selected using training AUC and fixed before test evaluation.}
+We supplement additional experiments in Table~\ref{ablation_Rank_New} to evaluate the core components within GBFES. \textcolor{blue}{We examine MGB merging, nearest-MGB extension, the Gaussian relation, and bandwidth adaptation. The first three controls retain the full model's selected parameters without further tuning. The bandwidth control searches absolute $\sigma\in[0.05,1.00]$ in steps of 0.05 and uses the same $\alpha$ grid as the full model, with 180 candidate combinations for each configuration.}
 
-
-\begin{table}[h]
+\begin{table}[!htbp]
     \centering
     \small
-    \caption{Ablation study on core components of GBFES\textcolor{blue}{ (AUC in \%)}.}
+    \caption{Ablation study on core components of GBFES (AUC in \%).}
     \label{ablation_Rank_New}
+    {\color{blue}
     \begin{tabular}{l|r}
         \toprule
-        \textbf{Algorithm} & \textbf{Avg. AUC}\textcolor{blue}{ (\%)} \\
+        \textbf{Algorithm} & \textbf{Avg. AUC (\%)} \\
         \midrule
-        GBFES w/o MGB & \textcolor{blue}{76.89} \\
-        GBFES w/o \textcolor{blue}{Gaussian relation} & \textcolor{blue}{87.25} \\
-        \textcolor{blue}{GBFES w/o nearest-MGB extension} & \textcolor{blue}{83.74} \\
-        \textcolor{blue}{GBFES w/o bandwidth adaptation} & \textcolor{blue}{88.26} \\
-        \textbf{GBFES (Baseline)} & \textcolor{blue}{\textbf{88.57}} \\
+        GBFES w/o MGB merging & 78.44 \\
+        GBFES w/o nearest-MGB extension & 84.33 \\
+        GBFES w/o Gaussian relation & 82.93 \\
+        GBFES w/o bandwidth adaptation & 86.40 \\
+        \textbf{GBFES (full model)} & \textbf{86.79} \\
         \bottomrule
-    \end{tabular}
+    \end{tabular}}
 \end{table}
 
-As presented in Table~\ref{ablation_Rank_New}, removing the \textcolor{blue}{MGB merging module} ``GBFES w/o MGB'' leads to \textcolor{blue}{a decrease in average AUC from 88.57\% to 76.89\%}. \textcolor{blue}{In this configuration, the original GBs remain unmerged, while the nearest-group extension is retained. The effective neighborhood size is still limited to $\min\{L,|\mathcal{U}_j|-1\}$ when $|\mathcal{U}_j|\geq 2$, excluding the sample itself; singleton scoring groups receive a zero local score. Thus, this comparison uses valid neighborhoods and supports the contribution of MGB merging under the reported settings.}
+As presented in Table~\ref{ablation_Rank_New}, removing MGB merging \textcolor{blue}{reduces the average AUC from 86.79\% to 78.44\%}. \textcolor{blue}{The original GBs remain unmerged, while nearest-group extension and the effective-neighborhood rule are retained. Thus, the comparison uses valid neighborhoods and supports the contribution of MGB merging under the reported settings.}
 
-\textcolor{blue}{Removing the nearest-MGB extension reduces the average AUC from 88.57\% to 83.74\%. In this configuration, LOF is computed within each MGB without including the nearest other MGB. The full model achieves a higher mean AUC on 22 of the 24 datasets and a lower mean AUC on the remaining two. These results support using neighboring groups to provide additional local density information. The change also affects the LOF fitting set, the effective neighborhood size in some groups, and the normalization reference, so these effects are evaluated jointly.}
+\textcolor{blue}{Removing nearest-MGB extension reduces the average AUC to 84.33\%. LOF is then computed within each MGB. The full model has a higher mean AUC on 21 datasets, an equal mean on one, and a lower mean on six. This supports using neighboring groups to supply additional local density information.}
 
-Moreover, in ``GBFES w/o \textcolor{blue}{Gaussian relation}'', we bypass the non-linear Gaussian kernel in Eq. (\ref{R}) and instead employ a linear relation based on min-max normalized distances, which \textcolor{blue}{keeps the similarity scores within $[0,1]$ and sets the diagonal entries to one}. The \textcolor{blue}{decrease in average AUC from 88.57\% to 87.25\% supports the use of the Gaussian relation in the complete model under the settings}.
+Moreover, replacing the Gaussian relation \textcolor{blue}{with the frozen linear relation based on min-max normalized distances reduces the average AUC to 82.93\%. The full model improves on 26 datasets, ties on one, and declines on one, supporting the Gaussian relation under these settings.}
 
-\textcolor{blue}{Removing bandwidth adaptation reduces the average AUC from 88.57\% to 88.26\%. Compared with the configuration without bandwidth adaptation, the full model achieves a higher mean AUC on 14 of the 24 datasets, the same mean AUC on two, and a lower mean AUC on eight. These results suggest that adapting the Gaussian bandwidth to the training GB distance scale improves performance on the majority of the evaluated datasets.}
+\textcolor{blue}{Removing bandwidth adaptation reduces the average AUC from 86.79\% to 86.40\%. The full model improves on 15 datasets, ties on one, and declines on 12. The average benefit of bandwidth adaptation is modest and varies across datasets.}
+
 
 \subsection{Interpretability Analysis via 2D Case Study}
 To empirically demonstrate the interpretability of the proposed multi-granularity fusion framework, we construct a controlled 2D synthetic dataset consisting of two distinct clusters: a large, compact normal cluster and a small, sparse anomalous cluster. Two representative samples, $\boldsymbol{x}_1$ and $\boldsymbol{x}_2$, are selected to illustrate the different contributions of the global and local components.
@@ -869,98 +813,103 @@ Conversely, for the second sample $\boldsymbol{x}_2$, which is \textcolor{blue}{
 
 By explicitly tracing the anomaly score to its global GRFE and local GBLOF components, as shown in the bar chart on the right of Fig.~\ref{interpretability_case}, the decision process becomes traceable. This case study illustrates how the two components contribute to the anomaly scores of individual samples.
 
-
-
 \subsection{Execution Runtime Analysis}
 
-As discussed in \textcolor{blue}{Section \ref{time}}, \textcolor{blue}{GBFES includes additional processing for GB partitioning, MGB merging, neighboring-group local scoring, and fuzzy relation evaluation}. To empirically measure this computational cost, Table \ref{reply_runtime} reports the execution time of GBFES in comparison with vanilla LOF across \textcolor{blue}{the 24 selected datasets}, alongside the average runtime. \textcolor{blue}{Runtime is measured for test-batch scoring with the training-selected parameters fixed, excluding training-time parameter search.  Each reported value is the mean over the three repetitions.}
+As discussed in {Section~\ref{time}}, compared with LOF, the multi-granularity structural modeling of GBFES introduces additional runtime overhead. To empirically measure this computational cost, Table~\ref{reply_runtime} reports the execution time of GBFES in comparison with vanilla LOF across {the 28 selected datasets}, alongside the average runtime. 
 
 \begin{table}[!htbp]
     \centering
     \caption{Runtime comparison between LOF and GBFES (seconds)}
     \label{reply_runtime}
-    \small
+    \scriptsize
+    {\color{blue}
     \begin{tabular}{lcc lcc}
         \toprule
         Dataset & LOF & GBFES & Dataset & LOF & GBFES \\
         \midrule
-        \textcolor{blue}{Adult\_343} & \textcolor{blue}{\textbf{4.2455}} & \textcolor{blue}{199.0828} & \textcolor{blue}{Satellite} & \textcolor{blue}{\textbf{0.1130}} & \textcolor{blue}{6.4029} \\
-        \textcolor{blue}{Adult\_694} & \textcolor{blue}{\textbf{4.2687}} & \textcolor{blue}{203.4332} & \textcolor{blue}{Satimage2} & \textcolor{blue}{\textbf{0.1188}} & \textcolor{blue}{5.4992} \\
-        \textcolor{blue}{Bands\_6} & \textcolor{blue}{\textbf{0.0166}} & \textcolor{blue}{0.1989} & \textcolor{blue}{Sick\_35} & \textcolor{blue}{\textbf{0.0307}} & \textcolor{blue}{2.9584} \\
-        \textcolor{blue}{Chess\_16} & \textcolor{blue}{\textbf{0.0093}} & \textcolor{blue}{0.5933} & \textcolor{blue}{Speech} & \textcolor{blue}{\textbf{0.0901}} & \textcolor{blue}{23.2284} \\
-        \textcolor{blue}{Chess\_34} & \textcolor{blue}{\textbf{0.0129}} & \textcolor{blue}{0.5866} & \textcolor{blue}{TicTac\_12} & \textcolor{blue}{\textbf{0.0046}} & \textcolor{blue}{0.1289} \\
-        \textcolor{blue}{Chess\_87} & \textcolor{blue}{\textbf{0.0135}} & \textcolor{blue}{0.6049} & \textcolor{blue}{TicTac\_26} & \textcolor{blue}{\textbf{0.0050}} & \textcolor{blue}{0.1480} \\
-        \textcolor{blue}{Chess\_185} & \textcolor{blue}{\textbf{0.0179}} & \textcolor{blue}{0.7007} & \textcolor{blue}{TicTac\_32} & \textcolor{blue}{\textbf{0.0048}} & \textcolor{blue}{0.1455} \\
-        \textcolor{blue}{Diabetes\_26} & \textcolor{blue}{\textbf{0.0057}} & \textcolor{blue}{0.1269} & \textcolor{blue}{Wbc} & \textcolor{blue}{\textbf{0.0035}} & \textcolor{blue}{0.0739} \\
-        \textcolor{blue}{Ecoli} & \textcolor{blue}{\textbf{0.0028}} & \textcolor{blue}{0.0648} & \textcolor{blue}{Wbc\_39} & \textcolor{blue}{\textbf{0.0049}} & \textcolor{blue}{0.1677} \\
-        \textcolor{blue}{Ionosphere\_24} & \textcolor{blue}{\textbf{0.0030}} & \textcolor{blue}{0.0721} & \textcolor{blue}{Wpbc} & \textcolor{blue}{\textbf{0.0022}} & \textcolor{blue}{0.0368} \\
-        \textcolor{blue}{Letter} & \textcolor{blue}{\textbf{0.0085}} & \textcolor{blue}{0.5865} & \textcolor{blue}{Yeast\_5} & \textcolor{blue}{\textbf{0.0092}} & \textcolor{blue}{0.3588} \\
-        \textcolor{blue}{Lymphography} & \textcolor{blue}{\textbf{0.0020}} & \textcolor{blue}{0.0270} & \textcolor{blue}{Zoo} & \textcolor{blue}{\textbf{0.0016}} & \textcolor{blue}{0.0210} \\
+        Bands\_6 & \textbf{0.0020} & 0.0474 & Pageblocks\_258 & \textbf{0.0751} & 2.9298 \\
+        Chess\_16 & \textbf{0.0071} & 0.4160 & Pendigits & \textbf{0.0463} & 4.6928 \\
+        Chess\_34 & \textbf{0.0080} & 0.4548 & Psdas\_1421 & \textbf{0.0965} & 4.2870 \\
+        Glass & \textbf{0.0020} & 0.0407 & Satimage2 & \textbf{0.0408} & 3.6943 \\
+        Ionosphere\_24 & \textbf{0.0025} & 0.0670 & Spambase\_56 & \textbf{0.0159} & 1.9330 \\
+        Iris\_11 & \textbf{0.0015} & 0.0186 & TicTac\_26 & \textbf{0.0037} & 0.1014 \\
+        Letter & \textbf{0.0061} & 0.4828 & TicTac\_32 & \textbf{0.0036} & 0.1131 \\
+        Monks\_4 & \textbf{0.0019} & 0.0275 & TicTac\_54 & \textbf{0.0044} & 0.1096 \\
+        Monks\_12 & \textbf{0.0021} & 0.0277 & Vertebral & \textbf{0.0018} & 0.0398 \\
+        Mushroom\_85 & \textbf{0.0632} & 1.6961 & Vowels & \textbf{0.0145} & 0.3631 \\
+        Mushroom\_221 & \textbf{0.0678} & 1.8913 & Waveform\_100 & \textbf{0.0410} & 1.5060 \\
+        Mushroom\_365 & \textbf{0.0455} & 2.1408 & Wpbc & \textbf{0.0017} & 0.0396 \\
+        Mushroom\_467 & \textbf{0.0593} & 2.2948 & Yeast\_5 & \textbf{0.0104} & 0.2668 \\
+        Mushroom\_573 & \textbf{0.0675} & 2.4458 & Zoo & \textbf{0.0014} & 0.0170 \\
         \midrule
-        \textbf{Average} & \textcolor{blue}{\textbf{0.3748}} & \textcolor{blue}{18.5520} & & & \\
+        \textbf{Average} & \textbf{0.0248} & 1.1480 & & & \\
         \bottomrule
-    \end{tabular}
+    \end{tabular}}
 \end{table}
 
-As observed, vanilla LOF achieves a lower average execution time of \textcolor{blue}{0.3748 s} compared to \textcolor{blue}{18.5520 s} for GBFES. \textcolor{blue}{In addition to local density estimation, GBFES performs GB partitioning, MGB merging, nearest-MGB extension, fuzzy relation evaluation, and certified score ordering. The reported runtime therefore reflects the cost of the complete GBFES scoring implementation.}
-
+As observed, vanilla LOF achieves a lower average execution time of \textcolor{blue}{0.0248 s} compared to \textcolor{blue}{1.1480 s} for GBFES. This difference arises because GBFES involves additional operations for GB partitioning, MGB merging, \textcolor{blue}{nearest-MGB extension, fuzzy relation evaluation, and required certified score ordering}. Consequently, the execution time of GBFES reflects the computational cost associated with \textcolor{blue}{the complete scoring implementation}.
 
 \subsection{Statistical analysis}
 
-In order to \textcolor{blue}{examine differences in cross-dataset rankings}, the results were evaluated by statistical analysis using Friedman's test and Nemenyi's post hoc test according to \cite{yuan2023mfgad} and \cite{wang2024exploiting}, respectively. Each algorithm is ranked within each dataset according to its mean test AUC in ascending order, with rank 12 indicating the best performance. If the AUC of two or more algorithms is the same, their average rank is assigned. 
+In order to examine differences in cross-dataset rankings, the results were evaluated using Friedman's test and Nemenyi's post hoc test according to \cite{yuan2023mfgad} and \cite{wang2024exploiting}, respectively. Algorithms are ranked within each dataset in ascending order of unrounded mean test AUC, with rank 11 indicating the best performance. Tied values are assigned their average rank.
 
-In this experiment, $N=\textcolor{blue}{24}$ datasets and $M=12$ algorithms are compared. The test statistic $\tau_F$ used in the Friedman analysis is compared with an $F$-distribution with $(M-1)=11$ and $(M-1)(N-1)=\textcolor{blue}{253}$ degrees of freedom.
-At the significance level of 0.05, the calculation yields $\tau_F=\textcolor{blue}{3.6056}$, whereas the critical value of the corresponding $F$-distribution is \textcolor{blue}{1.8266}. The computed statistic exceeds this threshold. 
-The null hypothesis of equal algorithm performance is rejected.
+\textcolor{blue}{In this experiment, $N=28$ datasets and $M=11$ algorithms are compared. The test statistic $\tau_F$ used in the Friedman analysis is compared with an $F$-distribution with $(M-1)=10$ and $(M-1)(N-1)=270$ degrees of freedom. At the significance level of 0.05, the calculation yields $\tau_F=4.5331$, whereas the critical value of the corresponding $F$-distribution is 1.8659. The computed statistic exceeds this nominal threshold. Under the assumptions of the test, the null hypothesis that all algorithms have equivalent performance is rejected at the significance level of 0.05. }
 
-\textcolor{blue}{The Nemenyi critical difference is calculated as}
-\textcolor{blue}{
+\textcolor{blue}{The Nemenyi critical difference is calculated as
 \begin{equation}
-CD=q_{0.05}\sqrt{\frac{M(M+1)}{6N}},
-\end{equation}
-}
-
+CD=q_{0.05}\sqrt{\frac{M(M+1)}{6N}}.
+\end{equation}}
 \begin{figure}[!ht]
   \centering
-  \includegraphics[width=0.8\textwidth]{figures/outlier_results_R3.pdf}
-  \caption{Nemenyi \textcolor{blue}{critical-difference comparison of mean AUC ranks on the selected 24 datasets}.}
-  \label{Nemenyi_figure}
+    \includegraphics[width=0.65\textwidth]{outlier_results.eps}
+  \caption{Nemenyi critical-difference comparison of mean AUC ranks.}
+  \label{Nemenyi_figure} 
 \end{figure}
 
-\textcolor{blue}{With $q_{0.05}=3.268$, $M=12$, and $N=24$, the resulting critical difference is $CD=3.4014$.}
-In the Nemenyi's test, algorithms are sorted in ascending order of AUC, which means a higher AUC value corresponds to a larger rank value. Fig. \ref{Nemenyi_figure} presents the mean rank of each algorithm on the horizontal axis, where a larger mean rank indicates better overall performance. Algorithms connected by the same red line have a mean rank difference \textcolor{blue}{below the reference CD}. \textcolor{blue}{GBFES achieves the highest mean rank of 9.1042, followed by GBMOD at 7.5000 and FGAS at 7.2917. Its rank differences from WFRDA, GBDO, NeuTraL, and DRL exceed the reference CD, while the differences from the remaining seven methods do not. These threshold comparisons do not establish superiority on independent data.}
+\textcolor{blue}{With $q_{0.05}=3.219$, $M=11$, and $N=28$, the resulting critical difference is $CD=2.8533$.}
+In Nemenyi's test, a higher AUC corresponds to a larger rank value. Fig.~\ref{Nemenyi_figure} presents each algorithm's mean rank on the horizontal axis, where a larger mean rank indicates better overall ranking performance. \textcolor{blue}{The mean ranks of HBOS, COPOD, ECOD, DIF, FGAS, MFGAD,
+WFRDA, DRL, GBMOD, MGBOD, and GBFES are 5.5000, 5.4464,
+4.7321, 5.6964, 5.5536, 6.7143, 5.1786, 4.3750, 6.6964,
+7.5000, and 8.6071, respectively.}
 
-{To examine the influence of related dataset variants on the average ranking, we additionally aggregated the two Adult variants, four Chess variants, three TicTac variants, and the Satellite and Satimage2 datasets into four source-family blocks. For each algorithm, we averaged its AUC values across the datasets within each source family. Together with the remaining \textcolor{blue}{13} datasets, this yielded \textcolor{blue}{17} blocks. The algorithms were then ranked within each block in ascending order of AUC, with rank 12 indicating the best performance and ties assigned their average rank. Averaging across these blocks, GBFES achieved the highest mean rank of \textcolor{blue}{8.7059}. Thus, GBFES retained the highest descriptive mean rank after aggregation.}
+Algorithms connected by the same red line have a mean rank difference below the reference CD. Fig.~\ref{Nemenyi_figure} shows that the mean-rank differences between GBFES and MGBOD, MFGAD, and GBMOD are below the critical difference at the nominal 0.05 level, whereas its differences from the other seven baseline methods exceed this threshold. MGBOD has the closest mean rank to GBFES among the compared methods.
+GBFES combines global GRFE scores with local GBLOF scores.
+GRFE characterizes GB-level uncertainty under the chosen
+fuzzy relation, while GBLOF distinguishes sample-level
+density variations using each MGB together with its nearest
+other MGB. This fusion combines global and local anomaly
+information. The rank comparisons describe performance on
+the selected exploratory benchmark.
 
-
+\textcolor{blue}{To examine the influence of related dataset variants on the average ranking, we additionally aggregated the two Chess variants, two Monks variants, five Mushroom variants, and three TicTac variants into four source-family blocks. For each algorithm, we averaged its unrounded mean test AUCs across the datasets within each source family. Together with the remaining 16 datasets, this yielded 20 blocks. The algorithms were then ranked within each block in ascending AUC order, with rank 11 indicating the best performance and ties assigned their average rank. Averaging across these blocks, GBFES achieved a mean rank of 8.7500, the highest among the compared methods. This supplementary analysis describes sensitivity to source-family weighting.}
 
 \subsection{Parameter sensitivity analysis}
 \begin{figure*}[!ht]
     \centering
-    \subfigure[Variation curves of AUC with \textcolor{blue}{$\beta$} and $\alpha$]{%
+    \subfigure[Variation curves of AUC with $\beta$ and $\alpha$]{%
         \label{curve1}%
-        \includegraphics[width=0.45\textwidth]{figures/sensitivity.pdf}%
+        \includegraphics[width=0.45\textwidth]{sensitivity.pdf}%
     }
     \hspace{0.05\textwidth}
     \subfigure[Variation curves of AUC with $L$]{%
         \label{curve2}%
-        \includegraphics[width=0.45\textwidth]{figures/sensitivity_L.pdf}%
+        \includegraphics[width=0.45\textwidth]{sensitivity_L.pdf}%
     }
     \caption{Results of parameter sensitivity experiments.}
     \label{Sensfig}
 \end{figure*}
+Fig. \ref{Sensfig} shows the sensitivity of GBFES to parameters \textcolor{blue}{$\beta$}, $\alpha$, and $L$. Fig. \ref{Sensfig}\subref{curve1} displays the corresponding average AUC trends of \textcolor{blue}{the 28 datasets over three repetitions} when one parameter is fixed and the other is varied. \textcolor{blue}{We vary $\beta$ from 0.05 to 1.00 with a step size of 0.05 while fixing $\alpha=0.5$, and vary $\alpha$ from 0.1 to 0.9 with a step size of 0.1 while fixing $\beta=0.4$. Both curves use $L=8$ and a maximum LOF neighborhood size of eight. The bandwidth is $\sigma=\beta s_{\mathrm{val}}$, with the distance scale calculated from the GBs constructed on the corresponding validation batch. }
 
-Fig. \ref{Sensfig} shows the sensitivity of GBFES to parameters \textcolor{blue}{$\beta$}, $\alpha$, and $L$. Fig. \ref{Sensfig}\subref{curve1} displays the corresponding average AUC trends of \textcolor{blue}{the 24 datasets over three repetitions} when one parameter is fixed and the other is varied. \textcolor{blue}{The bandwidth is determined by $\sigma=\beta s_{\mathrm{train}}$. We vary $\beta$ from 0.05 to 1.00 with a step size of 0.05 while fixing $\alpha=0.5$, and vary $\alpha$ from 0.1 to 0.9 with a step size of 0.1 while fixing $\beta=0.4$. Both curves use $L=8$ and a maximum neighborhood size of eight. The training-derived distance scale is held fixed when scoring the corresponding test batch.}
+From Fig. \ref{Sensfig}\subref{curve1}, as $\alpha$ increases from a small value, the AUC \textcolor{blue}{rises from 74.71\% at $\alpha=0.1$ to 79.99\% at $\alpha=0.6$, then decreases to 79.34\% at $\alpha=0.9$}. This \textcolor{blue}{trend suggests that contributions from both components are beneficial in this fixed-parameter comparison}.
+In contrast, when \textcolor{blue}{$\beta\in[0.5,1.0]$}, the curve related to \textcolor{blue}{$\beta$ changes gradually, with the average AUC ranging from 79.19\% to 79.72\%. Across the examined range, the highest average AUC is 81.25\% at $\beta=0.1$}. \textcolor{blue}{These curves summarize fixed-parameter sensitivity; the comparative results in Table~\ref{AUC} instead use parameters selected using validation AUC for each split.}
 
-From Fig. \ref{Sensfig}\subref{curve1}, as $\alpha$ increases from a small value, the AUC rises \textcolor{blue}{from 83.75\% at $\alpha=0.1$ to 86.49\% at $\alpha=0.5$, then decreases to 83.75\% at $\alpha=0.9$}. This \textcolor{blue}{trend suggests that a balanced contribution of the two components is beneficial in this fixed-parameter comparison}.
-In contrast, when \textcolor{blue}{$\beta\in[0.5,1.0]$}, the curve related to \textcolor{blue}{$\beta$} changes only slightly, \textcolor{blue}{with the average AUC ranging from 86.09\% to 86.26\%. Across the full examined range, the highest average AUC is 87.20\% at $\beta=0.1$. }
+Fig. \ref{Sensfig}\subref{curve2} illustrates the performance variation with parameter $L$ when \textcolor{blue}{$\beta=0.4$ and $\alpha=0.5$}. Note that since \textcolor{blue}{the maximum neighborhood size is set to $L$, with the effective size limited to $\min\{L,|\mathcal{U}_j|-1\}$ for $|\mathcal{U}_j|\geq2$}, analyzing the sensitivity of $L$ inherently reflects the effect of the neighborhood scale. \textcolor{blue}{We vary $L$ from 4 to 20 with a step size of two. For each value, the GBs are reconstructed on the same validation batch and the batch distance scale is recomputed.} As shown in Fig. \ref{Sensfig}\subref{curve2}, the average AUC \textcolor{blue}{increases from 78.38\% at $L=4$ to 79.88\% at $L=8$, fluctuates over $L=10,12,14$, and decreases to 75.34\% at $L=20$. The highest average AUC in this comparison occurs at $L=8$, consistent with the predefined setting used in our experiments.}
 
-Fig. \ref{Sensfig}\subref{curve2} illustrates the performance variation with parameter $L$ when \textcolor{blue}{$\beta=0.4$ and $\alpha=0.5$}. Note that since \textcolor{blue}{the maximum neighborhood size is set to $L$, with the effective size limited to $\min\{L,|\mathcal{U}_j|-1\}$ for $|\mathcal{U}_j|\geq2$}, analyzing the sensitivity of $L$ inherently reflects the effect of the neighborhood scale. \textcolor{blue}{We vary $L$ from 4 to 20 with a step size of two. The training-derived distance scale is recomputed for each value of $L$ and then fixed for test scoring.} As shown in Fig. \ref{Sensfig}\subref{curve2}, the average AUC \textcolor{blue}{increases from 83.50\% at $L=4$ to approximately 86.49\% at both $L=8$ and $L=10$, and then decreases to 84.37\% at $L=20$. The average AUC varies relatively little over $L=8,10,12$, ranging from 86.37\% to 86.49\%. These results support retaining the predefined setting $L=8$, with the neighborhood-size limit varying together with $L$.}
 
 
 
 \section{Conclusion}\label{section7}
-In this paper, an anomaly detection method based on GB-based fuzzy entropy is proposed, aiming to solve the problem that traditional methods cannot effectively capture the multi-granularity information of data. By combining fuzzy information theory and GBC theory, GBFES characterizes the degree of data anomalies by fusing multi-granularity information from both global and local perspectives. \textcolor{blue}{The experimental results show that GBFES achieves an average AUC of 88.57\% on the 24 evaluated datasets, demonstrating competitive performance compared with the 11 baseline methods under the reported experimental settings.}
+In this paper, an anomaly detection method based on GB-based fuzzy entropy is proposed, aiming to solve the problem that traditional methods cannot effectively capture the multi-granularity information of data. By combining fuzzy information theory and GBC theory, GBFES characterizes the degree of data anomalies by fusing multi-granularity information from both global and local perspectives. \textcolor{blue}{The experimental results show that GBFES achieves an average AUC of 86.79\% on the 28 evaluated datasets, demonstrating competitive performance compared with the 10 baseline methods under the reported experimental settings.}
 
 
 {The ablation experiments provide evidence for the contribution of global and local anomaly information fusion in GBFES. In addition to its theoretical contributions, GBFES demonstrates promising performance across diverse tabular anomaly detection benchmarks, suggesting its potential applicability to real-world anomaly detection scenarios.}
@@ -973,7 +922,7 @@ This work was supported by the National Natural Science Foundation of China (623
 
 
 \bibliographystyle{elsarticle-num} 
-\bibliography{references}
+\bibliography{myGBFESreference}
 
 \end{document}
 

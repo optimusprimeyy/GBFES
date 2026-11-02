@@ -1,0 +1,110 @@
+{
+  "scope": "section6.5 fixed-parameter complete-test scoring runtime only",
+  "datasets": [
+    "bands_band_6_variant1",
+    "chess_nowin_16_variant1",
+    "chess_nowin_34_variant1",
+    "glass",
+    "ionosphere_b_24_variant1",
+    "iris_Irisvirginica_11_variant1",
+    "letter",
+    "monks_0_12_variant1",
+    "monks_0_4_variant1",
+    "mushroom_p_221_variant1",
+    "mushroom_p_365_variant1",
+    "mushroom_p_467_variant1",
+    "mushroom_p_573_variant1",
+    "mushroom_p_85_variant1",
+    "pageblocks_1_258_variant1",
+    "pendigits",
+    "psdas_dropout_1421",
+    "satimage2",
+    "spambase_spam_56_variant1",
+    "tic_tac_toe_negative_26_variant1",
+    "tic_tac_toe_negative_32_variant1",
+    "tic_tac_toe_negative_54_variant1",
+    "vertebral",
+    "vowels",
+    "waveform_0_100_variant1",
+    "wpbc_variant1",
+    "yeast_ERL_5_variant1",
+    "zoo_variant1"
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "expected_measurements": 168,
+  "methods": [
+    "LOF",
+    "GBFES"
+  ],
+  "source_version": "6acb398ca1223092425aba2f26e4261b586456d7e602aeada41cf90cde69f7a0",
+  "pyod": "2.0.6",
+  "data_and_parameters": "November1 archived actual indices/order, full-test-label-selected alpha/beta/actual sigma or LOF k; no parameter search",
+  "preprocessing": "Restore complete-test fitted MinMax statistics before timer. Time raw.copy and frozen boolean-column transform/scatter. No statistic fitting.",
+  "GBFES_includes": [
+    "archived preprocessing transform",
+    "fresh original GB partition with seed+20000 and L8",
+    "original distance geometry and MGB merge",
+    "nearest1 other MGB reference extension",
+    "local LOF kcap8 and localA normalization",
+    "Gaussian global relation/GRFE at archived exact actual sigma",
+    "fusion at archived alpha and mandatory certified ranking"
+  ],
+  "LOF_includes": [
+    "same archived preprocessing transform",
+    "construct PyOD2.0.6 LOF with archived fixed k (effective min(k,n-1)), n_jobs1,noveltyFalse",
+    "fit complete test batch and produce decision_scores_ in original batch order"
+  ],
+  "excludes": [
+    "imports",
+    "input/parameter/statistic loading",
+    "preprocessing statistic fitting",
+    "bandwidth scale fitting",
+    "search",
+    "synthetic warmup",
+    "file I/O",
+    "AUC",
+    "independent checks",
+    "score export"
+  ],
+  "warmup": {
+    "seed": 70923,
+    "shape": [
+      64,
+      4
+    ],
+    "distribution": "numpy default_rng normal",
+    "methods": [
+      "LOF",
+      "GBFES"
+    ],
+    "performed": "both methods before every formal measurement in a fresh worker; no real task data",
+    "L": 8,
+    "k": 8,
+    "alpha": 0.5,
+    "actual_sigma": 0.4
+  },
+  "timer": "time.perf_counter_ns; exactly one scoring function call, nanoseconds retained",
+  "threads": 1,
+  "serial": true,
+  "worker_cpu_affinity": [
+    4
+  ],
+  "order": "datasets alphabetically; seeds42/43/44;42,44 LOF then GBFES;43 GBFES then LOF",
+  "no_score_structure_cache": true,
+  "no_warmup_structure_reuse": true,
+  "no_labels_passed_to_scoring": true,
+  "source_original_geometry_and_numerics_unchanged": true,
+  "kernel_budget_bytes": 55834574848,
+  "score_direction": "native high=anomaly; never select or flip sign using AUC",
+  "timeout_seconds": 3600,
+  "memory": "Linux VmHWM/ru_maxrss reset using /proc/self/clear_refs=5 immediately before formal scoring; read peak immediately after timer and before independent checks; resident peak includes loaded dependencies/raw inputs baseline",
+  "aggregation": "only successful source-identical measurements; dataset mean/sample SD ddof1 over 3 seeds; equal dataset weights28; ratio=meanGBFES/meanLOF",
+  "posthoc_exploratory_datasets": true,
+  "full_test_labels_used_for_original_parameter_selection": true,
+  "other_experiments_not_run": true,
+  "original_paper_not_modified": true
+}

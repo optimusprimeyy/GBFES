@@ -1,6 +1,0 @@
-variant,n_datasets,n_runs,macro_mean_AUC,macro_mean_AUC_percent,sample_std_of_three_seed_macros,macro_std_percent,parameters,interpretation
-full_GBFES,24,72,0.8857181648172315,88.57,0.010515953253395481,1.05,inherit full-D beta/alpha; no retuning,"posthoc exploratory subset, not independent confirmation"
-without_reference,24,72,0.8374172398170079,83.74,0.010660539119311795,1.07,inherit full-D beta/alpha; no retuning,"posthoc exploratory subset, not independent confirmation"
-without_MGB,24,72,0.768866229524768,76.89,0.024940778597856535,2.49,inherit full-D beta/alpha; no retuning,"posthoc exploratory subset, not independent confirmation"
-without_Gaussian,24,72,0.8724559756640273,87.25,0.013945698465554468,1.39,inherit full-D beta/alpha; no retuning,"posthoc exploratory subset, not independent confirmation"
-without_bandwidth_adaptation,24,72,0.8825583396927503,88.26,0.009863307348916004,0.99,"separate sigma/alpha train search,180candidates","posthoc exploratory subset, not independent confirmation"
