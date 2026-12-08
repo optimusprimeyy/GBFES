@@ -1,6 +1,8 @@
 # GBFES
+Sihan Wang, Binbin Sang, Hongmei Chen, Wei Huang, Yeshalem Gezahegn, and Zhong Yuan*, Granular-ball fuzzy entropy based multi-granularity fusion model for anomaly detection, Information Fusion, 105039. (Code)
 
-Granular-Ball Fuzzy Entropy Based Multi-Granularity Fusion Model for Anomaly Detection.
+##Abstract
+ Anomaly detection is a key technique in data analysis. Traditional anomaly detection methods make it challenging to capture the characteristic information of data at different granularities. Although existing granular-ball computing methods are good at handling multi-granularity information, {they mainly focus on granular-ball-level anomalies while overlooking intra-GB anomaly difference across samples.}  To address this limitation, our study proposes a novel granular-ball fuzzy entropy-based multi-granularity fusion anomaly detection method. It defines granular-ball based fuzzy information entropy and related metrics, quantifying the uncertainty of data across multi-granularity levels. Then, the anomaly degree of granular balls is assessed using their relative fuzzy entropies. {Next, similar granular balls are merged, and LOF scores are computed using each merged group and its nearest neighboring group to distinguish sample-level anomalies.} Finally, it derives anomaly scores of samples through a multi-granularity fusion strategy combining global anomaly degrees and local anomaly information.  {Experimental results show that the proposed method achieves competitive performance on multiple datasets.}
 
 ## Repository layout
 
@@ -51,10 +53,3 @@ The paper cohort contains 28 datasets and 11 methods, with split seeds 42/43/44 
 
 The archived shallow results select parameters using AUC on the same evaluation batch used for reporting. This is label-assisted evaluation, not an independent validation/test protocol. The 28 datasets form an exploratory cohort selected after the larger benchmark was inspected. Preserve these distinctions when citing or reproducing the results.
 
-## Reproduction limits
-
-`model/frozen/` and `vendor/archives/` preserve the original scoring and server code. Some imports, caches and paths depend on the original Linux server. Full training orchestration for all 11 methods is not portable in this package, and the separate DIF training entry is not included. Do not run a historical entry as if it were the current paper protocol.
-
-Raw MAT files for all 28 paper datasets are included; schemas and source checksums are listed in `data/schemas/dataset_manifest.csv`. Archived scores, labels, original indices and selected settings are included for all 924 method/dataset/seed runs. Model weights are not included. `results/paper28/runtime/environment.json` records the timing environment separately from the main experiment environment.
-
-Existing manuscript and response files are preserved. This reorganization does not update the accepted text or rerun experiments. Source code is retained with its original attribution; this repository does not grant additional rights over third-party code or datasets.
