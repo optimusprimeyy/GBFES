@@ -1,0 +1,10 @@
+{
+  "method": "DIF",
+  "dataset": "spambase_spam_56_variant1",
+  "seed": 42,
+  "AUC": 0.632852531256405,
+  "AUC_numerator": "49403",
+  "AUC_denominator": "78064",
+  "status": "success",
+  "source_archive": "GBFES_28\u6570\u636e\u96c6_DIF\u7248_AUC\u7ed3\u679c\u5305.zip"
+}

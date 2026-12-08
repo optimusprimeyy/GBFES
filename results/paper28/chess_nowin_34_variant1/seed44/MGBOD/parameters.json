@@ -1,0 +1,13 @@
+{
+  "dataset": "chess_nowin_34_variant1",
+  "method": "MGBOD",
+  "seed": 44,
+  "selected_parameters": {
+    "sigma": 0.4
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "c000872e1c4cade4128f562f24c4a0b2e2f96f9ed0c2dbd1632173871c36b0fe",
+  "preprocessing_file": "预处理/chess_nowin_34_variant1__44.json",
+  "split_file": "划分索引/chess_nowin_34_variant1__44.npz"
+}

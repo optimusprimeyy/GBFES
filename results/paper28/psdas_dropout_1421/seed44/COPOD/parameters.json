@@ -1,0 +1,14 @@
+{
+  "dataset": "psdas_dropout_1421",
+  "method": "COPOD",
+  "seed": 44,
+  "selected_parameters": {
+    "contamination": 0.1,
+    "n_jobs": 1
+  },
+  "selection_source": "fixed_configuration_complete_test_batch",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "a820d37ad11845969e4e604a9df5bafee950cb931cd099024b2e04b81c0a4c98",
+  "preprocessing_file": "预处理/psdas_dropout_1421__44.json",
+  "split_file": "划分索引/psdas_dropout_1421__44.npz"
+}

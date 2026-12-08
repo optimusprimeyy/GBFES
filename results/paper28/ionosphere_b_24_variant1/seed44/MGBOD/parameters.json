@@ -1,0 +1,13 @@
+{
+  "dataset": "ionosphere_b_24_variant1",
+  "method": "MGBOD",
+  "seed": 44,
+  "selected_parameters": {
+    "sigma": 0.5
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "c56b0adff3f2f61c9ed9c3702ed090d7c87ff1d8b8fe5036c81d8cf51cbd8de9",
+  "preprocessing_file": "预处理/ionosphere_b_24_variant1__44.json",
+  "split_file": "划分索引/ionosphere_b_24_variant1__44.npz"
+}

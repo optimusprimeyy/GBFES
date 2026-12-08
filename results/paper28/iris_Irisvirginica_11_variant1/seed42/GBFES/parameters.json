@@ -1,0 +1,19 @@
+{
+  "dataset": "iris_Irisvirginica_11_variant1",
+  "method": "GBFES",
+  "seed": 42,
+  "selected_parameters": {
+    "L": 8,
+    "alpha": 0.7,
+    "beta": 0.05,
+    "effective_sigma_q": "66582299789821685899324424779592329403544765653/1461501637330902918203684832716283019655932542976",
+    "k": 8,
+    "scale_source": "complete_test_batch",
+    "test_batch_distance_scale_q": "18480300564788688156632276932649/20282409603651670423947251286016"
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "ad65abded6b8290a8d53d6a1a146cec01246f000f242d9d689641d51ca8831f3",
+  "preprocessing_file": "预处理/iris_Irisvirginica_11_variant1__42.json",
+  "split_file": "划分索引/iris_Irisvirginica_11_variant1__42.npz"
+}

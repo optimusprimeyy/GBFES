@@ -1,0 +1,13 @@
+{
+  "dataset": "wpbc_variant1",
+  "method": "MFGAD",
+  "seed": 43,
+  "selected_parameters": {
+    "lammda": 0.3
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "50c79f840b0a71b93a1675f899c21b0e80f0f0ffa44cfe3c3d98f83ad9dc1ec5",
+  "preprocessing_file": "预处理/wpbc_variant1__43.json",
+  "split_file": "划分索引/wpbc_variant1__43.npz"
+}

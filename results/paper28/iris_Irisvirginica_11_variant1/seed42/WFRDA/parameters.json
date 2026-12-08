@@ -1,0 +1,13 @@
+{
+  "dataset": "iris_Irisvirginica_11_variant1",
+  "method": "WFRDA",
+  "seed": 42,
+  "selected_parameters": {
+    "sigma": 0.2
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "26df21c865787c2013d3e8647a088c05bdbfcd1e9385f6d87f867460307513a3",
+  "preprocessing_file": "预处理/iris_Irisvirginica_11_variant1__42.json",
+  "split_file": "划分索引/iris_Irisvirginica_11_variant1__42.npz"
+}

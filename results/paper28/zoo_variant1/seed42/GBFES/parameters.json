@@ -1,0 +1,19 @@
+{
+  "dataset": "zoo_variant1",
+  "method": "GBFES",
+  "seed": 42,
+  "selected_parameters": {
+    "L": 8,
+    "alpha": 0.9,
+    "beta": 0.2,
+    "effective_sigma_q": "15389829558750301047076132160221564054124109037/5708990770823839524233143877797980545530986496",
+    "k": 8,
+    "scale_source": "complete_test_batch",
+    "test_batch_distance_scale_q": "4271535780295349136395359785121/316912650057057350374175801344"
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "b14c6597ba628caa0ed42de4b9766786d736945aa02db6ff2ecd801a1fff7b30",
+  "preprocessing_file": "预处理/zoo_variant1__42.json",
+  "split_file": "划分索引/zoo_variant1__42.npz"
+}

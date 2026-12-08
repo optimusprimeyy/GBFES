@@ -1,0 +1,26 @@
+{
+  "dataset": "iris_Irisvirginica_11_variant1",
+  "method": "DIF",
+  "seed": 42,
+  "selected_parameters": {
+    "batch_size": 1000,
+    "contamination": 0.1,
+    "device": "cuda:0",
+    "hidden_activation": "tanh",
+    "hidden_neurons": [
+      500,
+      100
+    ],
+    "max_samples": 256,
+    "n_ensemble": 50,
+    "n_estimators": 6,
+    "random_state": 10042,
+    "representation_dim": 20,
+    "skip_connection": false
+  },
+  "selection_source": "fixed_deep_representation_isolation_forest",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "f1bc735100d1afbac3ef44e2757b1effe17a4c6f61f5932d514d5a01c6be6bd3",
+  "preprocessing_file": "预处理/iris_Irisvirginica_11_variant1__42.json",
+  "split_file": "划分索引/iris_Irisvirginica_11_variant1__42.npz"
+}

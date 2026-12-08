@@ -1,0 +1,13 @@
+{
+  "dataset": "vowels",
+  "method": "GBMOD",
+  "seed": 42,
+  "selected_parameters": {
+    "k": 11
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "8abad431d0fe65249bc2e07e6c92593f32a726bd0cdadc8caa641bc8f4fc3a94",
+  "preprocessing_file": "预处理/vowels__42.json",
+  "split_file": "划分索引/vowels__42.npz"
+}

@@ -1,0 +1,14 @@
+{
+  "dataset": "chess_nowin_34_variant1",
+  "method": "COPOD",
+  "seed": 42,
+  "selected_parameters": {
+    "contamination": 0.1,
+    "n_jobs": 1
+  },
+  "selection_source": "fixed_configuration_complete_test_batch",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "d13b5fcfa4cf278b53bf9d0f1d9154e13753e6b7cc6fbb6b47a490821d5f9a16",
+  "preprocessing_file": "预处理/chess_nowin_34_variant1__42.json",
+  "split_file": "划分索引/chess_nowin_34_variant1__42.npz"
+}

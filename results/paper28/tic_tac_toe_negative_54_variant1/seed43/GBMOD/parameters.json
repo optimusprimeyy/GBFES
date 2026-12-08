@@ -1,0 +1,13 @@
+{
+  "dataset": "tic_tac_toe_negative_54_variant1",
+  "method": "GBMOD",
+  "seed": 43,
+  "selected_parameters": {
+    "k": 10
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "e4e133f83abdb0a1b65ad6532523dc7906499d8e516968b4944fc3f1ec93e8b9",
+  "preprocessing_file": "预处理/tic_tac_toe_negative_54_variant1__43.json",
+  "split_file": "划分索引/tic_tac_toe_negative_54_variant1__43.npz"
+}

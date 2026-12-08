@@ -1,0 +1,19 @@
+{
+  "dataset": "chess_nowin_16_variant1",
+  "method": "GBFES",
+  "seed": 44,
+  "selected_parameters": {
+    "L": 8,
+    "alpha": 0.3,
+    "beta": 0.1,
+    "effective_sigma_q": "89340764654213876287531236045431564236723377109/45671926166590716193865151022383844364247891968",
+    "k": 8,
+    "scale_source": "complete_test_batch",
+    "test_batch_distance_scale_q": "24797043489181400479671329497897/1267650600228229401496703205376"
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "2db497dfd2179bfd31735e3279c51ca0e3e2b9d47a321f3a46fe7173e309aa74",
+  "preprocessing_file": "预处理/chess_nowin_16_variant1__44.json",
+  "split_file": "划分索引/chess_nowin_16_variant1__44.npz"
+}

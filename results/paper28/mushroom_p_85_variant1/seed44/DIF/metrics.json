@@ -1,0 +1,10 @@
+{
+  "method": "DIF",
+  "dataset": "mushroom_p_85_variant1",
+  "seed": 44,
+  "AUC": 0.8380116305077164,
+  "AUC_numerator": "14987",
+  "AUC_denominator": "17884",
+  "status": "success",
+  "source_archive": "GBFES_28\u6570\u636e\u96c6_DIF\u7248_AUC\u7ed3\u679c\u5305.zip"
+}

@@ -1,0 +1,14 @@
+{
+  "dataset": "chess_nowin_16_variant1",
+  "method": "ECOD",
+  "seed": 43,
+  "selected_parameters": {
+    "contamination": 0.1,
+    "n_jobs": 1
+  },
+  "selection_source": "fixed_configuration_complete_test_batch",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "ef81e4ebb7a8f917456264c06c5c02e24cc7fa65a5ebe55f8637eb10b3edf7a1",
+  "preprocessing_file": "预处理/chess_nowin_16_variant1__43.json",
+  "split_file": "划分索引/chess_nowin_16_variant1__43.npz"
+}

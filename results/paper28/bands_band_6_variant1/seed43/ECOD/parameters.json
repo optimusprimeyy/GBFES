@@ -1,0 +1,14 @@
+{
+  "dataset": "bands_band_6_variant1",
+  "method": "ECOD",
+  "seed": 43,
+  "selected_parameters": {
+    "contamination": 0.1,
+    "n_jobs": 1
+  },
+  "selection_source": "fixed_configuration_complete_test_batch",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "cb071c169f74363a78a302beb871759f801f299f170fc1f5d55872f8b59387c3",
+  "preprocessing_file": "预处理/bands_band_6_variant1__43.json",
+  "split_file": "划分索引/bands_band_6_variant1__43.npz"
+}

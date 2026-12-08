@@ -1,0 +1,13 @@
+{
+  "dataset": "pageblocks_1_258_variant1",
+  "method": "GBMOD",
+  "seed": 44,
+  "selected_parameters": {
+    "k": 60
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "58eb852bd20cd0aea66d4b2812eee28a66c87166d6da01943969d744fc6080aa",
+  "preprocessing_file": "预处理/pageblocks_1_258_variant1__44.json",
+  "split_file": "划分索引/pageblocks_1_258_variant1__44.npz"
+}

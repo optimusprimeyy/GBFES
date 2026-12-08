@@ -1,0 +1,13 @@
+{
+  "dataset": "zoo_variant1",
+  "method": "MFGAD",
+  "seed": 44,
+  "selected_parameters": {
+    "lammda": 0.1
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "be84285f3f8de9bc9f1345317e3f6c07a203e2ac66428a9aa6a9c3b95ec26d54",
+  "preprocessing_file": "预处理/zoo_variant1__44.json",
+  "split_file": "划分索引/zoo_variant1__44.npz"
+}

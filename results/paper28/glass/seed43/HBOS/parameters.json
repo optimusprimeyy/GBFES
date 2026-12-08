@@ -1,0 +1,16 @@
+{
+  "dataset": "glass",
+  "method": "HBOS",
+  "seed": 43,
+  "selected_parameters": {
+    "alpha": 0.1,
+    "contamination": 0.1,
+    "n_bins": 10,
+    "tol": 0.5
+  },
+  "selection_source": "complete_test_label_selection",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "a836f2cea9cb0c36642ecb0e4fed026682cc951c4f80200fae75f59c8b6141fc",
+  "preprocessing_file": "预处理/glass__43.json",
+  "split_file": "划分索引/glass__43.npz"
+}

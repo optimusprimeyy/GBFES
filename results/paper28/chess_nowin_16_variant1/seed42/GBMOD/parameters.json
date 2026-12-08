@@ -1,0 +1,13 @@
+{
+  "dataset": "chess_nowin_16_variant1",
+  "method": "GBMOD",
+  "seed": 42,
+  "selected_parameters": {
+    "k": 55
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "1e24c468af057cd0f41f9ac379cb42ee35dd7ec5fc04c48cbc6455f049746665",
+  "preprocessing_file": "预处理/chess_nowin_16_variant1__42.json",
+  "split_file": "划分索引/chess_nowin_16_variant1__42.npz"
+}

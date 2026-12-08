@@ -1,0 +1,16 @@
+{
+  "dataset": "bands_band_6_variant1",
+  "method": "HBOS",
+  "seed": 44,
+  "selected_parameters": {
+    "alpha": 0.1,
+    "contamination": 0.1,
+    "n_bins": 5,
+    "tol": 0.5
+  },
+  "selection_source": "complete_test_label_selection",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "284ff6aaa46ae1cab05353ceb1131b39e20327f941e6ab364e71a6a905b3f2e6",
+  "preprocessing_file": "预处理/bands_band_6_variant1__44.json",
+  "split_file": "划分索引/bands_band_6_variant1__44.npz"
+}

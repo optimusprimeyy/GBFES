@@ -1,0 +1,9 @@
+{
+  "mat_key": "trandata",
+  "features": "All columns except the last",
+  "label": "Last column",
+  "normal_label": 0,
+  "anomaly_label": 1,
+  "missing_raw_datasets": [],
+  "validation": "Dimensions, anomaly counts and all 84 saved split-label arrays verified against raw MAT inputs."
+}

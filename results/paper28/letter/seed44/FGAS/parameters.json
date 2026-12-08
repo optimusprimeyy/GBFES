@@ -1,0 +1,13 @@
+{
+  "dataset": "letter",
+  "method": "FGAS",
+  "seed": 44,
+  "selected_parameters": {
+    "sigma": 0.9
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "3ed254c5cf4b7f6ea0c771f6450e251a1c65e1605e0e48db3d48ebf385446d2c",
+  "preprocessing_file": "预处理/letter__44.json",
+  "split_file": "划分索引/letter__44.npz"
+}

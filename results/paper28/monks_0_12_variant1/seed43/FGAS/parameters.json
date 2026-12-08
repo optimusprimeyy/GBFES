@@ -1,0 +1,13 @@
+{
+  "dataset": "monks_0_12_variant1",
+  "method": "FGAS",
+  "seed": 43,
+  "selected_parameters": {
+    "sigma": 0.0
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "bca49ca3392b40800f7efc23b55d231179f0c976269dc85bf339a4fbb0a1e057",
+  "preprocessing_file": "预处理/monks_0_12_variant1__43.json",
+  "split_file": "划分索引/monks_0_12_variant1__43.npz"
+}

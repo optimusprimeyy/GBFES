@@ -1,0 +1,13 @@
+{
+  "dataset": "waveform_0_100_variant1",
+  "method": "WFRDA",
+  "seed": 42,
+  "selected_parameters": {
+    "sigma": 0.1
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "17d5b0657db0a717c05bb58e960753c38390da85f0b1e21766ef892873f6aef0",
+  "preprocessing_file": "预处理/waveform_0_100_variant1__42.json",
+  "split_file": "划分索引/waveform_0_100_variant1__42.npz"
+}

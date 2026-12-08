@@ -1,0 +1,19 @@
+{
+  "dataset": "vowels",
+  "method": "GBFES",
+  "seed": 44,
+  "selected_parameters": {
+    "L": 8,
+    "alpha": 0.5,
+    "beta": 0.15,
+    "effective_sigma_q": "38489732500743657200768925079130991945432452595/182687704666362864775460604089535377456991567872",
+    "k": 8,
+    "scale_source": "complete_test_batch",
+    "test_batch_distance_scale_q": "7122031205664802489943596366401/5070602400912917605986812821504"
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "d6142e4da7e2676b97ae97339a587e56045940f7bb31a191cc2d7cc6800ddb32",
+  "preprocessing_file": "预处理/vowels__44.json",
+  "split_file": "划分索引/vowels__44.npz"
+}

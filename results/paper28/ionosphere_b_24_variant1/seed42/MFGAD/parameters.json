@@ -1,0 +1,13 @@
+{
+  "dataset": "ionosphere_b_24_variant1",
+  "method": "MFGAD",
+  "seed": 42,
+  "selected_parameters": {
+    "lammda": 1.4
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "cd8053d246e5bb116f4f881dcc489e76c3d34993b7cff21774b10b28aba17655",
+  "preprocessing_file": "预处理/ionosphere_b_24_variant1__42.json",
+  "split_file": "划分索引/ionosphere_b_24_variant1__42.npz"
+}

@@ -1,0 +1,13 @@
+{
+  "dataset": "satimage2",
+  "method": "FGAS",
+  "seed": 44,
+  "selected_parameters": {
+    "sigma": 0.7
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "47296d4ff4b19d0b92f493ac755c384ca06e71fd70db791c0b77c86f5f1faefb",
+  "preprocessing_file": "预处理/satimage2__44.json",
+  "split_file": "划分索引/satimage2__44.npz"
+}

@@ -1,0 +1,10 @@
+{
+  "method": "ECOD",
+  "dataset": "ionosphere_b_24_variant1",
+  "seed": 43,
+  "AUC": 0.9959439528023599,
+  "AUC_numerator": "2701",
+  "AUC_denominator": "2712",
+  "status": "success",
+  "source_archive": "GBFES_28\u6570\u636e\u96c6_DIF\u7248_AUC\u7ed3\u679c\u5305.zip"
+}

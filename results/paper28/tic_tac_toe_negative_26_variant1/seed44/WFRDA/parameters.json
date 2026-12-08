@@ -1,0 +1,13 @@
+{
+  "dataset": "tic_tac_toe_negative_26_variant1",
+  "method": "WFRDA",
+  "seed": 44,
+  "selected_parameters": {
+    "sigma": 0.1
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "6af851d580a3b34daafed9f2033d61a45912cb51fe710dec52968fa8119d348e",
+  "preprocessing_file": "预处理/tic_tac_toe_negative_26_variant1__44.json",
+  "split_file": "划分索引/tic_tac_toe_negative_26_variant1__44.npz"
+}

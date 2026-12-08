@@ -1,0 +1,13 @@
+{
+  "dataset": "chess_nowin_16_variant1",
+  "method": "MGBOD",
+  "seed": 43,
+  "selected_parameters": {
+    "sigma": 0.35
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "c91d11330fd92e69f2b99e83c3e547fcd290409ff2041217aaec1e878cb7644f",
+  "preprocessing_file": "预处理/chess_nowin_16_variant1__43.json",
+  "split_file": "划分索引/chess_nowin_16_variant1__43.npz"
+}

@@ -1,0 +1,13 @@
+{
+  "dataset": "bands_band_6_variant1",
+  "method": "MGBOD",
+  "seed": 43,
+  "selected_parameters": {
+    "sigma": 0.45
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "7bf8f7740083fac126bf5869f662bfc683e2c00df0639bbf2f05ee3d116ba907",
+  "preprocessing_file": "预处理/bands_band_6_variant1__43.json",
+  "split_file": "划分索引/bands_band_6_variant1__43.npz"
+}

@@ -1,0 +1,13 @@
+{
+  "dataset": "psdas_dropout_1421",
+  "method": "WFRDA",
+  "seed": 44,
+  "selected_parameters": {
+    "sigma": 0.3
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "8eee0dc579eebcbb152fb673e10934d5753a4d766d477bdf6b0f015a400136b5",
+  "preprocessing_file": "预处理/psdas_dropout_1421__44.json",
+  "split_file": "划分索引/psdas_dropout_1421__44.npz"
+}

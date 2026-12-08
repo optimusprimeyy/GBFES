@@ -1,0 +1,10 @@
+{
+  "method": "HBOS",
+  "dataset": "mushroom_p_573_variant1",
+  "seed": 42,
+  "AUC": 0.8372940430925222,
+  "AUC_numerator": "5285",
+  "AUC_denominator": "6312",
+  "status": "success",
+  "source_archive": "GBFES_28\u6570\u636e\u96c6_DIF\u7248_AUC\u7ed3\u679c\u5305.zip"
+}

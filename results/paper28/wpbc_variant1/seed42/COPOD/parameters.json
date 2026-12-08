@@ -1,0 +1,14 @@
+{
+  "dataset": "wpbc_variant1",
+  "method": "COPOD",
+  "seed": 42,
+  "selected_parameters": {
+    "contamination": 0.1,
+    "n_jobs": 1
+  },
+  "selection_source": "fixed_configuration_complete_test_batch",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "2b58b5dd70f701feb31d1eb3d42ec5792588b3f1725b13318dc466db0dc82aeb",
+  "preprocessing_file": "预处理/wpbc_variant1__42.json",
+  "split_file": "划分索引/wpbc_variant1__42.npz"
+}

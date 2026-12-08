@@ -1,0 +1,13 @@
+{
+  "dataset": "vowels",
+  "method": "MGBOD",
+  "seed": 42,
+  "selected_parameters": {
+    "sigma": 0.75
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "2fe9063cd276a0e6fffc77f5846e1d4e2c1273e43c06b4d4591faa12b6e8a446",
+  "preprocessing_file": "预处理/vowels__42.json",
+  "split_file": "划分索引/vowels__42.npz"
+}

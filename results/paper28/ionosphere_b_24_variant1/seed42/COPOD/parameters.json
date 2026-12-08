@@ -1,0 +1,14 @@
+{
+  "dataset": "ionosphere_b_24_variant1",
+  "method": "COPOD",
+  "seed": 42,
+  "selected_parameters": {
+    "contamination": 0.1,
+    "n_jobs": 1
+  },
+  "selection_source": "fixed_configuration_complete_test_batch",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "29e44d247a95cec1408291b9616aeedf98b8a650ab6b76191346cb09f6701232",
+  "preprocessing_file": "预处理/ionosphere_b_24_variant1__42.json",
+  "split_file": "划分索引/ionosphere_b_24_variant1__42.npz"
+}

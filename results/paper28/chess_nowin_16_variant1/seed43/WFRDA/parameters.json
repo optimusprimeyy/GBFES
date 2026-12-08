@@ -1,0 +1,13 @@
+{
+  "dataset": "chess_nowin_16_variant1",
+  "method": "WFRDA",
+  "seed": 43,
+  "selected_parameters": {
+    "sigma": 0.1
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "d71c34cbe239fa42d8f3c0a843e32814656fe042c1c047aed34e1b2ae6ec473b",
+  "preprocessing_file": "预处理/chess_nowin_16_variant1__43.json",
+  "split_file": "划分索引/chess_nowin_16_variant1__43.npz"
+}

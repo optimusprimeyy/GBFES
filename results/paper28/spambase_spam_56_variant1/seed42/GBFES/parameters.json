@@ -1,0 +1,19 @@
+{
+  "dataset": "spambase_spam_56_variant1",
+  "method": "GBFES",
+  "seed": 42,
+  "selected_parameters": {
+    "L": 8,
+    "alpha": 0.8,
+    "beta": 1.0,
+    "effective_sigma_q": "54716537247065590896291674963025/81129638414606681695789005144064",
+    "k": 8,
+    "scale_source": "complete_test_batch",
+    "test_batch_distance_scale_q": "54716537247065590896291674963025/81129638414606681695789005144064"
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "b6b9584f72459623bd9996d4f6f986f681cb8eb9698b0b4625677f9eac73d5ef",
+  "preprocessing_file": "预处理/spambase_spam_56_variant1__42.json",
+  "split_file": "划分索引/spambase_spam_56_variant1__42.npz"
+}

@@ -1,0 +1,19 @@
+{
+  "dataset": "waveform_0_100_variant1",
+  "method": "GBFES",
+  "seed": 44,
+  "selected_parameters": {
+    "L": 8,
+    "alpha": 0.8,
+    "beta": 0.2,
+    "effective_sigma_q": "170914264196252730399542091394745364479849937037/365375409332725729550921208179070754913983135744",
+    "k": 8,
+    "scale_source": "complete_test_batch",
+    "test_batch_distance_scale_q": "47438237836886698848252875709121/20282409603651670423947251286016"
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "4289bf689727c78a60b904ac70ee18f44de19d22e1d22631b3bd9a55be310d3c",
+  "preprocessing_file": "预处理/waveform_0_100_variant1__44.json",
+  "split_file": "划分索引/waveform_0_100_variant1__44.npz"
+}

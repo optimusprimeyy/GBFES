@@ -1,0 +1,13 @@
+{
+  "dataset": "vowels",
+  "method": "WFRDA",
+  "seed": 44,
+  "selected_parameters": {
+    "sigma": 0.1
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "04eb790d50594c21ab22e6dd7cf1458030792144a9dd073113c9662eff84b090",
+  "preprocessing_file": "预处理/vowels__44.json",
+  "split_file": "划分索引/vowels__44.npz"
+}

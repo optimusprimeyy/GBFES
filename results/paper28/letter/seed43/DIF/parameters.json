@@ -1,0 +1,26 @@
+{
+  "dataset": "letter",
+  "method": "DIF",
+  "seed": 43,
+  "selected_parameters": {
+    "batch_size": 1000,
+    "contamination": 0.1,
+    "device": "cuda:0",
+    "hidden_activation": "tanh",
+    "hidden_neurons": [
+      500,
+      100
+    ],
+    "max_samples": 256,
+    "n_ensemble": 50,
+    "n_estimators": 6,
+    "random_state": 10043,
+    "representation_dim": 20,
+    "skip_connection": false
+  },
+  "selection_source": "fixed_deep_representation_isolation_forest",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "52567ca105cad263964fddb38d1090020284b971694f5093aaae4d8b4d9cf25c",
+  "preprocessing_file": "预处理/letter__43.json",
+  "split_file": "划分索引/letter__43.npz"
+}

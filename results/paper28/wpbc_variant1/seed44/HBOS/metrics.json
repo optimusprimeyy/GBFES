@@ -1,0 +1,10 @@
+{
+  "method": "HBOS",
+  "dataset": "wpbc_variant1",
+  "seed": 44,
+  "AUC": 0.5828667413213886,
+  "AUC_numerator": "1041",
+  "AUC_denominator": "1786",
+  "status": "success",
+  "source_archive": "GBFES_28\u6570\u636e\u96c6_DIF\u7248_AUC\u7ed3\u679c\u5305.zip"
+}

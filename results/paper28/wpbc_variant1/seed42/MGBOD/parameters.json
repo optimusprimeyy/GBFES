@@ -1,0 +1,13 @@
+{
+  "dataset": "wpbc_variant1",
+  "method": "MGBOD",
+  "seed": 42,
+  "selected_parameters": {
+    "sigma": 1.0
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "ae511c91428d763b807daf9563bd8bd66b6754d421d4f3a4b97ac86af81a8e0f",
+  "preprocessing_file": "预处理/wpbc_variant1__42.json",
+  "split_file": "划分索引/wpbc_variant1__42.npz"
+}

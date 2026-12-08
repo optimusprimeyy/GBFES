@@ -1,0 +1,13 @@
+{
+  "dataset": "pageblocks_1_258_variant1",
+  "method": "WFRDA",
+  "seed": 42,
+  "selected_parameters": {
+    "sigma": 2.0
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "6f564169ea82a30d2b8e1cb5dddbb4fd5cc6c2c2f0561c966f61a4e46b44db5d",
+  "preprocessing_file": "预处理/pageblocks_1_258_variant1__42.json",
+  "split_file": "划分索引/pageblocks_1_258_variant1__42.npz"
+}

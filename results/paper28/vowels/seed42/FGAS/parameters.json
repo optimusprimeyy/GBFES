@@ -1,0 +1,13 @@
+{
+  "dataset": "vowels",
+  "method": "FGAS",
+  "seed": 42,
+  "selected_parameters": {
+    "sigma": 0.65
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "f05f0118cadd41f5bffeebefb75cad86e3ddef6a4204c79db5038a607aeb6f1d",
+  "preprocessing_file": "预处理/vowels__42.json",
+  "split_file": "划分索引/vowels__42.npz"
+}

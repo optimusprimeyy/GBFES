@@ -1,0 +1,13 @@
+{
+  "dataset": "spambase_spam_56_variant1",
+  "method": "WFRDA",
+  "seed": 42,
+  "selected_parameters": {
+    "sigma": 0.1
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "7a950a56bf0ee72f5706160aa518d93545e69b9767dc8c846f6f46f7f5ace6b7",
+  "preprocessing_file": "预处理/spambase_spam_56_variant1__42.json",
+  "split_file": "划分索引/spambase_spam_56_variant1__42.npz"
+}

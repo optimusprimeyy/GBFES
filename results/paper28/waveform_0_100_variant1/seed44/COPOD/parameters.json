@@ -1,0 +1,14 @@
+{
+  "dataset": "waveform_0_100_variant1",
+  "method": "COPOD",
+  "seed": 44,
+  "selected_parameters": {
+    "contamination": 0.1,
+    "n_jobs": 1
+  },
+  "selection_source": "fixed_configuration_complete_test_batch",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "35ae4c92a33b386237b233e47accd9d5244d1b5ebaa57b5d06839c2f6c40d719",
+  "preprocessing_file": "预处理/waveform_0_100_variant1__44.json",
+  "split_file": "划分索引/waveform_0_100_variant1__44.npz"
+}

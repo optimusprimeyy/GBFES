@@ -1,0 +1,13 @@
+{
+  "dataset": "monks_0_4_variant1",
+  "method": "WFRDA",
+  "seed": 44,
+  "selected_parameters": {
+    "sigma": 0.1
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "ec7b30b12742e34a591688313325126d77f9ff465e0cddab470f84f413765ece",
+  "preprocessing_file": "预处理/monks_0_4_variant1__44.json",
+  "split_file": "划分索引/monks_0_4_variant1__44.npz"
+}

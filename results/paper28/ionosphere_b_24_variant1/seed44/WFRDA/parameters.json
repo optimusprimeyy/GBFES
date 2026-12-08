@@ -1,0 +1,13 @@
+{
+  "dataset": "ionosphere_b_24_variant1",
+  "method": "WFRDA",
+  "seed": 44,
+  "selected_parameters": {
+    "sigma": 1.3
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "425a2e2fe7e06306bdad57d7e16fd748ba78546ac61ea77a4bc2111b72561bf3",
+  "preprocessing_file": "预处理/ionosphere_b_24_variant1__44.json",
+  "split_file": "划分索引/ionosphere_b_24_variant1__44.npz"
+}

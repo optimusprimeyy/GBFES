@@ -1,0 +1,13 @@
+{
+  "dataset": "satimage2",
+  "method": "MGBOD",
+  "seed": 44,
+  "selected_parameters": {
+    "sigma": 0.75
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "200f5a84a4e68a32cd4c952f8a8ac2c412abd1df2e7f2a0c429601b98a899576",
+  "preprocessing_file": "预处理/satimage2__44.json",
+  "split_file": "划分索引/satimage2__44.npz"
+}

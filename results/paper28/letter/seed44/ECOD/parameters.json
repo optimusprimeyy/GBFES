@@ -1,0 +1,14 @@
+{
+  "dataset": "letter",
+  "method": "ECOD",
+  "seed": 44,
+  "selected_parameters": {
+    "contamination": 0.1,
+    "n_jobs": 1
+  },
+  "selection_source": "fixed_configuration_complete_test_batch",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "9714dcd2216a79523eb0cf9fe70ae7db4943320219c9f7d2e01c8f348389feab",
+  "preprocessing_file": "预处理/letter__44.json",
+  "split_file": "划分索引/letter__44.npz"
+}

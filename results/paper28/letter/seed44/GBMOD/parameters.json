@@ -1,0 +1,13 @@
+{
+  "dataset": "letter",
+  "method": "GBMOD",
+  "seed": 44,
+  "selected_parameters": {
+    "k": 3
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "fc20f8c0276ce4fa63e5dbf643eb45ade774bb536d376aae7e1231aacaffa10c",
+  "preprocessing_file": "预处理/letter__44.json",
+  "split_file": "划分索引/letter__44.npz"
+}

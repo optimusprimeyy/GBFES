@@ -1,0 +1,86 @@
+{
+  "shallow": {
+    "kind": "minmax",
+    "fit_scope": "complete_test_batch",
+    "fit_samples": 61,
+    "fit_indices_sha256": "fd51aeea241ea22141ddc5326c2cdb60291f78beae5a5b4aad6ef3177b1ef16b",
+    "columns": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "clip": false,
+    "scale_": [
+      1.0303030303030305,
+      1.1428571428571432,
+      1.037037037037037,
+      1.0
+    ],
+    "min_": [
+      -0.030303030303030467,
+      0.0,
+      -0.03703703703703703,
+      0.0
+    ],
+    "data_min_": [
+      0.029411764705882505,
+      0.0,
+      0.035714285714285705,
+      0.0
+    ],
+    "data_max_": [
+      1.0,
+      0.8749999999999998,
+      1.0,
+      1.0
+    ],
+    "data_range_": [
+      0.9705882352941175,
+      0.8749999999999998,
+      0.9642857142857143,
+      1.0
+    ],
+    "n_samples_seen_": 61,
+    "normal_training_used": false,
+    "feature_sha256": "b7071eda57b9da41655665003a047a212984952953deaac19eef180d976f0ea5",
+    "numeric_column_mask": null,
+    "numeric_mask_rule": null
+  },
+  "deep": {
+    "kind": "standard",
+    "fit_scope": "normal_training_only",
+    "fit_samples": 50,
+    "fit_indices_sha256": "fbd8e90c3c7c99805671febe82d27f99fcbcc4838d509eb2ed6903308349d57a",
+    "columns": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "clip": false,
+    "mean_": [
+      0.31529411764705884,
+      0.48916666666666664,
+      0.28714285714285714,
+      0.23916666666666667
+    ],
+    "var_": [
+      0.027164013840830444,
+      0.04172291666666665,
+      0.06707704081632654,
+      0.05366736111111112
+    ],
+    "scale_": [
+      0.16481508984565232,
+      0.2042618825592936,
+      0.2589923566754945,
+      0.23166217022015295
+    ],
+    "n_samples_seen_": 50.0,
+    "normal_training_used": true,
+    "test_features_used_for_fit": false,
+    "transformed_train_sha256": "16983764f2b8e654d0dbbaca3ded989e6f70cd2579a0fd6f350af43cc2050148",
+    "transformed_test_sha256": "564cda8f89766c0216b2ab33020968f97aacab9d2d873ac8428f456a7b7aac42"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "dataset": "bands_band_6_variant1",
+  "method": "WFRDA",
+  "seed": 44,
+  "selected_parameters": {
+    "sigma": 0.5
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "2cddb6004a41e899e6b737e1e64fbd0c9ebdee92322eab9620b113e938ae0b74",
+  "preprocessing_file": "预处理/bands_band_6_variant1__44.json",
+  "split_file": "划分索引/bands_band_6_variant1__44.npz"
+}

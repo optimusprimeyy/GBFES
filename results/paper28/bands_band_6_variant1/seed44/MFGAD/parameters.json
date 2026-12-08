@@ -1,0 +1,13 @@
+{
+  "dataset": "bands_band_6_variant1",
+  "method": "MFGAD",
+  "seed": 44,
+  "selected_parameters": {
+    "lammda": 1.1
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "b083990ac803c551a685dc3332396a7219c11ad4c77f66bf23c955948a0f115e",
+  "preprocessing_file": "预处理/bands_band_6_variant1__44.json",
+  "split_file": "划分索引/bands_band_6_variant1__44.npz"
+}

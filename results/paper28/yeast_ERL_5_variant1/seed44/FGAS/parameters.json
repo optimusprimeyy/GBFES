@@ -1,0 +1,13 @@
+{
+  "dataset": "yeast_ERL_5_variant1",
+  "method": "FGAS",
+  "seed": 44,
+  "selected_parameters": {
+    "sigma": 0.95
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "21bca7cbabf61989f1324718842189dc5bdfb5250203fe65041273dab9090058",
+  "preprocessing_file": "预处理/yeast_ERL_5_variant1__44.json",
+  "split_file": "划分索引/yeast_ERL_5_variant1__44.npz"
+}

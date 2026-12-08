@@ -1,0 +1,106 @@
+{
+  "shallow": {
+    "kind": "minmax",
+    "fit_scope": "complete_test_batch",
+    "fit_samples": 118,
+    "fit_indices_sha256": "daa392e5b31b48a8e7d8138ff83edd3ed7b0af5553befb293c117a8d8838f760",
+    "columns": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "clip": false,
+    "scale_": [
+      0.5,
+      0.5,
+      1.0,
+      0.5,
+      0.3333333333333333,
+      1.0
+    ],
+    "min_": [
+      -0.5,
+      -0.5,
+      -1.0,
+      -0.5,
+      -0.3333333333333333,
+      -1.0
+    ],
+    "data_min_": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "data_max_": [
+      3.0,
+      3.0,
+      2.0,
+      3.0,
+      4.0,
+      2.0
+    ],
+    "data_range_": [
+      2.0,
+      2.0,
+      1.0,
+      2.0,
+      3.0,
+      1.0
+    ],
+    "n_samples_seen_": 118,
+    "normal_training_used": false,
+    "feature_sha256": "e8eadbb2f42d5049de8f0be800c73fcaa90d08a42659aa5ee17b29792e7cfcc7",
+    "numeric_column_mask": null,
+    "numeric_mask_rule": null
+  },
+  "deep": {
+    "kind": "standard",
+    "fit_scope": "normal_training_only",
+    "fit_samples": 114,
+    "fit_indices_sha256": "cbda119a7a3b9f33c7eb104818a795dc8c2f19e51fa13f97a636c6acce0d46a9",
+    "columns": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "clip": false,
+    "mean_": [
+      1.9473684210526316,
+      1.5789473684210527,
+      1.5,
+      1.9298245614035088,
+      1.9649122807017543,
+      1.5175438596491229
+    ],
+    "var_": [
+      0.6112650046168051,
+      0.31394275161588187,
+      0.25,
+      0.6968297937827024,
+      0.6478916589719913,
+      0.24969221298861194
+    ],
+    "scale_": [
+      0.7818343843914803,
+      0.5603059446551338,
+      0.5,
+      0.8347633160259873,
+      0.8049171752248745,
+      0.49969211819740755
+    ],
+    "n_samples_seen_": 114.0,
+    "normal_training_used": true,
+    "test_features_used_for_fit": false,
+    "transformed_train_sha256": "7fccc8261e731d182522987518497573a218217b04d710e555fc206e3df9c690",
+    "transformed_test_sha256": "7e5fd1b86460819835f08d39256bd8bfff537b87cd8c77b9c7412aca4394d015"
+  }
+}

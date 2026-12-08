@@ -1,0 +1,16 @@
+{
+  "dataset": "vowels",
+  "method": "HBOS",
+  "seed": 43,
+  "selected_parameters": {
+    "alpha": 0.1,
+    "contamination": 0.1,
+    "n_bins": 30,
+    "tol": 0.5
+  },
+  "selection_source": "complete_test_label_selection",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "aaddfbea23ebf9c259295ed9ee848d71d7d5597b710cbc045b89fad83e367bf6",
+  "preprocessing_file": "预处理/vowels__43.json",
+  "split_file": "划分索引/vowels__43.npz"
+}

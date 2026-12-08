@@ -1,0 +1,86 @@
+{
+  "shallow": {
+    "kind": "minmax",
+    "fit_scope": "complete_test_batch",
+    "fit_samples": 61,
+    "fit_indices_sha256": "67fda7c3d90f913257d2ea0c2b97484f06ef77b1a88d7cb7f8387f666483948f",
+    "columns": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "clip": false,
+    "scale_": [
+      1.0303030303030305,
+      1.4117647058823528,
+      1.0,
+      1.0
+    ],
+    "min_": [
+      -0.030303030303030467,
+      -0.17647058823529396,
+      0.0,
+      0.0
+    ],
+    "data_min_": [
+      0.029411764705882505,
+      0.1249999999999999,
+      0.0,
+      0.0
+    ],
+    "data_max_": [
+      1.0,
+      0.8333333333333333,
+      1.0,
+      1.0
+    ],
+    "data_range_": [
+      0.9705882352941175,
+      0.7083333333333334,
+      1.0,
+      1.0
+    ],
+    "n_samples_seen_": 61,
+    "normal_training_used": false,
+    "feature_sha256": "07db6d7525395611a9e199f97273bcedaba26efb7117107bc7fd4679be7ba9a1",
+    "numeric_column_mask": null,
+    "numeric_mask_rule": null
+  },
+  "deep": {
+    "kind": "standard",
+    "fit_scope": "normal_training_only",
+    "fit_samples": 50,
+    "fit_indices_sha256": "620245868daaa4dbf9a9477464b2bfb9a9c03d3df5b6e64356448b7d546f3d1b",
+    "columns": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "clip": false,
+    "mean_": [
+      0.33764705882352936,
+      0.4658333333333332,
+      0.3235714285714286,
+      0.27416666666666667
+    ],
+    "var_": [
+      0.033087889273356395,
+      0.05108958333333332,
+      0.06559489795918366,
+      0.05417291666666666
+    ],
+    "scale_": [
+      0.18190076765466492,
+      0.2260300496246756,
+      0.25611500924230046,
+      0.23275076082940452
+    ],
+    "n_samples_seen_": 50.0,
+    "normal_training_used": true,
+    "test_features_used_for_fit": false,
+    "transformed_train_sha256": "4b79be6d22a86bb822fdcd04b3e7f8c50244aab9276d2e94603616cd6fede26c",
+    "transformed_test_sha256": "e2ee2516c9c2c16b0365d175cb7feff8457969a4bae3c79e762080674f2a1273"
+  }
+}

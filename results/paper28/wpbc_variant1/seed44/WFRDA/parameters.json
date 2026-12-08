@@ -1,0 +1,13 @@
+{
+  "dataset": "wpbc_variant1",
+  "method": "WFRDA",
+  "seed": 44,
+  "selected_parameters": {
+    "sigma": 0.1
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "63ab10940cd126b6a04e433a49699a0c6cca12c2adf6520d67ad34b306c41471",
+  "preprocessing_file": "预处理/wpbc_variant1__44.json",
+  "split_file": "划分索引/wpbc_variant1__44.npz"
+}

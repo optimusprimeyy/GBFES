@@ -1,0 +1,13 @@
+{
+  "dataset": "pendigits",
+  "method": "WFRDA",
+  "seed": 44,
+  "selected_parameters": {
+    "sigma": 0.6
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "39f223339076677f8dcbb26c4478a89fda81c436a4ce552dece3430f53a91a78",
+  "preprocessing_file": "预处理/pendigits__44.json",
+  "split_file": "划分索引/pendigits__44.npz"
+}

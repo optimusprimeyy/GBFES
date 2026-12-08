@@ -1,0 +1,19 @@
+{
+  "dataset": "mushroom_p_573_variant1",
+  "method": "GBFES",
+  "seed": 43,
+  "selected_parameters": {
+    "L": 8,
+    "alpha": 0.9,
+    "beta": 0.05,
+    "effective_sigma_q": "43515684988820592778722818481742057534060202881/182687704666362864775460604089535377456991567872",
+    "k": 8,
+    "scale_source": "complete_test_batch",
+    "test_batch_distance_scale_q": "12078028851730979277045177104773/2535301200456458802993406410752"
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "3972deec24245eb050122a8d835698b0623aab4db8317653569da035072ea91e",
+  "preprocessing_file": "预处理/mushroom_p_573_variant1__43.json",
+  "split_file": "划分索引/mushroom_p_573_variant1__43.npz"
+}

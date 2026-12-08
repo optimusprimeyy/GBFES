@@ -1,0 +1,19 @@
+{
+  "dataset": "letter",
+  "method": "GBFES",
+  "seed": 42,
+  "selected_parameters": {
+    "L": 8,
+    "alpha": 0.1,
+    "beta": 0.1,
+    "effective_sigma_q": "84692865363820139806119725306302115719725199865/182687704666362864775460604089535377456991567872",
+    "k": 8,
+    "scale_source": "complete_test_batch",
+    "test_batch_distance_scale_q": "23506992287097887324365604846045/5070602400912917605986812821504"
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "62ccbbeca22039bd007f081e1de50a8bbbce4f73ba592488c9a89877ae3897d8",
+  "preprocessing_file": "预处理/letter__42.json",
+  "split_file": "划分索引/letter__42.npz"
+}

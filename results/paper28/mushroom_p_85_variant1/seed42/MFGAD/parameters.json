@@ -1,0 +1,13 @@
+{
+  "dataset": "mushroom_p_85_variant1",
+  "method": "MFGAD",
+  "seed": 42,
+  "selected_parameters": {
+    "lammda": 0.1
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "10785c1d28abdcaa8b22370226f4fa400f891559a380bd19da88925856f24f6c",
+  "preprocessing_file": "预处理/mushroom_p_85_variant1__42.json",
+  "split_file": "划分索引/mushroom_p_85_variant1__42.npz"
+}

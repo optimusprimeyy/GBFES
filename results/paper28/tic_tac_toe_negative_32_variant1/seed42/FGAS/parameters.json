@@ -1,0 +1,13 @@
+{
+  "dataset": "tic_tac_toe_negative_32_variant1",
+  "method": "FGAS",
+  "seed": 42,
+  "selected_parameters": {
+    "sigma": 0.0
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "bfd5374ecf26e0f6fc47c1e04369fc41c8df2e552543a4ad2dc4d5e53ddcc0b1",
+  "preprocessing_file": "预处理/tic_tac_toe_negative_32_variant1__42.json",
+  "split_file": "划分索引/tic_tac_toe_negative_32_variant1__42.npz"
+}

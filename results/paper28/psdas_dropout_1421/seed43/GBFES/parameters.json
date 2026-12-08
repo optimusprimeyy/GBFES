@@ -1,0 +1,19 @@
+{
+  "dataset": "psdas_dropout_1421",
+  "method": "GBFES",
+  "seed": 43,
+  "selected_parameters": {
+    "L": 8,
+    "alpha": 0.9,
+    "beta": 0.1,
+    "effective_sigma_q": "311393627937909867157759556369701922938302415013/365375409332725729550921208179070754913983135744",
+    "k": 8,
+    "scale_source": "complete_test_batch",
+    "test_batch_distance_scale_q": "86429093864556730228959841993529/10141204801825835211973625643008"
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "612e43e82eee3a4e531a9a5d5939c7fa2591c39866b286d02718fe6167958273",
+  "preprocessing_file": "预处理/psdas_dropout_1421__43.json",
+  "split_file": "划分索引/psdas_dropout_1421__43.npz"
+}

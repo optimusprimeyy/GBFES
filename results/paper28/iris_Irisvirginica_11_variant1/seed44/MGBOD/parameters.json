@@ -1,0 +1,13 @@
+{
+  "dataset": "iris_Irisvirginica_11_variant1",
+  "method": "MGBOD",
+  "seed": 44,
+  "selected_parameters": {
+    "sigma": 0.9
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "9fe4b993727be0257e68daeeb7701301e78d2fb3150ba16fbf7a23da8635571d",
+  "preprocessing_file": "预处理/iris_Irisvirginica_11_variant1__44.json",
+  "split_file": "划分索引/iris_Irisvirginica_11_variant1__44.npz"
+}

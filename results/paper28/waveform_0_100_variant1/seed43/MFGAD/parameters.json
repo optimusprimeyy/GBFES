@@ -1,0 +1,13 @@
+{
+  "dataset": "waveform_0_100_variant1",
+  "method": "MFGAD",
+  "seed": 43,
+  "selected_parameters": {
+    "lammda": 1.5
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "4362f167d70deee164687aa940e1068bb596c90836576bb9a3c12c81775e09c1",
+  "preprocessing_file": "预处理/waveform_0_100_variant1__43.json",
+  "split_file": "划分索引/waveform_0_100_variant1__43.npz"
+}

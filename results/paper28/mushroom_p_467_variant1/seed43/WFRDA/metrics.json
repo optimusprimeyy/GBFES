@@ -1,0 +1,10 @@
+{
+  "method": "WFRDA",
+  "dataset": "mushroom_p_467_variant1",
+  "seed": 43,
+  "AUC": 0.8753602804080736,
+  "AUC_numerator": "860101",
+  "AUC_denominator": "982568",
+  "status": "success",
+  "source_archive": "GBFES_28\u6570\u636e\u96c6_DIF\u7248_AUC\u7ed3\u679c\u5305.zip"
+}

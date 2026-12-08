@@ -1,0 +1,10 @@
+{
+  "method": "GBFES",
+  "dataset": "tic_tac_toe_negative_54_variant1",
+  "seed": 43,
+  "AUC": 0.8111466098686546,
+  "AUC_numerator": "2285",
+  "AUC_denominator": "2817",
+  "status": "success",
+  "source_archive": "GBFES_28\u6570\u636e\u96c6_DIF\u7248_AUC\u7ed3\u679c\u5305.zip"
+}

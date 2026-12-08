@@ -1,0 +1,16 @@
+{
+  "dataset": "wpbc_variant1",
+  "method": "HBOS",
+  "seed": 43,
+  "selected_parameters": {
+    "alpha": 0.1,
+    "contamination": 0.1,
+    "n_bins": 10,
+    "tol": 0.5
+  },
+  "selection_source": "complete_test_label_selection",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "fa7cf92b8006b2eef3e2df87664ea16025d79f6b1ca743ad35776cb0491217fb",
+  "preprocessing_file": "预处理/wpbc_variant1__43.json",
+  "split_file": "划分索引/wpbc_variant1__43.npz"
+}

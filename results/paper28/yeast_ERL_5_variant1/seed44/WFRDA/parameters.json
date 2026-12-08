@@ -1,0 +1,13 @@
+{
+  "dataset": "yeast_ERL_5_variant1",
+  "method": "WFRDA",
+  "seed": 44,
+  "selected_parameters": {
+    "sigma": 1.0
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "243857bfdf47ab616e7bc99e27c9b799e1371d50ea3389fabce3c0b362c909ce",
+  "preprocessing_file": "预处理/yeast_ERL_5_variant1__44.json",
+  "split_file": "划分索引/yeast_ERL_5_variant1__44.npz"
+}

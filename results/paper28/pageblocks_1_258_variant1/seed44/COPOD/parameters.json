@@ -1,0 +1,14 @@
+{
+  "dataset": "pageblocks_1_258_variant1",
+  "method": "COPOD",
+  "seed": 44,
+  "selected_parameters": {
+    "contamination": 0.1,
+    "n_jobs": 1
+  },
+  "selection_source": "fixed_configuration_complete_test_batch",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "d746780d17fe183435355519092557aa88e3cb58c967e2e828ba909d4b9e26f8",
+  "preprocessing_file": "预处理/pageblocks_1_258_variant1__44.json",
+  "split_file": "划分索引/pageblocks_1_258_variant1__44.npz"
+}

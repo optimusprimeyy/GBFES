@@ -1,0 +1,13 @@
+{
+  "dataset": "satimage2",
+  "method": "WFRDA",
+  "seed": 44,
+  "selected_parameters": {
+    "sigma": 0.8
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "e38558d50aa932b6f2c571f03133d5c3861b8bc9788feb75dc2157864785f22a",
+  "preprocessing_file": "预处理/satimage2__44.json",
+  "split_file": "划分索引/satimage2__44.npz"
+}

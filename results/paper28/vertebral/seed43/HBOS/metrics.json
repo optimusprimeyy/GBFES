@@ -1,0 +1,10 @@
+{
+  "method": "HBOS",
+  "dataset": "vertebral",
+  "seed": 43,
+  "AUC": 0.32634920634920633,
+  "AUC_numerator": "514",
+  "AUC_denominator": "1575",
+  "status": "success",
+  "source_archive": "GBFES_28\u6570\u636e\u96c6_DIF\u7248_AUC\u7ed3\u679c\u5305.zip"
+}

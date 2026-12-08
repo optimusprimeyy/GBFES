@@ -1,0 +1,14 @@
+{
+  "dataset": "mushroom_p_573_variant1",
+  "method": "COPOD",
+  "seed": 42,
+  "selected_parameters": {
+    "contamination": 0.1,
+    "n_jobs": 1
+  },
+  "selection_source": "fixed_configuration_complete_test_batch",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "c92f7f56baf25ab7ed941fdda9e92f10fc3829dfb4ba6a802a5fe1de520cddbc",
+  "preprocessing_file": "预处理/mushroom_p_573_variant1__42.json",
+  "split_file": "划分索引/mushroom_p_573_variant1__42.npz"
+}

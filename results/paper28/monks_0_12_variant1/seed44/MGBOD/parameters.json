@@ -1,0 +1,13 @@
+{
+  "dataset": "monks_0_12_variant1",
+  "method": "MGBOD",
+  "seed": 44,
+  "selected_parameters": {
+    "sigma": 0.6
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "4a5028b09c1d0ab614d88d76e62ec59b8f9dc4268e445e655bc4d3f70d08ed15",
+  "preprocessing_file": "预处理/monks_0_12_variant1__44.json",
+  "split_file": "划分索引/monks_0_12_variant1__44.npz"
+}

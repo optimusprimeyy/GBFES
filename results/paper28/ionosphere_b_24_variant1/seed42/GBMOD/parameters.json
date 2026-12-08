@@ -1,0 +1,13 @@
+{
+  "dataset": "ionosphere_b_24_variant1",
+  "method": "GBMOD",
+  "seed": 42,
+  "selected_parameters": {
+    "k": 3
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "59166daac1efb6f3af13d0d26a568d9d15304a6cf3bcba3f4cc60ecfb985957c",
+  "preprocessing_file": "预处理/ionosphere_b_24_variant1__42.json",
+  "split_file": "划分索引/ionosphere_b_24_variant1__42.npz"
+}

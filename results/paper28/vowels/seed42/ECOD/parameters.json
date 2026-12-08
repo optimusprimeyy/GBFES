@@ -1,0 +1,14 @@
+{
+  "dataset": "vowels",
+  "method": "ECOD",
+  "seed": 42,
+  "selected_parameters": {
+    "contamination": 0.1,
+    "n_jobs": 1
+  },
+  "selection_source": "fixed_configuration_complete_test_batch",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "f9504c4dc01ea612fa557061987a2a7e0c694e5dc2cda67f66e34cf47c38488d",
+  "preprocessing_file": "预处理/vowels__42.json",
+  "split_file": "划分索引/vowels__42.npz"
+}

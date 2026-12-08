@@ -1,0 +1,13 @@
+{
+  "dataset": "psdas_dropout_1421",
+  "method": "MFGAD",
+  "seed": 43,
+  "selected_parameters": {
+    "lammda": 1.4
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "8a2f829a74f015ee598c69145084d4a73cbb068a3b3ff10e62199e97df45e230",
+  "preprocessing_file": "预处理/psdas_dropout_1421__43.json",
+  "split_file": "划分索引/psdas_dropout_1421__43.npz"
+}

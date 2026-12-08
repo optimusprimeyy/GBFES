@@ -1,0 +1,13 @@
+{
+  "dataset": "mushroom_p_221_variant1",
+  "method": "WFRDA",
+  "seed": 44,
+  "selected_parameters": {
+    "sigma": 0.1
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "ec44a5d251efb1453d4a819762ae157067d07bfa702db3d6f54481203e350dfb",
+  "preprocessing_file": "预处理/mushroom_p_221_variant1__44.json",
+  "split_file": "划分索引/mushroom_p_221_variant1__44.npz"
+}

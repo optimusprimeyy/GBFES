@@ -1,0 +1,13 @@
+{
+  "dataset": "tic_tac_toe_negative_54_variant1",
+  "method": "MFGAD",
+  "seed": 43,
+  "selected_parameters": {
+    "lammda": 0.1
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "49d95d80f72e33ebc140955fb836a6133a32593b1991bcdbbb9925db235c0eb6",
+  "preprocessing_file": "预处理/tic_tac_toe_negative_54_variant1__43.json",
+  "split_file": "划分索引/tic_tac_toe_negative_54_variant1__43.npz"
+}

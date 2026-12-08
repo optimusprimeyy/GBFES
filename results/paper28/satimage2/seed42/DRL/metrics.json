@@ -1,0 +1,10 @@
+{
+  "method": "DRL",
+  "dataset": "satimage2",
+  "seed": 42,
+  "AUC": 0.967973226659328,
+  "AUC_numerator": "196969",
+  "AUC_denominator": "203486",
+  "status": "success",
+  "source_archive": "GBFES_\u65b0\u589e\u4e24\u6570\u636e\u96c6_\u7ed3\u679c\u5305.zip"
+}

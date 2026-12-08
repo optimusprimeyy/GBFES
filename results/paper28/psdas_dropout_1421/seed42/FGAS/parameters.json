@@ -1,0 +1,13 @@
+{
+  "dataset": "psdas_dropout_1421",
+  "method": "FGAS",
+  "seed": 42,
+  "selected_parameters": {
+    "sigma": 0.45
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "b9fe7346ad33ea5015e5e5a0661a1b65c9591f6f824b801fa4ca965ce9d15b3b",
+  "preprocessing_file": "预处理/psdas_dropout_1421__42.json",
+  "split_file": "划分索引/psdas_dropout_1421__42.npz"
+}

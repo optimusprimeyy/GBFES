@@ -1,0 +1,14 @@
+{
+  "dataset": "vertebral",
+  "method": "COPOD",
+  "seed": 42,
+  "selected_parameters": {
+    "contamination": 0.1,
+    "n_jobs": 1
+  },
+  "selection_source": "fixed_configuration_complete_test_batch",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "03305b33db32cfd0658b1ae2117f48e9c93087869f3cfd9e2cfdae8cf2ca0766",
+  "preprocessing_file": "预处理/vertebral__42.json",
+  "split_file": "划分索引/vertebral__42.npz"
+}

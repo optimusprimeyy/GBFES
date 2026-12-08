@@ -1,0 +1,10 @@
+{
+  "method": "MFGAD",
+  "dataset": "vowels",
+  "seed": 44,
+  "AUC": 0.7251209103840682,
+  "AUC_numerator": "12744",
+  "AUC_denominator": "17575",
+  "status": "success",
+  "source_archive": "GBFES_28\u6570\u636e\u96c6_DIF\u7248_AUC\u7ed3\u679c\u5305.zip"
+}

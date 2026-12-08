@@ -1,0 +1,13 @@
+{
+  "dataset": "spambase_spam_56_variant1",
+  "method": "FGAS",
+  "seed": 42,
+  "selected_parameters": {
+    "sigma": 0.9
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "742391d3a3880a89d8ecdcadb9013e029cfa10a0f624e5993295943f35a7a664",
+  "preprocessing_file": "预处理/spambase_spam_56_variant1__42.json",
+  "split_file": "划分索引/spambase_spam_56_variant1__42.npz"
+}

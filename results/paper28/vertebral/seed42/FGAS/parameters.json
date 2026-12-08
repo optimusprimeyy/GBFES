@@ -1,0 +1,13 @@
+{
+  "dataset": "vertebral",
+  "method": "FGAS",
+  "seed": 42,
+  "selected_parameters": {
+    "sigma": 1.0
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "e03e8cae2a5f7c6802d562b488c6a423f0959b26e010cce1fd6d798c545d2205",
+  "preprocessing_file": "预处理/vertebral__42.json",
+  "split_file": "划分索引/vertebral__42.npz"
+}

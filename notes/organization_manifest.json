@@ -1,0 +1,24 @@
+{
+  "source_repository": "D:\\sihanwang\\GBFES\\GBFES_INFFUS_R3\\GITHUB\\GBFES",
+  "source_archives": [
+    {
+      "file": "GBFES_28数据集_DIF版_AUC结果包.zip",
+      "sha256": "af2b23d4249108cd9edd56e3ab7cd2e6545ecb05e4dd3c3a634a9b80e2165af3"
+    },
+    {
+      "file": "GBFES_新增两数据集_结果包.zip",
+      "sha256": "46d5187bf505f2fc88203d9652ff93adbacc4fefe86aba1d02f27d3dbd6f83b4"
+    }
+  ],
+  "runs": 924,
+  "datasets": 28,
+  "methods": 11,
+  "raw_mat_files": 28,
+  "available_paper_raw_datasets": 28,
+  "preserved_code": "vendor/archives",
+  "model_source": "code/current28/main_snapshot/runtime/gbfes",
+  "paper_and_response": "Preserved; no edits",
+  "execution": "No experiments rerun",
+  "raw_data_source": "D:\\sihanwang\\GBFES\\对比方法\\datasets",
+  "raw_input_validation": "All dimensions/counts and 84 label/index partitions verified"
+}

@@ -1,0 +1,19 @@
+{
+  "dataset": "pendigits",
+  "method": "GBFES",
+  "seed": 43,
+  "selected_parameters": {
+    "L": 8,
+    "alpha": 0.9,
+    "beta": 1.0,
+    "effective_sigma_q": "5118172830670507476165363609/1237940039285380274899124224",
+    "k": 8,
+    "scale_source": "complete_test_batch",
+    "test_batch_distance_scale_q": "5118172830670507476165363609/1237940039285380274899124224"
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "8922943a31107f4aa1f96d842d22ac58ed468027184092896acb0e74f678f55c",
+  "preprocessing_file": "预处理/pendigits__43.json",
+  "split_file": "划分索引/pendigits__43.npz"
+}

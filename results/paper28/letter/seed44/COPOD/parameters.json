@@ -1,0 +1,14 @@
+{
+  "dataset": "letter",
+  "method": "COPOD",
+  "seed": 44,
+  "selected_parameters": {
+    "contamination": 0.1,
+    "n_jobs": 1
+  },
+  "selection_source": "fixed_configuration_complete_test_batch",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "6cff4f1afc4c0d46a71ea4ca3ee7c2f13aa55c5d3935b61160623025d272d443",
+  "preprocessing_file": "预处理/letter__44.json",
+  "split_file": "划分索引/letter__44.npz"
+}

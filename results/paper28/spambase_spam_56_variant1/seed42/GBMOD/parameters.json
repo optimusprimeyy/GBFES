@@ -1,0 +1,13 @@
+{
+  "dataset": "spambase_spam_56_variant1",
+  "method": "GBMOD",
+  "seed": 42,
+  "selected_parameters": {
+    "k": 2
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "8615d08352a17942f866cc7fe0d1b4f23caec58c1790829ed1e5bb5a831db56e",
+  "preprocessing_file": "预处理/spambase_spam_56_variant1__42.json",
+  "split_file": "划分索引/spambase_spam_56_variant1__42.npz"
+}

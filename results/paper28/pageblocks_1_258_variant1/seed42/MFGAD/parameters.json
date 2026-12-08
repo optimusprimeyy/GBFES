@@ -1,0 +1,13 @@
+{
+  "dataset": "pageblocks_1_258_variant1",
+  "method": "MFGAD",
+  "seed": 42,
+  "selected_parameters": {
+    "lammda": 2.0
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "51e5b82011761d0f8d2848acb830fb0b9018db7a6f1e23383f65f85586cfc665",
+  "preprocessing_file": "预处理/pageblocks_1_258_variant1__42.json",
+  "split_file": "划分索引/pageblocks_1_258_variant1__42.npz"
+}

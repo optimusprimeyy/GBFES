@@ -1,0 +1,13 @@
+{
+  "dataset": "waveform_0_100_variant1",
+  "method": "FGAS",
+  "seed": 43,
+  "selected_parameters": {
+    "sigma": 0.75
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "c339c1aee862c9f355ea8165666046f7a10ea96d40a521fb97fe36fa87afb0ea",
+  "preprocessing_file": "预处理/waveform_0_100_variant1__43.json",
+  "split_file": "划分索引/waveform_0_100_variant1__43.npz"
+}

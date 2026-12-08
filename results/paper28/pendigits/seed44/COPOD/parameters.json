@@ -1,0 +1,14 @@
+{
+  "dataset": "pendigits",
+  "method": "COPOD",
+  "seed": 44,
+  "selected_parameters": {
+    "contamination": 0.1,
+    "n_jobs": 1
+  },
+  "selection_source": "fixed_configuration_complete_test_batch",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "517a647d01ffd31a875499d102024ba88e140fbcd12a7222a7af90f09f9912a0",
+  "preprocessing_file": "预处理/pendigits__44.json",
+  "split_file": "划分索引/pendigits__44.npz"
+}

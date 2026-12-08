@@ -1,0 +1,10 @@
+# Python 3.11. These bounds describe package interfaces, not a claim of exact server recreation.
+numpy>=1.24
+scipy>=1.10
+scikit-learn>=1.3
+pyod==2.0.6
+python-flint==0.9.0
+torch>=2.0
+matplotlib>=3.7
+PyYAML>=6.0
+# Exact historical environments: results/paper28/environment.json and runtime/environment.json.

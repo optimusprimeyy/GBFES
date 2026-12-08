@@ -1,0 +1,10 @@
+{
+  "method": "FGAS",
+  "dataset": "iris_Irisvirginica_11_variant1",
+  "seed": 44,
+  "AUC": 0.9890909090909091,
+  "AUC_numerator": "272",
+  "AUC_denominator": "275",
+  "status": "success",
+  "source_archive": "GBFES_\u65b0\u589e\u4e24\u6570\u636e\u96c6_\u7ed3\u679c\u5305.zip"
+}

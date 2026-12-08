@@ -1,0 +1,16 @@
+{
+  "dataset": "chess_nowin_34_variant1",
+  "method": "HBOS",
+  "seed": 44,
+  "selected_parameters": {
+    "alpha": 0.1,
+    "contamination": 0.1,
+    "n_bins": 5,
+    "tol": 0.5
+  },
+  "selection_source": "complete_test_label_selection",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "d9453bc65223732d2417d04633e8bbd18e5e2a7a009836fed70fdd89b61c15b3",
+  "preprocessing_file": "预处理/chess_nowin_34_variant1__44.json",
+  "split_file": "划分索引/chess_nowin_34_variant1__44.npz"
+}

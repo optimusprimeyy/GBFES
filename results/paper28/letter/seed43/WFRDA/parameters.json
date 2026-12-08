@@ -1,0 +1,13 @@
+{
+  "dataset": "letter",
+  "method": "WFRDA",
+  "seed": 43,
+  "selected_parameters": {
+    "sigma": 0.1
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "c7b93219c38362b4f93d1d4881c18bc8398989d96a2f4d4f66c30748db990f44",
+  "preprocessing_file": "预处理/letter__43.json",
+  "split_file": "划分索引/letter__43.npz"
+}

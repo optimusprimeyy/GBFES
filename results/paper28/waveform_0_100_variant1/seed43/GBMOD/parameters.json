@@ -1,0 +1,13 @@
+{
+  "dataset": "waveform_0_100_variant1",
+  "method": "GBMOD",
+  "seed": 43,
+  "selected_parameters": {
+    "k": 8
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "faf8db7898aaf2bcbd804537db5cd6559307fea01a7e960405e35ea85abe8d5e",
+  "preprocessing_file": "预处理/waveform_0_100_variant1__43.json",
+  "split_file": "划分索引/waveform_0_100_variant1__43.npz"
+}

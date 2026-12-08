@@ -1,0 +1,14 @@
+{
+  "dataset": "zoo_variant1",
+  "method": "COPOD",
+  "seed": 43,
+  "selected_parameters": {
+    "contamination": 0.1,
+    "n_jobs": 1
+  },
+  "selection_source": "fixed_configuration_complete_test_batch",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "d911374407c5c0695b14f0421570887509f3754a36ff953bffef8c645bb3802a",
+  "preprocessing_file": "预处理/zoo_variant1__43.json",
+  "split_file": "划分索引/zoo_variant1__43.npz"
+}

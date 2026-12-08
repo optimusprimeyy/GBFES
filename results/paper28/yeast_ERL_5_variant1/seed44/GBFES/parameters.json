@@ -1,0 +1,19 @@
+{
+  "dataset": "yeast_ERL_5_variant1",
+  "method": "GBFES",
+  "seed": 44,
+  "selected_parameters": {
+    "L": 8,
+    "alpha": 0.9,
+    "beta": 0.5,
+    "effective_sigma_q": "13112543605346283370121408928821/81129638414606681695789005144064",
+    "k": 8,
+    "scale_source": "complete_test_batch",
+    "test_batch_distance_scale_q": "13112543605346283370121408928821/40564819207303340847894502572032"
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "41dbe0eacf2da86a5777cfbf58b31889bc6609034828dc92ef01e332a2158b01",
+  "preprocessing_file": "预处理/yeast_ERL_5_variant1__44.json",
+  "split_file": "划分索引/yeast_ERL_5_variant1__44.npz"
+}

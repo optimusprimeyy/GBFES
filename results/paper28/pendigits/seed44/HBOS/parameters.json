@@ -1,0 +1,16 @@
+{
+  "dataset": "pendigits",
+  "method": "HBOS",
+  "seed": 44,
+  "selected_parameters": {
+    "alpha": 0.1,
+    "contamination": 0.1,
+    "n_bins": 10,
+    "tol": 0.5
+  },
+  "selection_source": "complete_test_label_selection",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "6bd7b20334c621088026ce2a972199a469b7d1da4329a839a4abeda4488ef762",
+  "preprocessing_file": "预处理/pendigits__44.json",
+  "split_file": "划分索引/pendigits__44.npz"
+}

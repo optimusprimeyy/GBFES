@@ -1,0 +1,13 @@
+{
+  "dataset": "bands_band_6_variant1",
+  "method": "FGAS",
+  "seed": 42,
+  "selected_parameters": {
+    "sigma": 0.7
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "bfb90b8e563064619eabe80aa4db79ac4c2ec432302a3749decfb229a7d5c2e4",
+  "preprocessing_file": "预处理/bands_band_6_variant1__42.json",
+  "split_file": "划分索引/bands_band_6_variant1__42.npz"
+}

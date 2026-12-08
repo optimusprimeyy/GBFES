@@ -1,0 +1,13 @@
+{
+  "dataset": "psdas_dropout_1421",
+  "method": "GBMOD",
+  "seed": 42,
+  "selected_parameters": {
+    "k": 60
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "e69a5ab79ec89d699e4eaa76918e5c3462960b73d85e2f4d692f74d019d3c576",
+  "preprocessing_file": "预处理/psdas_dropout_1421__42.json",
+  "split_file": "划分索引/psdas_dropout_1421__42.npz"
+}

@@ -1,0 +1,13 @@
+{
+  "dataset": "mushroom_p_85_variant1",
+  "method": "FGAS",
+  "seed": 44,
+  "selected_parameters": {
+    "sigma": 0.0
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "6d89ef1fd9537ecc5cc7c7a6360c8ac04fa18ea0062fb1feb6d7a031d176b149",
+  "preprocessing_file": "预处理/mushroom_p_85_variant1__44.json",
+  "split_file": "划分索引/mushroom_p_85_variant1__44.npz"
+}

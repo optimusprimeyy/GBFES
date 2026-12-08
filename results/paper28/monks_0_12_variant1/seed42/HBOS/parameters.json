@@ -1,0 +1,16 @@
+{
+  "dataset": "monks_0_12_variant1",
+  "method": "HBOS",
+  "seed": 42,
+  "selected_parameters": {
+    "alpha": 0.1,
+    "contamination": 0.1,
+    "n_bins": 5,
+    "tol": 0.5
+  },
+  "selection_source": "complete_test_label_selection",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "364a5fe7d913e06a10eaaa791482f1e785558a9fd4c349fd59f25cd0583b3504",
+  "preprocessing_file": "预处理/monks_0_12_variant1__42.json",
+  "split_file": "划分索引/monks_0_12_variant1__42.npz"
+}

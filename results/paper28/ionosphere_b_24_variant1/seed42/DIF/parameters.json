@@ -1,0 +1,26 @@
+{
+  "dataset": "ionosphere_b_24_variant1",
+  "method": "DIF",
+  "seed": 42,
+  "selected_parameters": {
+    "batch_size": 1000,
+    "contamination": 0.1,
+    "device": "cuda:0",
+    "hidden_activation": "tanh",
+    "hidden_neurons": [
+      500,
+      100
+    ],
+    "max_samples": 256,
+    "n_ensemble": 50,
+    "n_estimators": 6,
+    "random_state": 10042,
+    "representation_dim": 20,
+    "skip_connection": false
+  },
+  "selection_source": "fixed_deep_representation_isolation_forest",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "90bad53868a8f643b891689520cbd6f4d8fcb5ec06031c60b0a6634d22164aab",
+  "preprocessing_file": "预处理/ionosphere_b_24_variant1__42.json",
+  "split_file": "划分索引/ionosphere_b_24_variant1__42.npz"
+}

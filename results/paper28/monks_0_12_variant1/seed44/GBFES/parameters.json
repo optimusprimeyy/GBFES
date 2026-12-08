@@ -1,0 +1,19 @@
+{
+  "dataset": "monks_0_12_variant1",
+  "method": "GBFES",
+  "seed": 44,
+  "selected_parameters": {
+    "L": 8,
+    "alpha": 0.1,
+    "beta": 0.9,
+    "effective_sigma_q": "185076309875048387751820236142809341722178788317/45671926166590716193865151022383844364247891968",
+    "k": 8,
+    "scale_source": "complete_test_batch",
+    "test_batch_distance_scale_q": "22830664503993215969175756933969/5070602400912917605986812821504"
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "b4391b4390f47d1407803420193509c0be57e0869ab523f58fa7cefe90cd99ba",
+  "preprocessing_file": "预处理/monks_0_12_variant1__44.json",
+  "split_file": "划分索引/monks_0_12_variant1__44.npz"
+}

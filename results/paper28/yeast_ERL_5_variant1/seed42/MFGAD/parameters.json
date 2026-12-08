@@ -1,0 +1,13 @@
+{
+  "dataset": "yeast_ERL_5_variant1",
+  "method": "MFGAD",
+  "seed": 42,
+  "selected_parameters": {
+    "lammda": 1.6
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "0e75f184d4a84c4a75f707ff6596b25c6593fe7f2b2848583f7a74c1f5576d1f",
+  "preprocessing_file": "预处理/yeast_ERL_5_variant1__42.json",
+  "split_file": "划分索引/yeast_ERL_5_variant1__42.npz"
+}

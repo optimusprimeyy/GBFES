@@ -1,0 +1,13 @@
+{
+  "dataset": "glass",
+  "method": "MGBOD",
+  "seed": 42,
+  "selected_parameters": {
+    "sigma": 0.85
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "0c0b7349f9f3ab8cf7d650c42ed5bc09f5fc29c606760fbbddbbb42503fb6c10",
+  "preprocessing_file": "预处理/glass__42.json",
+  "split_file": "划分索引/glass__42.npz"
+}

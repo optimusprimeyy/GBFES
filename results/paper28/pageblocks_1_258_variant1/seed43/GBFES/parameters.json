@@ -1,0 +1,19 @@
+{
+  "dataset": "pageblocks_1_258_variant1",
+  "method": "GBFES",
+  "seed": 43,
+  "selected_parameters": {
+    "L": 8,
+    "alpha": 0.8,
+    "beta": 0.55,
+    "effective_sigma_q": "149124157398211436028224642487380348051045554653/1461501637330902918203684832716283019655932542976",
+    "k": 8,
+    "scale_source": "complete_test_batch",
+    "test_batch_distance_scale_q": "60204026571389164241205016756561/324518553658426726783156020576256"
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "a49799b7800d3953a823910851732ede92710ee93ce86044b0f53a776ed7178c",
+  "preprocessing_file": "预处理/pageblocks_1_258_variant1__43.json",
+  "split_file": "划分索引/pageblocks_1_258_variant1__43.npz"
+}

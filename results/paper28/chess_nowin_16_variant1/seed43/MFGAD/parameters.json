@@ -1,0 +1,13 @@
+{
+  "dataset": "chess_nowin_16_variant1",
+  "method": "MFGAD",
+  "seed": 43,
+  "selected_parameters": {
+    "lammda": 0.1
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "3c06419cd081003415a56b9758a8fcfafd1fd706aa103d56497b3ce69753cfcc",
+  "preprocessing_file": "预处理/chess_nowin_16_variant1__43.json",
+  "split_file": "划分索引/chess_nowin_16_variant1__43.npz"
+}

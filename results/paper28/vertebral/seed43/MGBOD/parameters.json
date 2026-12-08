@@ -1,0 +1,13 @@
+{
+  "dataset": "vertebral",
+  "method": "MGBOD",
+  "seed": 43,
+  "selected_parameters": {
+    "sigma": 1.0
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "decf41862359a8439336f38c6bd8e7ee00d7b41ebbec2100d806a8afd56555aa",
+  "preprocessing_file": "预处理/vertebral__43.json",
+  "split_file": "划分索引/vertebral__43.npz"
+}

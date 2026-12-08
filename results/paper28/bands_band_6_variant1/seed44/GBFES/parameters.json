@@ -1,0 +1,19 @@
+{
+  "dataset": "bands_band_6_variant1",
+  "method": "GBFES",
+  "seed": 44,
+  "selected_parameters": {
+    "L": 8,
+    "alpha": 0.1,
+    "beta": 0.05,
+    "effective_sigma_q": "449298168935909342124306753398629803713786172725/730750818665451459101842416358141509827966271488",
+    "k": 8,
+    "scale_source": "complete_test_batch",
+    "test_batch_distance_scale_q": "124705293018642448305901601532425/10141204801825835211973625643008"
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "00f4237380ed2940e80f0e411e64147d6fbf307bc7cdf03d716ce315845900d9",
+  "preprocessing_file": "预处理/bands_band_6_variant1__44.json",
+  "split_file": "划分索引/bands_band_6_variant1__44.npz"
+}

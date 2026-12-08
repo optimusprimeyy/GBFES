@@ -1,0 +1,14 @@
+{
+  "dataset": "monks_0_12_variant1",
+  "method": "COPOD",
+  "seed": 44,
+  "selected_parameters": {
+    "contamination": 0.1,
+    "n_jobs": 1
+  },
+  "selection_source": "fixed_configuration_complete_test_batch",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "77c02ee99a314fabb69caa04b36a08fd67b4f0c8642ea397b475e1318cb92153",
+  "preprocessing_file": "预处理/monks_0_12_variant1__44.json",
+  "split_file": "划分索引/monks_0_12_variant1__44.npz"
+}

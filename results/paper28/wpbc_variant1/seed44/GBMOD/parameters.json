@@ -1,0 +1,13 @@
+{
+  "dataset": "wpbc_variant1",
+  "method": "GBMOD",
+  "seed": 44,
+  "selected_parameters": {
+    "k": 2
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "dcf465287611d738630e4c503ae635a8e8f91f80aab09f05b897cecd692bfead",
+  "preprocessing_file": "预处理/wpbc_variant1__44.json",
+  "split_file": "划分索引/wpbc_variant1__44.npz"
+}

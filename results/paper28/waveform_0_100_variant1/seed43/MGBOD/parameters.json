@@ -1,0 +1,13 @@
+{
+  "dataset": "waveform_0_100_variant1",
+  "method": "MGBOD",
+  "seed": 43,
+  "selected_parameters": {
+    "sigma": 0.6
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "4bd590f1ec14248e425e65cf86243628857ea867df505c29eef9de720f9ea368",
+  "preprocessing_file": "预处理/waveform_0_100_variant1__43.json",
+  "split_file": "划分索引/waveform_0_100_variant1__43.npz"
+}

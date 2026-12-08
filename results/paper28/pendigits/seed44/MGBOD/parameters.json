@@ -1,0 +1,13 @@
+{
+  "dataset": "pendigits",
+  "method": "MGBOD",
+  "seed": 44,
+  "selected_parameters": {
+    "sigma": 0.45
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "5240ef2d4d3cd54e57dead239d61a07ee63b9e71a4d6f58fdbff6065bb3dea67",
+  "preprocessing_file": "预处理/pendigits__44.json",
+  "split_file": "划分索引/pendigits__44.npz"
+}

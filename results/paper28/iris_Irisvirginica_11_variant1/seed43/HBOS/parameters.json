@@ -1,0 +1,16 @@
+{
+  "dataset": "iris_Irisvirginica_11_variant1",
+  "method": "HBOS",
+  "seed": 43,
+  "selected_parameters": {
+    "alpha": 0.1,
+    "contamination": 0.1,
+    "n_bins": 5,
+    "tol": 0.5
+  },
+  "selection_source": "complete_test_label_selection",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "71e4f638f22faceb75f3c2c3770d5eab61600b06b458341425ee1d88adeae2cd",
+  "preprocessing_file": "预处理/iris_Irisvirginica_11_variant1__43.json",
+  "split_file": "划分索引/iris_Irisvirginica_11_variant1__43.npz"
+}

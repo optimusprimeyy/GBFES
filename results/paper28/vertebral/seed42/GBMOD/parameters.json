@@ -1,0 +1,13 @@
+{
+  "dataset": "vertebral",
+  "method": "GBMOD",
+  "seed": 42,
+  "selected_parameters": {
+    "k": 3
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "232dab8e8908e73b7a7853fdc23aa73f9590ddda8011e690f24f10f6d0542fa2",
+  "preprocessing_file": "预处理/vertebral__42.json",
+  "split_file": "划分索引/vertebral__42.npz"
+}

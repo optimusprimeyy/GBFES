@@ -2,28 +2,59 @@
 
 Granular-Ball Fuzzy Entropy Based Multi-Granularity Fusion Model for Anomaly Detection.
 
-## 目录
+## Repository layout
 
-- `paper/main.tex`：论文正文；`paper/figures/`：配套图片。
-- `response/name.tex`：回复信，类文件、文献、图片和PDF保留在同目录。
-- `code/current28/`：当前实验的服务器代码快照和敏感性绘图脚本。
-- `results/current28/`：28个数据集、11种方法的比较结果，以及消融、计时和敏感性数据。
-- `notes/`：既有修改记录与检查材料。
+```text
+GBFES/
+├── run_unified_benchmark.py  # Inspection and archived-result analysis
+├── analyze_results.py       # AUC means, sample SDs, paired differences and runtime summaries
+├── gbfes_fixed_params.json  # Fixed settings, seeds and the archived search grids
+├── requirements.txt
+├── AGENTS.md
+├── data/                   # Available unsplit MAT inputs; coverage is recorded in schemas/
+│   ├── source_csv/
+│   └── schemas/
+├── model/                  # Frozen GBFES scoring implementation
+├── baselines/              # Available baseline implementations and interface notes
+├── utils/                  # Data/index checks, environment capture and record utilities
+├── vendor/archives/        # Original source snapshots, including historical implementations
+├── scripts/                # Local and Slurm analysis launchers
+├── tests/
+├── results/paper28/
+│   ├── config.json
+│   ├── environment.json
+│   ├── comparison/         # Published-cohort mean/SD tables and archived run records
+│   ├── ablation/
+│   ├── runtime/
+│   ├── sensitivity/
+│   └── <dataset>/seed42/   # Actual split, preprocessing and method-level score records
+├── paper/                  # Existing manuscript and figures; tables/ and tools/ added
+├── response/               # Existing response letter
+└── notes/                  # Organization, provenance and historical records
+```
 
-## 当前实现
+## Start here
 
-GBFES融合粒球层面的GRFE与样本层面的GBLOF，包含带宽尺度适配、MGB合并、最近一个MGB的局部邻域扩展，以及稳定数值计算和排序。正式设置为L=8、邻居数上限8；α范围0.1至0.9，步长0.1；β范围0.05至1.00，步长0.05。
+Use Python 3.11. First inspect the package, then validate the archived results:
 
-比较包含GBFES及HBOS、COPOD、ECOD、DIF、FGAS、MFGAD、WFRDA、DRL、GBMOD、MGBOD。划分种子42、43、44；DRL和DIF训练种子10042、10043、10044。结果报告三次均值及样本标准差。
+```bash
+python run_unified_benchmark.py --mode inspect
+python run_unified_benchmark.py --mode analyze
+python -m unittest discover -s tests
+```
 
-## 使用结果
+The analysis uses the saved records; it does not train models. It writes derived summaries under `results/paper28/summary/` without replacing source scores or tables.
 
-表3对应 `results/current28/comparison/`；表4、表5对应 `ablation/`；运行时间对应 `runtime/`；参数敏感性对应 `sensitivity/`。比较AUC及标准差CSV使用0至1单位，消融表的单位见列名和源文件。实验口径与文件来源见 `results/current28/README.md`。
+## Experimental scope
 
-## 使用代码
+The paper cohort contains 28 datasets and 11 methods, with split seeds 42/43/44 and DRL/DIF neural seeds 10042/10043/10044. GBFES uses L=8, a neighborhood upper limit of eight, alpha=0.1:0.1:0.9 and beta=0.05:0.05:1.00. Alpha and beta are searched; the configuration filename does not imply that these two values were fixed across datasets.
 
-当前代码入口与依赖说明见 `code/README.md`。这些是原样保留的服务器快照，包含服务器路径和外部依赖，并非一键复现包。未在本地重新运行正式实验。数据集、模型权重及大体积分数文件未完整打包。
+The archived shallow results select parameters using AUC on the same evaluation batch used for reporting. This is label-assisted evaluation, not an independent validation/test protocol. The 28 datasets form an exploratory cohort selected after the larger benchmark was inspected. Preserve these distinctions when citing or reproducing the results.
 
-正文以 `paper/` 为工作目录编译 `main.tex`。历史代码不作为当前实验入口。本次整理未修改算法、未重跑实验、未提交或推送远端。
+## Reproduction limits
 
-回复信以 `response/` 为工作目录编译 `name.tex`，使用同目录的 `ar2rc.cls`。
+`model/frozen/` and `vendor/archives/` preserve the original scoring and server code. Some imports, caches and paths depend on the original Linux server. Full training orchestration for all 11 methods is not portable in this package, and the separate DIF training entry is not included. Do not run a historical entry as if it were the current paper protocol.
+
+Raw MAT files for all 28 paper datasets are included; schemas and source checksums are listed in `data/schemas/dataset_manifest.csv`. Archived scores, labels, original indices and selected settings are included for all 924 method/dataset/seed runs. Model weights are not included. `results/paper28/runtime/environment.json` records the timing environment separately from the main experiment environment.
+
+Existing manuscript and response files are preserved. This reorganization does not update the accepted text or rerun experiments. Source code is retained with its original attribution; this repository does not grant additional rights over third-party code or datasets.

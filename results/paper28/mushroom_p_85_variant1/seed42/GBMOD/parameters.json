@@ -1,0 +1,13 @@
+{
+  "dataset": "mushroom_p_85_variant1",
+  "method": "GBMOD",
+  "seed": 42,
+  "selected_parameters": {
+    "k": 25
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "43c39872b38f273fe838732e51ec326c541d6b6b047bf0053027641febc1e894",
+  "preprocessing_file": "预处理/mushroom_p_85_variant1__42.json",
+  "split_file": "划分索引/mushroom_p_85_variant1__42.npz"
+}

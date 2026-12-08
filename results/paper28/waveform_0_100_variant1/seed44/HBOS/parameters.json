@@ -1,0 +1,16 @@
+{
+  "dataset": "waveform_0_100_variant1",
+  "method": "HBOS",
+  "seed": 44,
+  "selected_parameters": {
+    "alpha": 0.1,
+    "contamination": 0.1,
+    "n_bins": 30,
+    "tol": 0.5
+  },
+  "selection_source": "complete_test_label_selection",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "3ab208bb96e19d6c0e5e0f7cdac7d7b58f3dfc894182efb7397201d13667a7b0",
+  "preprocessing_file": "预处理/waveform_0_100_variant1__44.json",
+  "split_file": "划分索引/waveform_0_100_variant1__44.npz"
+}

@@ -1,0 +1,13 @@
+{
+  "dataset": "zoo_variant1",
+  "method": "MGBOD",
+  "seed": 42,
+  "selected_parameters": {
+    "sigma": 0.7
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "8ccf44e0735dc08242141174a5cff2763a2ffe205e9ee8c1b63e534a3c8133ee",
+  "preprocessing_file": "预处理/zoo_variant1__42.json",
+  "split_file": "划分索引/zoo_variant1__42.npz"
+}

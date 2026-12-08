@@ -1,0 +1,14 @@
+{
+  "dataset": "spambase_spam_56_variant1",
+  "method": "COPOD",
+  "seed": 44,
+  "selected_parameters": {
+    "contamination": 0.1,
+    "n_jobs": 1
+  },
+  "selection_source": "fixed_configuration_complete_test_batch",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "75b5a245bbaf0519c4520fcf9bca49f3e3c0aea412e53c3657495496edb75605",
+  "preprocessing_file": "预处理/spambase_spam_56_variant1__44.json",
+  "split_file": "划分索引/spambase_spam_56_variant1__44.npz"
+}

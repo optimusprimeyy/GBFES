@@ -1,0 +1,13 @@
+{
+  "dataset": "yeast_ERL_5_variant1",
+  "method": "GBMOD",
+  "seed": 42,
+  "selected_parameters": {
+    "k": 14
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "02c0bd6faa9f309cc1130d13ca86f07e0ab6f06292b93d06ad03caaf2de7a362",
+  "preprocessing_file": "预处理/yeast_ERL_5_variant1__42.json",
+  "split_file": "划分索引/yeast_ERL_5_variant1__42.npz"
+}

@@ -1,0 +1,16 @@
+{
+  "dataset": "tic_tac_toe_negative_26_variant1",
+  "method": "HBOS",
+  "seed": 43,
+  "selected_parameters": {
+    "alpha": 0.1,
+    "contamination": 0.1,
+    "n_bins": 5,
+    "tol": 0.5
+  },
+  "selection_source": "complete_test_label_selection",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "9eb79c65cd982f55d916a88d7bb1d17c3b0cc20127319d1b19b315f32bd2f5cf",
+  "preprocessing_file": "预处理/tic_tac_toe_negative_26_variant1__43.json",
+  "split_file": "划分索引/tic_tac_toe_negative_26_variant1__43.npz"
+}

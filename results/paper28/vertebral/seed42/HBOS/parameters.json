@@ -1,0 +1,16 @@
+{
+  "dataset": "vertebral",
+  "method": "HBOS",
+  "seed": 42,
+  "selected_parameters": {
+    "alpha": 0.1,
+    "contamination": 0.1,
+    "n_bins": 30,
+    "tol": 0.5
+  },
+  "selection_source": "complete_test_label_selection",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "10406923e5e5c59b23921029673f5cf61c90e29be4c4dd3c946f58f0da265915",
+  "preprocessing_file": "预处理/vertebral__42.json",
+  "split_file": "划分索引/vertebral__42.npz"
+}

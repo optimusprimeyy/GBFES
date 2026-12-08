@@ -1,0 +1,13 @@
+{
+  "dataset": "vowels",
+  "method": "MFGAD",
+  "seed": 43,
+  "selected_parameters": {
+    "lammda": 2.0
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "d53e89cb29da035a2fc9f80eb4372657a896b2749127950d30fc1c866f75af9b",
+  "preprocessing_file": "预处理/vowels__43.json",
+  "split_file": "划分索引/vowels__43.npz"
+}

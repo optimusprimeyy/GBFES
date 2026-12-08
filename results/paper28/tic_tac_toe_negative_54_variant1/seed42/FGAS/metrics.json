@@ -1,0 +1,10 @@
+{
+  "method": "FGAS",
+  "dataset": "tic_tac_toe_negative_54_variant1",
+  "seed": 42,
+  "AUC": 0.5333688320908768,
+  "AUC_numerator": "3005",
+  "AUC_denominator": "5634",
+  "status": "success",
+  "source_archive": "GBFES_28\u6570\u636e\u96c6_DIF\u7248_AUC\u7ed3\u679c\u5305.zip"
+}

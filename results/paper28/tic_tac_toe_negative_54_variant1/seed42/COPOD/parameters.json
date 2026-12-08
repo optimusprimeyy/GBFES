@@ -1,0 +1,14 @@
+{
+  "dataset": "tic_tac_toe_negative_54_variant1",
+  "method": "COPOD",
+  "seed": 42,
+  "selected_parameters": {
+    "contamination": 0.1,
+    "n_jobs": 1
+  },
+  "selection_source": "fixed_configuration_complete_test_batch",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "9d077f5efb2bb24d43d68eaa4d8e07de75c9111f8bf94bd52f46b8fcc6102285",
+  "preprocessing_file": "预处理/tic_tac_toe_negative_54_variant1__42.json",
+  "split_file": "划分索引/tic_tac_toe_negative_54_variant1__42.npz"
+}

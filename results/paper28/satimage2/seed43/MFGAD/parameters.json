@@ -1,0 +1,13 @@
+{
+  "dataset": "satimage2",
+  "method": "MFGAD",
+  "seed": 43,
+  "selected_parameters": {
+    "lammda": 1.9
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "a02e910e57b15b9d7c4b919c67189d77dbabbf479b060c5bd69ce139368cba03",
+  "preprocessing_file": "预处理/satimage2__43.json",
+  "split_file": "划分索引/satimage2__43.npz"
+}

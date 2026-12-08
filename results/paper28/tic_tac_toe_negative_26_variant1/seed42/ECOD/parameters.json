@@ -1,0 +1,14 @@
+{
+  "dataset": "tic_tac_toe_negative_26_variant1",
+  "method": "ECOD",
+  "seed": 42,
+  "selected_parameters": {
+    "contamination": 0.1,
+    "n_jobs": 1
+  },
+  "selection_source": "fixed_configuration_complete_test_batch",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "884211097fed3e4e10359e189ece94e407a7a823f9ff0bb0dc56a4f5736eef6e",
+  "preprocessing_file": "预处理/tic_tac_toe_negative_26_variant1__42.json",
+  "split_file": "划分索引/tic_tac_toe_negative_26_variant1__42.npz"
+}

@@ -1,0 +1,13 @@
+{
+  "dataset": "pendigits",
+  "method": "GBMOD",
+  "seed": 44,
+  "selected_parameters": {
+    "k": 60
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "ff6b87917fea747d4f6c7586d0794633f5ed45f9a5b815b980ba1d88d55bd7e8",
+  "preprocessing_file": "预处理/pendigits__44.json",
+  "split_file": "划分索引/pendigits__44.npz"
+}

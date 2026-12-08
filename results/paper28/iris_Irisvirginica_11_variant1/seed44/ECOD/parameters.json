@@ -1,0 +1,14 @@
+{
+  "dataset": "iris_Irisvirginica_11_variant1",
+  "method": "ECOD",
+  "seed": 44,
+  "selected_parameters": {
+    "contamination": 0.1,
+    "n_jobs": 1
+  },
+  "selection_source": "fixed_configuration_complete_test_batch",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "567c846fced9f766760e8356cfe593b8f1c424e88070089ebf0b34de3481942d",
+  "preprocessing_file": "预处理/iris_Irisvirginica_11_variant1__44.json",
+  "split_file": "划分索引/iris_Irisvirginica_11_variant1__44.npz"
+}

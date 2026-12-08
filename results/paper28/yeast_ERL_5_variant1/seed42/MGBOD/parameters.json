@@ -1,0 +1,13 @@
+{
+  "dataset": "yeast_ERL_5_variant1",
+  "method": "MGBOD",
+  "seed": 42,
+  "selected_parameters": {
+    "sigma": 0.5
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "383acc56d379b2688e98a64db5fdabedf3f30874839bda1af627247083124417",
+  "preprocessing_file": "预处理/yeast_ERL_5_variant1__42.json",
+  "split_file": "划分索引/yeast_ERL_5_variant1__42.npz"
+}

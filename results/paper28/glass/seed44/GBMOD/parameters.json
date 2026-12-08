@@ -1,0 +1,13 @@
+{
+  "dataset": "glass",
+  "method": "GBMOD",
+  "seed": 44,
+  "selected_parameters": {
+    "k": 4
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "dc2b87802d9cf72be886dbaea1ea4ba47f57deb6789a0803b7fff0dd61f6b5f8",
+  "preprocessing_file": "预处理/glass__44.json",
+  "split_file": "划分索引/glass__44.npz"
+}

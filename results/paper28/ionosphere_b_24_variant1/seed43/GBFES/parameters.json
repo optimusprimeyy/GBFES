@@ -1,0 +1,19 @@
+{
+  "dataset": "ionosphere_b_24_variant1",
+  "method": "GBFES",
+  "seed": 43,
+  "selected_parameters": {
+    "L": 8,
+    "alpha": 0.9,
+    "beta": 0.05,
+    "effective_sigma_q": "2927147104068874090029829961373046424061068325/5708990770823839524233143877797980545530986496",
+    "k": 8,
+    "scale_source": "complete_test_batch",
+    "test_batch_distance_scale_q": "812446527850528268249886807225/79228162514264337593543950336"
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "ac94860321cad84686a61c7778ae01e4daa870ba1c2b4f7422068958438f5af4",
+  "preprocessing_file": "预处理/ionosphere_b_24_variant1__43.json",
+  "split_file": "划分索引/ionosphere_b_24_variant1__43.npz"
+}

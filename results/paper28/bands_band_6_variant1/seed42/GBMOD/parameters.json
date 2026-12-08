@@ -1,0 +1,13 @@
+{
+  "dataset": "bands_band_6_variant1",
+  "method": "GBMOD",
+  "seed": 42,
+  "selected_parameters": {
+    "k": 11
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "8fd2afa15b8dbaf34ce3be4f2fb702d3bb17ea44ecbf95674be1fc12c979bac5",
+  "preprocessing_file": "预处理/bands_band_6_variant1__42.json",
+  "split_file": "划分索引/bands_band_6_variant1__42.npz"
+}

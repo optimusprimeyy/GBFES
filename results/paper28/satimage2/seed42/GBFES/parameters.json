@@ -1,0 +1,19 @@
+{
+  "dataset": "satimage2",
+  "method": "GBFES",
+  "seed": 42,
+  "selected_parameters": {
+    "L": 8,
+    "alpha": 0.9,
+    "beta": 0.55,
+    "effective_sigma_q": "3949744601120058678475813147513371858077531325/2854495385411919762116571938898990272765493248",
+    "k": 8,
+    "scale_source": "complete_test_batch",
+    "test_batch_distance_scale_q": "1594580871837234054327241519025/633825300114114700748351602688"
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "801e27e2fef9c7703e07124c86f3b68af03667821470bdb48daf5d69dfe8035e",
+  "preprocessing_file": "预处理/satimage2__42.json",
+  "split_file": "划分索引/satimage2__42.npz"
+}

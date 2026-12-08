@@ -1,0 +1,14 @@
+{
+  "dataset": "pendigits",
+  "method": "ECOD",
+  "seed": 44,
+  "selected_parameters": {
+    "contamination": 0.1,
+    "n_jobs": 1
+  },
+  "selection_source": "fixed_configuration_complete_test_batch",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "fe9b6d62622f50e02b2be1dda5c6f82d1b2bae6c01c4731586d7c79a98249e73",
+  "preprocessing_file": "预处理/pendigits__44.json",
+  "split_file": "划分索引/pendigits__44.npz"
+}

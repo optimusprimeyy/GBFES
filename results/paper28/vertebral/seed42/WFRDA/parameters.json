@@ -1,0 +1,13 @@
+{
+  "dataset": "vertebral",
+  "method": "WFRDA",
+  "seed": 42,
+  "selected_parameters": {
+    "sigma": 1.5
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "02c139be89c36aaaaa143a4d128ebed35f18c6f7963331f88d9b01a13221563e",
+  "preprocessing_file": "预处理/vertebral__42.json",
+  "split_file": "划分索引/vertebral__42.npz"
+}

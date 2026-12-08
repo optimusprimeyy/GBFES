@@ -1,0 +1,16 @@
+{
+  "dataset": "psdas_dropout_1421",
+  "method": "HBOS",
+  "seed": 43,
+  "selected_parameters": {
+    "alpha": 0.1,
+    "contamination": 0.1,
+    "n_bins": 5,
+    "tol": 0.5
+  },
+  "selection_source": "complete_test_label_selection",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "463df34a2f4146c783d8c6690bf07b6ca91e40aa1654976eb471da3556e7fe33",
+  "preprocessing_file": "预处理/psdas_dropout_1421__43.json",
+  "split_file": "划分索引/psdas_dropout_1421__43.npz"
+}

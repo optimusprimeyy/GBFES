@@ -1,0 +1,13 @@
+{
+  "dataset": "vertebral",
+  "method": "MFGAD",
+  "seed": 42,
+  "selected_parameters": {
+    "lammda": 0.5
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "3b212ae3f785a68b6d7ef01dde50ae4763f8537519c0256d70ba939547fab810",
+  "preprocessing_file": "预处理/vertebral__42.json",
+  "split_file": "划分索引/vertebral__42.npz"
+}

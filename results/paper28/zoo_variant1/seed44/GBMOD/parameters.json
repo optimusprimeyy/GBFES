@@ -1,0 +1,13 @@
+{
+  "dataset": "zoo_variant1",
+  "method": "GBMOD",
+  "seed": 44,
+  "selected_parameters": {
+    "k": 3
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "986a4a5bc945904cc25daa83d7867aff5bee87f359405b00098769e20ba47db2",
+  "preprocessing_file": "预处理/zoo_variant1__44.json",
+  "split_file": "划分索引/zoo_variant1__44.npz"
+}

@@ -1,0 +1,13 @@
+{
+  "dataset": "pendigits",
+  "method": "MFGAD",
+  "seed": 42,
+  "selected_parameters": {
+    "lammda": 2.0
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "201b6d68da51e57847a8f830572b443c27b49397a727871e0e9f3be48572abb8",
+  "preprocessing_file": "预处理/pendigits__42.json",
+  "split_file": "划分索引/pendigits__42.npz"
+}

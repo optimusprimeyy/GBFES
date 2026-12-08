@@ -1,0 +1,13 @@
+{
+  "dataset": "ionosphere_b_24_variant1",
+  "method": "FGAS",
+  "seed": 43,
+  "selected_parameters": {
+    "sigma": 0.75
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "79da5f890904b0a5a2860eb0eed0626d493d6ae2def50fc47230e2d994169252",
+  "preprocessing_file": "预处理/ionosphere_b_24_variant1__43.json",
+  "split_file": "划分索引/ionosphere_b_24_variant1__43.npz"
+}

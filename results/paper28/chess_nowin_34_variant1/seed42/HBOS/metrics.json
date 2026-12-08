@@ -1,0 +1,10 @@
+{
+  "method": "HBOS",
+  "dataset": "chess_nowin_34_variant1",
+  "seed": 42,
+  "AUC": 0.9671715392743924,
+  "AUC_numerator": "13729",
+  "AUC_denominator": "14195",
+  "status": "success",
+  "source_archive": "GBFES_28\u6570\u636e\u96c6_DIF\u7248_AUC\u7ed3\u679c\u5305.zip"
+}

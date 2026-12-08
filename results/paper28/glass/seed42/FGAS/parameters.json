@@ -1,0 +1,13 @@
+{
+  "dataset": "glass",
+  "method": "FGAS",
+  "seed": 42,
+  "selected_parameters": {
+    "sigma": 0.8
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "f86b3ca73c42d9c75cc37750a2e197d400b095c6069780cb746a0cc2e16fd771",
+  "preprocessing_file": "预处理/glass__42.json",
+  "split_file": "划分索引/glass__42.npz"
+}

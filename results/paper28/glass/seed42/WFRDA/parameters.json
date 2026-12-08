@@ -1,0 +1,13 @@
+{
+  "dataset": "glass",
+  "method": "WFRDA",
+  "seed": 42,
+  "selected_parameters": {
+    "sigma": 0.1
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "1d59dcd588b530eec525bbf24c53d7bc10adb819c0dedfda639cc745daea57e9",
+  "preprocessing_file": "预处理/glass__42.json",
+  "split_file": "划分索引/glass__42.npz"
+}

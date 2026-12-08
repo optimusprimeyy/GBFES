@@ -1,0 +1,19 @@
+{
+  "dataset": "glass",
+  "method": "GBFES",
+  "seed": 43,
+  "selected_parameters": {
+    "L": 8,
+    "alpha": 0.8,
+    "beta": 0.1,
+    "effective_sigma_q": "512346967051793978573595970823350538570478993749/5846006549323611672814739330865132078623730171904",
+    "k": 8,
+    "scale_source": "complete_test_batch",
+    "test_batch_distance_scale_q": "142204849854442025339947286415017/162259276829213363391578010288128"
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "9431aab9fcba800827a7f9257d9355c358a127ed9caba5692a96ce8609bf4ba1",
+  "preprocessing_file": "预处理/glass__43.json",
+  "split_file": "划分索引/glass__43.npz"
+}

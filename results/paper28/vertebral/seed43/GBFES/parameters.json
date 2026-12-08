@@ -1,0 +1,19 @@
+{
+  "dataset": "vertebral",
+  "method": "GBFES",
+  "seed": 43,
+  "selected_parameters": {
+    "L": 8,
+    "alpha": 0.8,
+    "beta": 0.05,
+    "effective_sigma_q": "62578762907250242524359981156174382640374924825/2923003274661805836407369665432566039311865085952",
+    "k": 8,
+    "scale_source": "complete_test_batch",
+    "test_batch_distance_scale_q": "17369095858046978711625388121725/40564819207303340847894502572032"
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "b246b2a9b3acf948ee70aaa10c5d41631872616465cc07a546f7c709478aefa7",
+  "preprocessing_file": "预处理/vertebral__43.json",
+  "split_file": "划分索引/vertebral__43.npz"
+}

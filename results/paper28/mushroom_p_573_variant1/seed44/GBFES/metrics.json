@@ -1,0 +1,10 @@
+{
+  "method": "GBFES",
+  "dataset": "mushroom_p_573_variant1",
+  "seed": 44,
+  "AUC": 0.8405596586573235,
+  "AUC_numerator": "253343",
+  "AUC_denominator": "301398",
+  "status": "success",
+  "source_archive": "GBFES_28\u6570\u636e\u96c6_DIF\u7248_AUC\u7ed3\u679c\u5305.zip"
+}

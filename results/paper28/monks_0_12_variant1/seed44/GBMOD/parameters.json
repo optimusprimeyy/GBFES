@@ -1,0 +1,13 @@
+{
+  "dataset": "monks_0_12_variant1",
+  "method": "GBMOD",
+  "seed": 44,
+  "selected_parameters": {
+    "k": 18
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "9056f40f3f51a83b74d370fc2c67f62b8e5552f7ae5f22b8b33cdd86139fa38a",
+  "preprocessing_file": "预处理/monks_0_12_variant1__44.json",
+  "split_file": "划分索引/monks_0_12_variant1__44.npz"
+}

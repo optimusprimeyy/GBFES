@@ -1,0 +1,13 @@
+{
+  "dataset": "spambase_spam_56_variant1",
+  "method": "MFGAD",
+  "seed": 44,
+  "selected_parameters": {
+    "lammda": 2.0
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "9516a86f4a3b33b930151ec76cf0de16868cd6db36b939db08062306e61f9da9",
+  "preprocessing_file": "预处理/spambase_spam_56_variant1__44.json",
+  "split_file": "划分索引/spambase_spam_56_variant1__44.npz"
+}

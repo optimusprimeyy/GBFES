@@ -1,0 +1,26 @@
+{
+  "dataset": "chess_nowin_34_variant1",
+  "method": "DIF",
+  "seed": 44,
+  "selected_parameters": {
+    "batch_size": 1000,
+    "contamination": 0.1,
+    "device": "cuda:0",
+    "hidden_activation": "tanh",
+    "hidden_neurons": [
+      500,
+      100
+    ],
+    "max_samples": 256,
+    "n_ensemble": 50,
+    "n_estimators": 6,
+    "random_state": 10044,
+    "representation_dim": 20,
+    "skip_connection": false
+  },
+  "selection_source": "fixed_deep_representation_isolation_forest",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "e709f83c5e81a9bf1abd207e2e6b717bc521b7c4e53dae55130d15a3076fe13c",
+  "preprocessing_file": "预处理/chess_nowin_34_variant1__44.json",
+  "split_file": "划分索引/chess_nowin_34_variant1__44.npz"
+}

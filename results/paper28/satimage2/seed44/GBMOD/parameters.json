@@ -1,0 +1,13 @@
+{
+  "dataset": "satimage2",
+  "method": "GBMOD",
+  "seed": 44,
+  "selected_parameters": {
+    "k": 51
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "ace1d86c08106389917287b172b41f5f0b2abedf9c6d37d14a68b403c8bb3e6b",
+  "preprocessing_file": "预处理/satimage2__44.json",
+  "split_file": "划分索引/satimage2__44.npz"
+}

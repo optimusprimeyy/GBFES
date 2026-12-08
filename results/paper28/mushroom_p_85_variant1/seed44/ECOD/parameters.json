@@ -1,0 +1,14 @@
+{
+  "dataset": "mushroom_p_85_variant1",
+  "method": "ECOD",
+  "seed": 44,
+  "selected_parameters": {
+    "contamination": 0.1,
+    "n_jobs": 1
+  },
+  "selection_source": "fixed_configuration_complete_test_batch",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "0d4eda3654d8fd0463b6cce128bbc1ec8732f6c0d74fc27df5c2f647c5f6da51",
+  "preprocessing_file": "预处理/mushroom_p_85_variant1__44.json",
+  "split_file": "划分索引/mushroom_p_85_variant1__44.npz"
+}

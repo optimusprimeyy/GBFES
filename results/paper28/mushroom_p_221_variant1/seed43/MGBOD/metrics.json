@@ -1,0 +1,10 @@
+{
+  "method": "MGBOD",
+  "dataset": "mushroom_p_221_variant1",
+  "seed": 43,
+  "AUC": 0.9435270891041412,
+  "AUC_numerator": "438725",
+  "AUC_denominator": "464984",
+  "status": "success",
+  "source_archive": "GBFES_28\u6570\u636e\u96c6_DIF\u7248_AUC\u7ed3\u679c\u5305.zip"
+}

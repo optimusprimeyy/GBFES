@@ -1,0 +1,16 @@
+{
+  "dataset": "letter",
+  "method": "HBOS",
+  "seed": 43,
+  "selected_parameters": {
+    "alpha": 0.1,
+    "contamination": 0.1,
+    "n_bins": 30,
+    "tol": 0.5
+  },
+  "selection_source": "complete_test_label_selection",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "90aa594947bea6f41ef636849dc09ad5447d9a96d07287104e5aeeab4e9b68b7",
+  "preprocessing_file": "预处理/letter__43.json",
+  "split_file": "划分索引/letter__43.npz"
+}

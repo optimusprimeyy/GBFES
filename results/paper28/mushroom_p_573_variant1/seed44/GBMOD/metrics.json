@@ -1,0 +1,10 @@
+{
+  "method": "GBMOD",
+  "dataset": "mushroom_p_573_variant1",
+  "seed": 44,
+  "AUC": 0.8131606712718731,
+  "AUC_numerator": "81695",
+  "AUC_denominator": "100466",
+  "status": "success",
+  "source_archive": "GBFES_28\u6570\u636e\u96c6_DIF\u7248_AUC\u7ed3\u679c\u5305.zip"
+}

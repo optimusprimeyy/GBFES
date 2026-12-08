@@ -1,0 +1,13 @@
+{
+  "dataset": "letter",
+  "method": "MFGAD",
+  "seed": 43,
+  "selected_parameters": {
+    "lammda": 1.7
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "1f7c4f1de2db22d88e832872888927db3745949b1c1653e8454613cc11b2313e",
+  "preprocessing_file": "预处理/letter__43.json",
+  "split_file": "划分索引/letter__43.npz"
+}

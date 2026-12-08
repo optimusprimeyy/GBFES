@@ -1,0 +1,13 @@
+{
+  "dataset": "pageblocks_1_258_variant1",
+  "method": "FGAS",
+  "seed": 42,
+  "selected_parameters": {
+    "sigma": 0.25
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "3c45844174bc0ada1c36d7faf28aa10c8887cac05c60926ac929ef9b77e551aa",
+  "preprocessing_file": "预处理/pageblocks_1_258_variant1__42.json",
+  "split_file": "划分索引/pageblocks_1_258_variant1__42.npz"
+}

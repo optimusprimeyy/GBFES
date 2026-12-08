@@ -1,0 +1,13 @@
+{
+  "dataset": "monks_0_12_variant1",
+  "method": "MFGAD",
+  "seed": 43,
+  "selected_parameters": {
+    "lammda": 0.1
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "ca7e6c9af0d3cc5aa338e45043f518ae54d2a7ce4ef6bcc7fffedbeeedeaf40a",
+  "preprocessing_file": "预处理/monks_0_12_variant1__43.json",
+  "split_file": "划分索引/monks_0_12_variant1__43.npz"
+}

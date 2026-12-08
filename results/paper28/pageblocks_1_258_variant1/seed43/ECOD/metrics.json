@@ -1,0 +1,10 @@
+{
+  "method": "ECOD",
+  "dataset": "pageblocks_1_258_variant1",
+  "seed": 43,
+  "AUC": 0.9263770969197326,
+  "AUC_numerator": "22586",
+  "AUC_denominator": "24381",
+  "status": "success",
+  "source_archive": "GBFES_28\u6570\u636e\u96c6_DIF\u7248_AUC\u7ed3\u679c\u5305.zip"
+}

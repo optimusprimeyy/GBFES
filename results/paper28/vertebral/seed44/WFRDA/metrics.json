@@ -1,0 +1,10 @@
+{
+  "method": "WFRDA",
+  "dataset": "vertebral",
+  "seed": 44,
+  "AUC": 0.3288888888888889,
+  "AUC_numerator": "74",
+  "AUC_denominator": "225",
+  "status": "success",
+  "source_archive": "GBFES_28\u6570\u636e\u96c6_DIF\u7248_AUC\u7ed3\u679c\u5305.zip"
+}

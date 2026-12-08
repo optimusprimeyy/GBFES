@@ -1,0 +1,26 @@
+{
+  "dataset": "satimage2",
+  "method": "DIF",
+  "seed": 44,
+  "selected_parameters": {
+    "batch_size": 1000,
+    "contamination": 0.1,
+    "device": "cuda:0",
+    "hidden_activation": "tanh",
+    "hidden_neurons": [
+      500,
+      100
+    ],
+    "max_samples": 256,
+    "n_ensemble": 50,
+    "n_estimators": 6,
+    "random_state": 10044,
+    "representation_dim": 20,
+    "skip_connection": false
+  },
+  "selection_source": "fixed_deep_representation_isolation_forest",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "3d6e7ea3527f255a6f8933d0ad35f17de7e7364a9ef2822f724e59e42a948e64",
+  "preprocessing_file": "预处理/satimage2__44.json",
+  "split_file": "划分索引/satimage2__44.npz"
+}

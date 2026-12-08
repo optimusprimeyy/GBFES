@@ -1,0 +1,16 @@
+{
+  "dataset": "satimage2",
+  "method": "HBOS",
+  "seed": 42,
+  "selected_parameters": {
+    "alpha": 0.1,
+    "contamination": 0.1,
+    "n_bins": 5,
+    "tol": 0.5
+  },
+  "selection_source": "complete_test_label_selection",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "96b9fe7f683ce7058beced48e8c4a967c3e0c163057b558606409a1ad8849925",
+  "preprocessing_file": "预处理/satimage2__42.json",
+  "split_file": "划分索引/satimage2__42.npz"
+}

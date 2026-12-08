@@ -1,0 +1,16 @@
+{
+  "dataset": "zoo_variant1",
+  "method": "HBOS",
+  "seed": 44,
+  "selected_parameters": {
+    "alpha": 0.1,
+    "contamination": 0.1,
+    "n_bins": 30,
+    "tol": 0.5
+  },
+  "selection_source": "complete_test_label_selection",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "7218e137269ff1bdcb5ffc0c877cd51a4dd291a2d2b05807b422fe743d026ec1",
+  "preprocessing_file": "预处理/zoo_variant1__44.json",
+  "split_file": "划分索引/zoo_variant1__44.npz"
+}

@@ -1,0 +1,10 @@
+{
+  "method": "ECOD",
+  "dataset": "pendigits",
+  "seed": 43,
+  "AUC": 0.9218261879119788,
+  "AUC_numerator": "482753",
+  "AUC_denominator": "523692",
+  "status": "success",
+  "source_archive": "GBFES_28\u6570\u636e\u96c6_DIF\u7248_AUC\u7ed3\u679c\u5305.zip"
+}

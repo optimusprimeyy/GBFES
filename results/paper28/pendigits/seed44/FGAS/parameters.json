@@ -1,0 +1,13 @@
+{
+  "dataset": "pendigits",
+  "method": "FGAS",
+  "seed": 44,
+  "selected_parameters": {
+    "sigma": 0.5
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "29b279161cfe497633d0e59c3189b591f214e88a440ef0685f998016d821e902",
+  "preprocessing_file": "预处理/pendigits__44.json",
+  "split_file": "划分索引/pendigits__44.npz"
+}

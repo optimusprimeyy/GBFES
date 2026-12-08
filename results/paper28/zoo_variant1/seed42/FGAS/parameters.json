@@ -1,0 +1,13 @@
+{
+  "dataset": "zoo_variant1",
+  "method": "FGAS",
+  "seed": 42,
+  "selected_parameters": {
+    "sigma": 0.0
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "6ebcfbf921b81f84e7b4dfc454244e1d40f506d0a739ffb3e82cbc741679d81b",
+  "preprocessing_file": "预处理/zoo_variant1__42.json",
+  "split_file": "划分索引/zoo_variant1__42.npz"
+}

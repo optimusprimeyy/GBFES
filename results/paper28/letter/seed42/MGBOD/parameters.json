@@ -1,0 +1,13 @@
+{
+  "dataset": "letter",
+  "method": "MGBOD",
+  "seed": 42,
+  "selected_parameters": {
+    "sigma": 0.95
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "5c4c808afb619f6b181da9ee62fb94e70d551f74ecbde6c61b2e78264060ae90",
+  "preprocessing_file": "预处理/letter__42.json",
+  "split_file": "划分索引/letter__42.npz"
+}

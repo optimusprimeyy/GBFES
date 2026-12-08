@@ -1,0 +1,19 @@
+{
+  "dataset": "tic_tac_toe_negative_32_variant1",
+  "method": "GBFES",
+  "seed": 42,
+  "selected_parameters": {
+    "L": 8,
+    "alpha": 0.1,
+    "beta": 0.25,
+    "effective_sigma_q": "549351251704347249453274495885/316912650057057350374175801344",
+    "k": 8,
+    "scale_source": "complete_test_batch",
+    "test_batch_distance_scale_q": "549351251704347249453274495885/79228162514264337593543950336"
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "5fd55dec0db0a2683488a03d75edf40c8fe69b134bc16f6c5ee9e8e72e3f5314",
+  "preprocessing_file": "预处理/tic_tac_toe_negative_32_variant1__42.json",
+  "split_file": "划分索引/tic_tac_toe_negative_32_variant1__42.npz"
+}

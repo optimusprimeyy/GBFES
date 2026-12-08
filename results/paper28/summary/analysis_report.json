@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "datasets": 28,
+  "methods": 11,
+  "archived_runs": 924,
+  "runtime_measurements": 168,
+  "mean_sd_verified": true,
+  "output": "D:\\sihanwang\\GBFES\\GBFES_INFFUS_R3\\GITHUB\\GBFES\\results\\paper28\\summary",
+  "scope": "Archived-record analysis only; no models trained and no new independent evaluation."
+}

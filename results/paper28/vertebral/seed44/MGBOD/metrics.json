@@ -1,0 +1,10 @@
+{
+  "method": "MGBOD",
+  "dataset": "vertebral",
+  "seed": 44,
+  "AUC": 0.4976190476190476,
+  "AUC_numerator": "209",
+  "AUC_denominator": "420",
+  "status": "success",
+  "source_archive": "GBFES_28\u6570\u636e\u96c6_DIF\u7248_AUC\u7ed3\u679c\u5305.zip"
+}

@@ -1,0 +1,13 @@
+{
+  "dataset": "zoo_variant1",
+  "method": "WFRDA",
+  "seed": 44,
+  "selected_parameters": {
+    "sigma": 0.1
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "4f753e78944b3dd68c856a3d8121e78cfa92ee02bf4ed23359a3cacb1352965c",
+  "preprocessing_file": "预处理/zoo_variant1__44.json",
+  "split_file": "划分索引/zoo_variant1__44.npz"
+}

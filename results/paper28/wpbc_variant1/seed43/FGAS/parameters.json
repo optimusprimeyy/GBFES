@@ -1,0 +1,13 @@
+{
+  "dataset": "wpbc_variant1",
+  "method": "FGAS",
+  "seed": 43,
+  "selected_parameters": {
+    "sigma": 1.0
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "b29ff337687bd161a1278e04dbf533a1a0f6b055ebc52717d9bad6e63efb301e",
+  "preprocessing_file": "预处理/wpbc_variant1__43.json",
+  "split_file": "划分索引/wpbc_variant1__43.npz"
+}

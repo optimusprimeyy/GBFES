@@ -1,0 +1,16 @@
+{
+  "dataset": "pageblocks_1_258_variant1",
+  "method": "HBOS",
+  "seed": 44,
+  "selected_parameters": {
+    "alpha": 0.1,
+    "contamination": 0.1,
+    "n_bins": 10,
+    "tol": 0.5
+  },
+  "selection_source": "complete_test_label_selection",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "515e71a0eb6f0f56d5e2434df00ed3e547e6329631b075fdffea04e2ba9c878e",
+  "preprocessing_file": "预处理/pageblocks_1_258_variant1__44.json",
+  "split_file": "划分索引/pageblocks_1_258_variant1__44.npz"
+}

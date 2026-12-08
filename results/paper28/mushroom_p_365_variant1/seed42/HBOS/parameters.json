@@ -1,0 +1,16 @@
+{
+  "dataset": "mushroom_p_365_variant1",
+  "method": "HBOS",
+  "seed": 42,
+  "selected_parameters": {
+    "alpha": 0.1,
+    "contamination": 0.1,
+    "n_bins": 10,
+    "tol": 0.5
+  },
+  "selection_source": "complete_test_label_selection",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "db3ff79cfbd3bf10505a2cf4b672d85dff2a4921140ce4ac27d2424c95d535b7",
+  "preprocessing_file": "预处理/mushroom_p_365_variant1__42.json",
+  "split_file": "划分索引/mushroom_p_365_variant1__42.npz"
+}

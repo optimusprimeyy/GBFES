@@ -1,0 +1,10 @@
+{
+  "method": "GBMOD",
+  "dataset": "pageblocks_1_258_variant1",
+  "seed": 44,
+  "AUC": 0.9656131981713377,
+  "AUC_numerator": "4858",
+  "AUC_denominator": "5031",
+  "status": "success",
+  "source_archive": "GBFES_28\u6570\u636e\u96c6_DIF\u7248_AUC\u7ed3\u679c\u5305.zip"
+}

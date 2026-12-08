@@ -1,0 +1,13 @@
+{
+  "dataset": "glass",
+  "method": "MFGAD",
+  "seed": 44,
+  "selected_parameters": {
+    "lammda": 1.8
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "99a40edb402bd01c329aa16e69944a5fa1d9730a40bba2fa5750ed720b19e5f9",
+  "preprocessing_file": "预处理/glass__44.json",
+  "split_file": "划分索引/glass__44.npz"
+}

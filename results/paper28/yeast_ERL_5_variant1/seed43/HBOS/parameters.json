@@ -1,0 +1,16 @@
+{
+  "dataset": "yeast_ERL_5_variant1",
+  "method": "HBOS",
+  "seed": 43,
+  "selected_parameters": {
+    "alpha": 0.1,
+    "contamination": 0.1,
+    "n_bins": 50,
+    "tol": 0.5
+  },
+  "selection_source": "complete_test_label_selection",
+  "result_source": "new_PyOD2.0.6",
+  "scores_sha256": "ee1e314a0079d18e5ce5eeb678c7a751c097404649e192585dfd14f8944d4f00",
+  "preprocessing_file": "预处理/yeast_ERL_5_variant1__43.json",
+  "split_file": "划分索引/yeast_ERL_5_variant1__43.npz"
+}

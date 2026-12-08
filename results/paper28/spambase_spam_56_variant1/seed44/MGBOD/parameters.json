@@ -1,0 +1,13 @@
+{
+  "dataset": "spambase_spam_56_variant1",
+  "method": "MGBOD",
+  "seed": 44,
+  "selected_parameters": {
+    "sigma": 0.95
+  },
+  "selection_source": "complete_test_AUC",
+  "result_source": "reused_20261101_archive",
+  "scores_sha256": "5b1eebdc613dab75094e06c102ccd45cf094e459e2f11cbf82f6931fb041c2f4",
+  "preprocessing_file": "预处理/spambase_spam_56_variant1__44.json",
+  "split_file": "划分索引/spambase_spam_56_variant1__44.npz"
+}
